@@ -1,0 +1,14 @@
+{
+    "type": "component",
+    "name": "FileIcon",
+    "description": "A sheet of paper with the file format on a colored label, for uploads, attachments and file lists.",
+    "copy-files": {
+        "templates/components/": "%COMPONENTS_DIR%/"
+    },
+    "dependencies": {
+        "composer": [
+            "twig/extra-bundle",
+            "twig/html-extra:^3.12.0"
+        ]
+    }
+}

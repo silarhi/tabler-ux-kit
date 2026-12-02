@@ -1,0 +1,19 @@
+{
+    "type": "component",
+    "name": "Dropzone",
+    "description": "A file field with a large area to drop files on, a list of the chosen files, and optional uploads with a progress bar.",
+    "copy-files": {
+        "templates/components/": "%COMPONENTS_DIR%/"
+    },
+    "dependencies": {
+        "recipe": [
+            "file-icon",
+            "icon",
+            "progress"
+        ],
+        "composer": [
+            "twig/extra-bundle",
+            "twig/html-extra:^3.12.0"
+        ]
+    }
+}

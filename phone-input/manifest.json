@@ -1,0 +1,14 @@
+{
+    "type": "component",
+    "name": "PhoneInput",
+    "description": "A telephone field with a country picker, flags and dial codes, which formats the number as the user types.",
+    "copy-files": {
+        "templates/components/": "%COMPONENTS_DIR%/"
+    },
+    "dependencies": {
+        "composer": [
+            "twig/extra-bundle",
+            "twig/html-extra:^3.12.0"
+        ]
+    }
+}

@@ -1,0 +1,17 @@
+{
+    "type": "component",
+    "name": "Combobox",
+    "description": "A select-like field built from a toggle button and a dropdown menu, with rich items, search and multiple selection.",
+    "copy-files": {
+        "templates/components/": "%COMPONENTS_DIR%/"
+    },
+    "dependencies": {
+        "recipe": [
+            "icon"
+        ],
+        "composer": [
+            "twig/extra-bundle",
+            "twig/html-extra:^3.12.0"
+        ]
+    }
+}

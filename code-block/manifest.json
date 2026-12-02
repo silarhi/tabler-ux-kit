@@ -1,0 +1,17 @@
+{
+    "type": "component",
+    "name": "CodeBlock",
+    "description": "A snippet of code with an optional header, a copy button, line numbers and highlighted lines.",
+    "copy-files": {
+        "templates/components/": "%COMPONENTS_DIR%/"
+    },
+    "dependencies": {
+        "recipe": [
+            "icon"
+        ],
+        "composer": [
+            "twig/extra-bundle",
+            "twig/html-extra:^3.12.0"
+        ]
+    }
+}
