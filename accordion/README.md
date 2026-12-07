@@ -4,6 +4,7 @@ A stack of sections, each with a header button that shows or hides its panel. It
 bundled in `tabler.js`. By default, opening a section closes the one that was open.
 
 ```twig {"preview":true}
+{# templates/billing/faq.html.twig #}
 <twig:Tabler:Accordion id="billing-faq" items="{{ [
     {title: 'When am I charged?', text: 'Your card is charged on the first day of each billing period, in euros.', open: true},
     {title: 'Can I change my plan?', text: 'Upgrades apply at once and are prorated. Downgrades apply at the next renewal.'},
@@ -26,6 +27,7 @@ stay the same between renders, for example to link to a section or to restore th
 accordion as `parent`: opening the item then closes the others. Mark the section to show on load `open`.
 
 ```twig {"preview":true}
+{# templates/project/settings.html.twig #}
 <twig:Tabler:Accordion id="project-settings">
     <twig:Tabler:Accordion:Item id="project-general" parent="project-settings" title="General" text="Project name, description and default branch." open />
     <twig:Tabler:Accordion:Item id="project-members" parent="project-settings" title="Members" text="12 members, 3 of them maintainers." />
@@ -44,6 +46,7 @@ accordion for every generated item, or on an entry for that item only. `toggleIc
 items can then be `open` on load. With `Accordion:Item`, leave out `parent` instead.
 
 ```twig {"preview":true}
+{# templates/changelog/index.html.twig #}
 <twig:Tabler:Accordion id="release-notes" alwaysOpen items="{{ [
     {title: 'Version 2.4.0', text: 'Adds CSV export to the reports page.', open: true},
     {title: 'Version 2.3.2', text: 'Fixes the date filter on invoices.', open: true},
@@ -56,6 +59,7 @@ items can then be `open` on load. With `Accordion:Item`, leave out `parent` inst
 `flush` removes the outer border and the rounded corners, to fit the accordion edge to edge in a card or a list:
 
 ```twig {"preview":true}
+{# templates/settings/notifications.html.twig #}
 <div class="card">
     <div class="card-header">
         <h3 class="card-title">Notification settings</h3>
@@ -73,6 +77,7 @@ items can then be `open` on load. With `Accordion:Item`, leave out `parent` inst
 `tabs` spaces the items out and gives each one its own border and rounded corners:
 
 ```twig {"preview":true}
+{# templates/help/index.html.twig #}
 <twig:Tabler:Accordion id="support-topics" tabs items="{{ [
     {title: 'Reset a password', text: 'Open the user, then click Send reset link. The link expires after 24 hours.', open: true},
     {title: 'Export data', text: 'Reports, then Export. Large exports are sent by email.'},
@@ -85,6 +90,7 @@ items can then be `open` on load. With `Accordion:Item`, leave out `parent` inst
 `inverted` moves the toggle indicator to the start of the header, before the label:
 
 ```twig {"preview":true}
+{# templates/checkout/index.html.twig #}
 <twig:Tabler:Accordion id="order-steps" inverted items="{{ [
     {title: 'Shipping address', text: '12 rue de la Paix, 75002 Paris, France.', open: true},
     {title: 'Delivery method', text: 'Standard delivery, 3 to 5 business days.'},
@@ -99,6 +105,7 @@ that turns into a close icon when the section opens. On the accordion, `plus` ap
 is set per item.
 
 ```twig {"preview":true}
+{# templates/settings/index.html.twig #}
 <twig:Tabler:Accordion id="account-sections" plus items="{{ [
     {title: 'Profile', text: 'Jane Cooper, jane.cooper@example.com.', icon: 'user', open: true},
     {title: 'Security', text: 'Two-factor authentication is enabled.', icon: 'lock'},
@@ -110,6 +117,7 @@ is set per item.
 when the section opens:
 
 ```twig {"preview":true}
+{# templates/server/index.html.twig #}
 <twig:Tabler:Accordion id="server-logs">
     <twig:Tabler:Accordion:Item id="server-logs-web" parent="server-logs" title="web-01" text="Nginx restarted at 09:42." toggleIcon="caret-down" open />
     <twig:Tabler:Accordion:Item id="server-logs-db" parent="server-logs" title="db-01" text="Backup finished at 03:00, 2.4 GB." toggleIcon="caret-down" />
@@ -122,6 +130,7 @@ The `title` and `body` blocks of `Accordion:Item` replace the label and the pane
 header, the button and the collapse wiring. Wrap the `body` block in `Accordion:Body` to keep the padding:
 
 ```twig {"preview":true}
+{# templates/team/access.html.twig #}
 <twig:Tabler:Accordion id="team-access">
     <twig:Tabler:Accordion:Item id="team-access-admins" parent="team-access" open>
         <twig:block name="title">
@@ -146,6 +155,7 @@ sync: the `target` of `Accordion:Button` is the `id` of `Accordion:Collapse`, wi
 blocks of `Accordion:Button` frame its label:
 
 ```twig {"preview":true}
+{# templates/api_docs/index.html.twig #}
 <twig:Tabler:Accordion id="api-docs">
     <twig:Tabler:Accordion:Item>
         <twig:Tabler:Accordion:Header>

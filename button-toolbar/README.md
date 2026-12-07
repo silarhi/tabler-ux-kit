@@ -5,6 +5,7 @@ Combines button groups into one toolbar, Bootstrap's `btn-toolbar`: a flex row t
 `gap-2`.
 
 ```twig {"preview":true}
+{# templates/document/edit.html.twig #}
 <twig:Tabler:ButtonToolbar aria-label="Editor toolbar" class="gap-2">
     <twig:Tabler:ButtonGroup aria-label="Formatting">
         <twig:Tabler:Button variant="default" iconOnly="{{ true }}" aria-label="Bold">
@@ -45,6 +46,7 @@ Combines button groups into one toolbar, Bootstrap's `btn-toolbar`: a flex row t
 An input group placed in the toolbar keeps its natural width instead of stretching:
 
 ```twig {"preview":true}
+{# templates/invoice/index.html.twig #}
 <twig:Tabler:ButtonToolbar aria-label="Pagination" class="gap-2">
     <twig:Tabler:ButtonGroup aria-label="Pages">
         <twig:Tabler:Button variant="default">1</twig:Tabler:Button>
@@ -63,6 +65,7 @@ An input group placed in the toolbar keeps its natural width instead of stretchi
 Flex utilities lay the groups out, for example `justify-content-between` to push them to both ends:
 
 ```twig {"preview":true}
+{# templates/invoice/index.html.twig #}
 <twig:Tabler:ButtonToolbar aria-label="Customer list toolbar" class="justify-content-between gap-2">
     <twig:Tabler:ButtonGroup aria-label="Selection">
         <twig:Tabler:Button variant="default">Select all</twig:Tabler:Button>

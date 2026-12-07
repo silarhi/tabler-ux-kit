@@ -1,5 +1,7 @@
 # FileIcon
 
+*Added in 0.15*
+
 A sheet of paper with the file format on a colored label (`.file-icon`), drawn in CSS from the `type`. Requires
 Tabler 1.8+.
 
@@ -27,6 +29,7 @@ characters: use the short form of a longer format.
 | Pink   | `mp3`, `wav`, `mp4`, `mov`                 |
 
 ```twig {"preview":true}
+{# templates/document/index.html.twig #}
 <div class="d-flex flex-wrap gap-3">
     {% for type in ['pdf', 'doc', 'xls', 'ppt', 'zip', 'png', 'mp4', 'json'] %}
         <twig:Tabler:FileIcon type="{{ type }}" label="{{ type|upper }} file" />
@@ -40,6 +43,7 @@ characters: use the short form of a longer format.
 Tabler color (`azure`, `teal`, `indigo`…).
 
 ```twig {"preview":true}
+{# templates/document/index.html.twig #}
 <div class="d-flex flex-wrap gap-3">
     <twig:Tabler:FileIcon type="md" variant="azure" label="Markdown file" />
     <twig:Tabler:FileIcon type="json" variant="teal" label="JSON file" />
@@ -54,6 +58,7 @@ Tabler color (`azure`, `teal`, `indigo`…).
 `type`, the sheet is blank.
 
 ```twig {"preview":true}
+{# templates/document/index.html.twig #}
 <div class="d-flex align-items-end gap-3">
     <twig:Tabler:FileIcon type="pdf" size="sm" label="PDF file" />
     <twig:Tabler:FileIcon type="pdf" label="PDF file" />
@@ -69,6 +74,7 @@ With a `label`, the icon is an image named by it (`role="img"`, `aria-label`). W
 assistive technology (`aria-hidden="true"`): next to the file name, which already says the format.
 
 ```twig {"preview":true}
+{# templates/document/index.html.twig #}
 <div class="d-flex align-items-center gap-3">
     <twig:Tabler:FileIcon type="pdf" />
     <div>

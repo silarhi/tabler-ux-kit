@@ -16,6 +16,7 @@ Fill the `actions` block with `PageHeader:Actions`: it lays the buttons out in a
 title keeps coming from the props.
 
 ```twig {"preview":true}
+{# templates/invoice/index.html.twig #}
 <twig:Tabler:PageHeader pretitle="Billing" title="Invoices">
     <twig:block name="actions">
         <twig:Tabler:PageHeader:Actions>
@@ -32,6 +33,7 @@ Direct children replace the `content` block, which holds the whole grid row: the
 longer rendered. Rebuild the `.row` yourself, here to add an avatar next to the title.
 
 ```twig {"preview":true}
+{# templates/user/show.html.twig #}
 <twig:Tabler:PageHeader>
     <div class="row g-3 align-items-center">
         <div class="col-auto">

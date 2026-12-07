@@ -11,6 +11,7 @@ Contextual feedback messages: the result of an action, a warning, an error.
 markup, such as an inline SVG, override the `icon` block with `Alert:Icon`:
 
 ```twig {"preview":true}
+{# templates/storage/index.html.twig #}
 <twig:Tabler:Alert variant="warning" title="Storage almost full" description="You have used 92% of your 50 GB plan.">
     <twig:block name="icon">
         <twig:Tabler:Alert:Icon>
@@ -34,6 +35,7 @@ Bring your own icon, or rich content, with the sub-components. Wrap the title an
 they stack next to the icon, as the all-in-one version does:
 
 ```twig {"preview":true}
+{# templates/settings/profile.html.twig #}
 <twig:Tabler:Alert variant="success">
     <twig:Tabler:Alert:Icon><twig:Tabler:Icon name="check" /></twig:Tabler:Alert:Icon>
     <div>
@@ -51,6 +53,7 @@ they stack next to the icon, as the all-in-one version does:
 line. `Alert:List` lists several messages, such as validation errors:
 
 ```twig {"preview":true}
+{# templates/billing/index.html.twig #}
 <twig:Tabler:Alert variant="info">
     <twig:Tabler:Alert:Icon><twig:Tabler:Icon name="info-circle" /></twig:Tabler:Alert:Icon>
     <div>
@@ -76,6 +79,7 @@ line. `Alert:List` lists several messages, such as validation errors:
 ## Variants
 
 ```twig {"preview":true}
+{# templates/styleguide/index.html.twig #}
 {% for variant in ['primary', 'secondary', 'success', 'danger', 'warning', 'info'] %}
     <twig:Tabler:Alert variant="{{ variant }}" title="{{ variant|capitalize }}" description="A {{ variant }} alert." />
 {% endfor %}
@@ -87,6 +91,7 @@ line. `Alert:List` lists several messages, such as validation errors:
 `tabler.js`).
 
 ```twig {"preview":true}
+{# templates/styleguide/index.html.twig #}
 <twig:Tabler:Alert variant="danger" important="{{ true }}" title="Important" description="A filled background." />
 <twig:Tabler:Alert variant="danger" minor="{{ true }}" title="Minor" description="A plain border, no tinted background." />
 <twig:Tabler:Alert variant="danger" dismissible="{{ true }}" title="Dismissible" description="With a close button." />
@@ -97,6 +102,7 @@ line. `Alert:List` lists several messages, such as validation errors:
 Each prop has a matching block. Override one, and the others keep rendering from their props:
 
 ```twig {"preview":true}
+{# templates/dashboard/index.html.twig #}
 <twig:Tabler:Alert variant="info" title="Heads up" description="The title block is overridden, the description is not.">
     <twig:block name="title">
         <twig:Tabler:Alert:Title class="text-uppercase">Heads up</twig:Tabler:Alert:Title>

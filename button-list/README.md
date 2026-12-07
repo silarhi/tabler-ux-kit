@@ -4,6 +4,7 @@ Lays its children out in a row with Tabler's `btn-list`: a flex container with a
 is too narrow. Unlike `ButtonGroup`, the buttons keep their own borders and radius.
 
 ```twig {"preview":true}
+{# templates/settings/profile.html.twig #}
 <twig:Tabler:ButtonList>
     <twig:Tabler:Button variant="primary">Save changes</twig:Tabler:Button>
     <twig:Tabler:Button variant="default">Save and continue</twig:Tabler:Button>
@@ -20,6 +21,7 @@ is too narrow. Unlike `ButtonGroup`, the buttons keep their own borders and radi
 `center` centers the row (`btn-list-center`). To push the buttons to the end, add the `justify-content-end` class:
 
 ```twig {"preview":true}
+{# templates/project/invitation.html.twig #}
 <div class="space-y">
     <twig:Tabler:ButtonList center="{{ true }}">
         <twig:Tabler:Button variant="primary">Accept invitation</twig:Tabler:Button>
@@ -37,6 +39,7 @@ is too narrow. Unlike `ButtonGroup`, the buttons keep their own borders and radi
 The buttons move to the next line when they do not fit, with the same gap between rows:
 
 ```twig {"preview":true}
+{# templates/invoice/index.html.twig #}
 <div style="max-width: 22rem">
     <twig:Tabler:ButtonList>
         <twig:Tabler:Button variant="default" size="sm">Unpaid</twig:Tabler:Button>
@@ -54,6 +57,7 @@ The buttons move to the next line when they do not fit, with the same gap betwee
 Any child is spaced the same way: a button group or a dropdown sits next to plain buttons.
 
 ```twig {"preview":true}
+{# templates/task/index.html.twig #}
 <twig:Tabler:ButtonList>
     <twig:Tabler:Button variant="primary">
         <twig:Tabler:Icon name="plus" class="icon" /> New invoice

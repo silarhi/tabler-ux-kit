@@ -17,6 +17,7 @@ click and keeps `aria-pressed` in sync. Give the button an `aria-label` saying w
 `SwitchIcon:A` and `SwitchIcon:B` sub-components:
 
 ```twig {"preview":true}
+{# templates/product/show.html.twig #}
 <twig:Tabler:SwitchIcon animation="scale" aria-label="Add to favorites">
     <twig:Tabler:SwitchIcon:A><twig:Tabler:Icon name="heart" class="text-secondary" /></twig:Tabler:SwitchIcon:A>
     <twig:Tabler:SwitchIcon:B><twig:Tabler:Icon name="heart" class="text-red" /></twig:Tabler:SwitchIcon:B>
@@ -26,6 +27,7 @@ click and keeps `aria-pressed` in sync. Give the button an `aria-label` saying w
 ## Animations
 
 ```twig {"preview":true}
+{# templates/settings/notifications.html.twig #}
 <div class="d-flex flex-wrap gap-4">
     {% for animation in ['fade', 'scale', 'flip', 'slide-up', 'slide-down', 'slide-left', 'slide-right', 'slide-start', 'slide-end'] %}
         <div class="text-center">
@@ -42,6 +44,7 @@ click and keeps `aria-pressed` in sync. Give the button an `aria-label` saying w
 sets `aria-busy="true"`:
 
 ```twig {"preview":true}
+{# templates/settings/notifications.html.twig #}
 <div class="d-flex gap-4">
     <twig:Tabler:SwitchIcon iconA="bell" iconB="bell-off" animation="fade" active="{{ true }}" aria-label="Mute notifications" />
     <twig:Tabler:SwitchIcon iconA="bell" iconB="bell-off" animation="fade" loading="{{ true }}" aria-label="Mute notifications" />
@@ -53,6 +56,7 @@ sets `aria-busy="true"`:
 `a` and `b` each have a matching block. Override one, and the other keeps rendering from its prop:
 
 ```twig {"preview":true}
+{# templates/repository/show.html.twig #}
 <twig:Tabler:SwitchIcon iconA="star" animation="flip" aria-label="Star the repository">
     <twig:block name="b">
         <twig:Tabler:SwitchIcon:B><twig:Tabler:Icon name="star" class="text-yellow" /></twig:Tabler:SwitchIcon:B>

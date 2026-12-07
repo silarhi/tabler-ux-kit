@@ -3,6 +3,7 @@
 A lightweight notification: a background job that finished, a message from a teammate.
 
 ```twig {"preview":true}
+{# templates/base.html.twig #}
 <twig:Tabler:Toast show>
     <twig:Tabler:Toast:Header>
         <twig:Tabler:Avatar image="/examples/avatar-1.jpg" size="xs" class="me-2" />
@@ -28,6 +29,7 @@ the [placement](#placement) examples. For anything richer, such as an avatar bef
 Drop the header for a one-line message, and put the close button next to the body:
 
 ```twig {"preview":true}
+{# templates/invoice/show.html.twig #}
 <twig:Tabler:Toast show>
     <div class="d-flex">
         <twig:Tabler:Toast:Body>Invoice INV-0042 sent to the customer.</twig:Tabler:Toast:Body>
@@ -42,6 +44,7 @@ The toast does not position itself. Wrap toasts in a `Toast:Container`: it stack
 stack to a corner or the center of the viewport. Without `placement`, the container stays in the flow of its parent:
 
 ```twig {"preview":true}
+{# templates/base.html.twig #}
 <twig:Tabler:Toast:Container placement="top-end">
     <twig:Tabler:Toast show title="Backup" time="just now" text="The nightly backup finished." />
     <twig:Tabler:Toast show title="Users" time="5 min ago" text="3 users accepted their invitation." />
@@ -58,6 +61,7 @@ A shown toast hides itself after Bootstrap's delay (5 seconds, set `data-bs-dela
 `false` keeps it until it is closed, as here:
 
 ```twig {"preview":true}
+{# templates/deployment/index.html.twig #}
 <twig:Tabler:Button variant="primary" data-bs-toggle="toast" data-bs-target="#deploy-toast">Deploy</twig:Tabler:Button>
 
 <twig:Tabler:Toast:Container placement="bottom-end">

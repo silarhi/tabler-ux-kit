@@ -4,6 +4,7 @@ A small bordered label: an active filter, an assignee, a category on a ticket. G
 spaces them in a wrapping row.
 
 ```twig {"preview":true}
+{# templates/ticket/show.html.twig #}
 <twig:Tabler:Tag:List>
     <twig:Tabler:Tag label="Billing" dismissible />
     <twig:Tabler:Tag label="Refund request" dismissible />
@@ -22,6 +23,7 @@ A tag can start with an icon (`icon`), a small avatar (`avatar`, an image URL), 
 checkbox, avatar, icon, status dot.
 
 ```twig {"preview":true}
+{# templates/search/index.html.twig #}
 <twig:Tabler:Tag:List>
     <twig:Tabler:Tag label="Invoices" icon="file-invoice" />
     <twig:Tabler:Tag label="Jane Cooper" avatar="/examples/avatar-1.jpg" />
@@ -39,6 +41,7 @@ the status is. The checkbox gets the label as its `aria-label`.
 `badge` appends a small counter (`Tag:Badge`):
 
 ```twig {"preview":true}
+{# templates/ticket/index.html.twig #}
 <twig:Tabler:Tag:List>
     <twig:Tabler:Tag label="Open" badge="12" />
     <twig:Tabler:Tag label="Pending" badge="4" />
@@ -52,6 +55,7 @@ the status is. The checkbox gets the label as its `aria-label`.
 it is set: "Remove Wade Warren". The button does nothing on its own: wire it to your JavaScript (see [Blocks](#blocks)).
 
 ```twig {"preview":true}
+{# templates/project/edit.html.twig #}
 <twig:Tabler:Tag:List>
     <twig:Tabler:Tag label="Wade Warren" avatar="/examples/avatar-2.jpg" dismissible />
     <twig:Tabler:Tag label="Esther Howard" avatar="/examples/avatar-3.jpg" dismissible />
@@ -65,6 +69,7 @@ The `checkbox` prop renders a checkbox without a `name` or a `value`. To submit 
 tag with `Tag:Check`, which takes any attribute of an `<input>`:
 
 ```twig {"preview":true}
+{# templates/issue/index.html.twig #}
 <form method="get">
     <twig:Tabler:Tag:List>
         <twig:Tabler:Tag>
@@ -91,6 +96,7 @@ tag with `Tag:Check`, which takes any attribute of an `<input>`:
 Pass children to build the tag yourself. Children replace the whole content, so the props are ignored:
 
 ```twig {"preview":true}
+{# templates/team/show.html.twig #}
 <twig:Tabler:Tag:List>
     <twig:Tabler:Tag>
         <twig:Tabler:Tag:Avatar class="bg-primary-lt">JC</twig:Tabler:Tag:Avatar>
@@ -114,6 +120,7 @@ Override a block to change one part and keep the others. The `close` block is wh
 remove button; set the `aria-label` yourself there:
 
 ```twig {"preview":true}
+{# templates/invoice/index.html.twig #}
 <twig:Tabler:Tag:List>
     <twig:Tabler:Tag label="Status: overdue" status="danger">
         <twig:block name="close">
@@ -130,16 +137,16 @@ See [Composition](https://tabler-ux-components.silarhi.dev/getting-started/compo
 
 ## Props
 
-| Prop          | Type    | Default | Description                                                                             |
-| ------------- | ------- | ------- | --------------------------------------------------------------------------------------- |
-| `label`       | string? | `null`  | The tag text                                                                            |
-| `icon`        | string? | `null`  | Leading Tabler icon or UX Icons name (`tag-icon`)                                       |
-| `avatar`      | string? | `null`  | Leading avatar image URL, rendered with `Tag:Avatar`                                    |
-| `status`      | string? | `null`  | Leading status dot color, rendered with `Tag:Status`: see its values below              |
-| `checkbox`    | bool    | `false` | Leading checkbox, rendered with `Tag:Check`, labelled with `label`                      |
-| `checked`     | bool    | `false` | Initial state of that checkbox                                                          |
-| `badge`       | string? | `null`  | Counter at the end, rendered with `Tag:Badge`                                           |
-| `dismissible` | bool    | `false` | Remove button, rendered with `Tag:Close`, labelled "Remove &lt;label&gt;" (or "Remove") |
+| Prop          | Type    | Default | Description                                                                            |
+| ------------- | ------- | ------- | -------------------------------------------------------------------------------------- |
+| `label`       | string? | `null`  | The tag text                                                                           |
+| `icon`        | string? | `null`  | Leading Tabler icon or UX Icons name (`tag-icon`)                                      |
+| `avatar`      | string? | `null`  | Leading avatar image URL, rendered with `Tag:Avatar`                                   |
+| `status`      | string? | `null`  | Leading status dot color, rendered with `Tag:Status`: see its values below             |
+| `checkbox`    | bool    | `false` | Leading checkbox, rendered with `Tag:Check`, labeled with `label`                      |
+| `checked`     | bool    | `false` | Initial state of that checkbox                                                         |
+| `badge`       | string? | `null`  | Counter at the end, rendered with `Tag:Badge`                                          |
+| `dismissible` | bool    | `false` | Remove button, rendered with `Tag:Close`, labeled "Remove &lt;label&gt;" (or "Remove") |
 
 Other attributes go to the root `<span class="tag">`.
 
@@ -161,10 +168,10 @@ can still override it.
 
 ## Blocks
 
-| Block     | Default                                                                 |
-| --------- | ----------------------------------------------------------------------- |
-| `leading` | The checkbox, avatar, icon and status dot, each when its prop is set    |
-| `label`   | The `label` prop                                                        |
-| `badge`   | `Tag:Badge` with the `badge` prop, when set                             |
-| `close`   | `Tag:Close`, labelled "Remove &lt;label&gt;", when `dismissible` is set |
-| `content` | `leading`, `label`, `badge` and `close`: replace it to compose freely   |
+| Block     | Default                                                                |
+| --------- | ---------------------------------------------------------------------- |
+| `leading` | The checkbox, avatar, icon and status dot, each when its prop is set   |
+| `label`   | The `label` prop                                                       |
+| `badge`   | `Tag:Badge` with the `badge` prop, when set                            |
+| `close`   | `Tag:Close`, labeled "Remove &lt;label&gt;", when `dismissible` is set |
+| `content` | `leading`, `label`, `badge` and `close`: replace it to compose freely  |

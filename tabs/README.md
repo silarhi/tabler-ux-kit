@@ -3,6 +3,7 @@
 A tab bar that switches between panes already in the page, with the Bootstrap JavaScript bundled in `tabler.js`.
 
 ```twig {"preview":true}
+{# templates/user/show.html.twig #}
 <twig:Tabler:Tabs id="user-tabs" items="{{ [
     {label: 'Overview', icon: 'user', text: 'Jane Cooper is an admin since March 2024.'},
     {label: 'Activity', icon: 'activity', text: 'Signed in 2 hours ago from Paris.'},
@@ -30,6 +31,7 @@ to a tab. The first tab is active; once an entry sets `active`, only the entries
 Mark the first tab and its pane `active`.
 
 ```twig {"preview":true}
+{# templates/user/show.html.twig #}
 <twig:Tabler:Tabs>
     <twig:Tabler:Tabs:Item target="tab-overview" active>Overview</twig:Tabler:Tabs:Item>
     <twig:Tabler:Tabs:Item target="tab-activity">Activity</twig:Tabler:Tabs:Item>
@@ -57,6 +59,7 @@ With `items`, override the `panes` block to write the panes yourself, for exampl
 `pills` swaps the tabs for pills:
 
 ```twig {"preview":true}
+{# templates/pricing/index.html.twig #}
 <twig:Tabler:Tabs pills>
     <twig:Tabler:Tabs:Item target="pills-monthly" active>Monthly</twig:Tabler:Tabs:Item>
     <twig:Tabler:Tabs:Item target="pills-yearly">Yearly</twig:Tabler:Tabs:Item>
@@ -73,6 +76,7 @@ With `items`, override the `panes` block to write the panes yourself, for exampl
 tab. `fill` makes the tabs share the full width. The panes are left out of this example:
 
 ```twig {"preview":true}
+{# templates/team/show.html.twig #}
 <twig:Tabler:Tabs underline class="mb-3">
     <twig:Tabler:Tabs:Item target="underline-members" active>Members</twig:Tabler:Tabs:Item>
     <twig:Tabler:Tabs:Item target="underline-invitations">Invitations</twig:Tabler:Tabs:Item>
@@ -97,6 +101,7 @@ tab. `fill` makes the tabs share the full width. The panes are left out of this 
 `card` fits the tab bar in a card header. Put the panes in the card body:
 
 ```twig {"preview":true}
+{# templates/invoice/show.html.twig #}
 <div class="card">
     <div class="card-header">
         <twig:Tabler:Tabs card>

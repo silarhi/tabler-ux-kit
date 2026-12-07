@@ -4,6 +4,7 @@ A Bootstrap offcanvas, opened by a trigger with `data-bs-toggle="offcanvas"` and
 `tabler.js`.
 
 ```twig {"preview":true}
+{# templates/deployment/index.html.twig #}
 <twig:Tabler:Button variant="primary" data-bs-toggle="offcanvas" data-bs-target="#deployment-log">Show log</twig:Tabler:Button>
 
 <twig:Tabler:Offcanvas id="deployment-log" placement="end" title="Deployment #318" text="Build finished in 2 min 14 s. Release v2.4.0 is live." />
@@ -19,6 +20,7 @@ The sub-components take over for a form or custom actions. `Offcanvas:Header` ta
 button unless `dismissible` is `false`, like the offcanvas itself:
 
 ```twig {"preview":true}
+{# templates/user/index.html.twig #}
 <twig:Tabler:Button variant="default" data-bs-toggle="offcanvas" data-bs-target="#user-filters">
     <twig:Tabler:Icon name="filter" class="icon" /> Filters
 </twig:Tabler:Button>
@@ -50,6 +52,7 @@ button unless `dismissible` is `false`, like the offcanvas itself:
 `placement` sets the edge the panel slides in from. `start` and `end` follow the text direction.
 
 ```twig {"preview":true}
+{# templates/dashboard/index.html.twig #}
 <div class="btn-list">
     {% for placement in ['start', 'end', 'top', 'bottom'] %}
         <twig:Tabler:Button variant="default" data-bs-toggle="offcanvas" data-bs-target="#offcanvas-{{ placement }}">{{ placement|capitalize }}</twig:Tabler:Button>
@@ -67,6 +70,7 @@ button unless `dismissible` is `false`, like the offcanvas itself:
 corners:
 
 ```twig {"preview":true}
+{# templates/base.html.twig #}
 <twig:Tabler:Button variant="default" data-bs-toggle="offcanvas" data-bs-target="#notifications">
     <twig:Tabler:Icon name="bell" class="icon" /> Notifications
 </twig:Tabler:Button>
@@ -83,6 +87,7 @@ matching block: `header`, `body` or `footer`. The other blocks keep rendering fr
 [Composition](https://tabler-ux-components.silarhi.dev/getting-started/composition/) for how blocks work.
 
 ```twig {"preview":true}
+{# templates/invoice/index.html.twig #}
 <twig:Tabler:Button variant="default" data-bs-toggle="offcanvas" data-bs-target="#invoice-1042">Invoice #1042</twig:Tabler:Button>
 
 <twig:Tabler:Offcanvas id="invoice-1042" placement="end" title="Invoice #1042" text="1,250.00 EUR, due on November 12.">

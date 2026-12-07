@@ -23,6 +23,7 @@ data. It then gets `role="img"`.
 `values` takes a comma-separated string or a Twig array:
 
 ```twig {"preview":true}
+{# templates/server/show.html.twig #}
 {% set latency = [124, 118, 131, 97, 102, 140, 126] %}
 <twig:Tabler:Sparkline values="{{ latency }}" variant="indigo" aria-label="P99 latency, last 7 days" />
 ```
@@ -32,6 +33,7 @@ data. It then gets `role="img"`.
 `type` picks the chart: `line` (the default), `bar`, `tristate` and `circle`:
 
 ```twig {"preview":true}
+{# templates/dashboard/index.html.twig #}
 <div class="d-flex gap-4 align-items-center">
     <twig:Tabler:Sparkline values="120,132,101,134,90,230,210" variant="primary" aria-label="Latency trend" />
     <twig:Tabler:Sparkline type="bar" values="8,12,6,14,10,16,9" variant="azure" aria-label="Deploys per day" />
@@ -51,6 +53,7 @@ data. It then gets `role="img"`.
 `fill` tints the area under the line. `spot` marks one value with a dot: the `last`, the `min` or the `max`:
 
 ```twig {"preview":true}
+{# templates/dashboard/index.html.twig #}
 <div class="d-flex gap-4">
     <twig:Tabler:Sparkline values="3,4,2,6,5,8,7" variant="primary" fill="{{ true }}" aria-label="Requests, with fill" />
     <twig:Tabler:Sparkline values="3,4,2,6,5,8,7" variant="primary" spot="last" aria-label="Requests, last value marked" />
@@ -65,6 +68,7 @@ By default the chart fits its values. `min` and `max` fix the range, to compare 
 full scale. `threshold` draws a dashed guide line at that value:
 
 ```twig {"preview":true}
+{# templates/server/show.html.twig #}
 <div class="d-flex gap-4">
     <twig:Tabler:Sparkline values="62,64,61,63,65" variant="primary" aria-label="CPU, auto range" />
     <twig:Tabler:Sparkline values="62,64,61,63,65" variant="primary" min="0" max="100" aria-label="CPU, 0 to 100%" />
@@ -78,6 +82,7 @@ Bars below the `threshold` are drawn in red, like negative values. `barGap` sets
 `barRadius` their corner rounding, both in SVG units (2 by default):
 
 ```twig {"preview":true}
+{# templates/dashboard/index.html.twig #}
 <div class="d-flex gap-4">
     <twig:Tabler:Sparkline type="bar" values="4,-2,3,5,-1,6" variant="green" aria-label="Net new users per day" />
     <twig:Tabler:Sparkline type="bar" values="180,220,310,260,190,340" variant="azure" threshold="250" aria-label="Response time, SLO at 250 ms" />
@@ -91,6 +96,7 @@ The ring shows the first value out of `max` (100 by default), from `min` (0 by d
 center; `auto` prints the percentage:
 
 ```twig {"preview":true}
+{# templates/server/index.html.twig #}
 <div class="d-flex gap-4 align-items-center">
     <twig:Tabler:Sparkline type="circle" values="72" size="lg" label="auto" variant="green" aria-label="Uptime goal: 72% reached" />
     <twig:Tabler:Sparkline type="circle" values="38" max="64" size="lg" label="auto" variant="orange" aria-label="Memory: 38 of 64 GB" />
@@ -106,6 +112,7 @@ value.
 `size` is `sm`, `md` (the default) or `lg`. `square` makes the width equal to the height:
 
 ```twig {"preview":true}
+{# templates/dashboard/index.html.twig #}
 <div class="d-flex gap-4 align-items-center">
     <twig:Tabler:Sparkline values="3,4,2,6,5,8,7" size="sm" variant="primary" aria-label="Small" />
     <twig:Tabler:Sparkline values="3,4,2,6,5,8,7" variant="primary" aria-label="Medium" />
@@ -120,6 +127,7 @@ value.
 [the list](https://tabler-ux-components.silarhi.dev/components/data/legend/#colors).
 
 ```twig {"preview":true}
+{# templates/dashboard/index.html.twig #}
 <div class="d-flex flex-wrap gap-3">
     {% for color in ['primary', 'success', 'danger', 'warning', 'muted', 'purple', 'pink', 'orange', 'lime', 'cyan'] %}
         <twig:Tabler:Sparkline values="3,4,2,6,5,8,7" variant="{{ color }}" aria-label="{{ color }} trend" />
@@ -129,9 +137,10 @@ value.
 
 ## Disabled
 
-`disabled` greys the chart out:
+`disabled` grays the chart out:
 
 ```twig {"preview":true}
+{# templates/dashboard/index.html.twig #}
 <div class="d-flex gap-4 align-items-center">
     <twig:Tabler:Sparkline values="3,4,2,6,5,8,7" variant="primary" fill="{{ true }}" disabled="{{ true }}" aria-label="Requests (paused)" />
     <twig:Tabler:Sparkline type="circle" values="40" size="lg" label="auto" variant="primary" disabled="{{ true }}" aria-label="Sync: 40% (paused)" />
@@ -155,7 +164,7 @@ value.
 | `label`     | string?       | `null`   | Text centered over the chart; `auto` prints the percentage of a circle, the last value otherwise |
 | `barGap`    | number?       | `null`   | Space between bars, in SVG units (`tabler.js` default: 2)                                        |
 | `barRadius` | number?       | `null`   | Bar corner rounding, in SVG units (`tabler.js` default: 2)                                       |
-| `disabled`  | bool          | `false`  | Greys the chart out (`sparkline-disabled`)                                                       |
+| `disabled`  | bool          | `false`  | Grays the chart out (`sparkline-disabled`)                                                       |
 
 The props become `data-bs-*` attributes of a `<span class="sparkline" data-bs-toggle="sparkline">`. Other attributes
 go to that element too; with an `aria-label`, it gets `role="img"`.

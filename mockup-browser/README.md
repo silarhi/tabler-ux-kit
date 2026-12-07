@@ -19,6 +19,7 @@ screenshot. Requires Tabler 1.7+.
 and text, for thumbnails and cards. Without `url`, the frame only has the window dots:
 
 ```twig {"preview":true}
+{# templates/home/index.html.twig #}
 <div class="row g-3 align-items-start">
     <div class="col-md-7">
         <twig:Tabler:MockupBrowser icon="lock" url="https://example.com" src="/examples/photo-2.jpg" alt="A meeting room" />
@@ -38,6 +39,7 @@ The body takes any markup, not only an image. Override the `body` block to keep 
 padding utility to the `MockupBrowser:Body`:
 
 ```twig {"preview":true}
+{# templates/home/index.html.twig #}
 <twig:Tabler:MockupBrowser icon="lock" url="example.com/signup">
     <twig:block name="body">
         <twig:Tabler:MockupBrowser:Body class="p-4">
@@ -59,6 +61,7 @@ Children replace the toolbar and the body: `MockupBrowser:Toolbar` with `MockupB
 the colors, the shadow or the size of the dots:
 
 ```twig {"preview":true}
+{# templates/home/index.html.twig #}
 <twig:Tabler:MockupBrowser style="--tblr-mockup-browser-toolbar-bg: var(--tblr-gray-900); --tblr-mockup-browser-toolbar-color: var(--tblr-gray-400); --tblr-mockup-browser-border-color: var(--tblr-gray-900)">
     <twig:Tabler:MockupBrowser:Toolbar>
         <twig:Tabler:MockupBrowser:Controls />

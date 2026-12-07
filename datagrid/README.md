@@ -3,6 +3,7 @@
 A responsive grid of title and value pairs: the details of a server, an invoice, a user.
 
 ```twig {"preview":true}
+{# templates/server/show.html.twig #}
 <twig:Tabler:Datagrid>
     <twig:Tabler:Datagrid:Item title="Hostname" text="db-primary-01" />
     <twig:Tabler:Datagrid:Item title="Region" text="eu-west-3" />
@@ -23,6 +24,7 @@ When the value is more than a string, compose the item with `Datagrid:Item:Title
 forms mix freely in the same grid:
 
 ```twig {"preview":true}
+{# templates/invoice/show.html.twig #}
 <twig:Tabler:Datagrid>
     <twig:Tabler:Datagrid:Item title="Invoice" text="INV-2026-0142" />
     <twig:Tabler:Datagrid:Item>
@@ -49,6 +51,7 @@ forms mix freely in the same grid:
 `Datagrid:Item` has a block per prop. Override `body` to keep the `title` prop and render a custom value:
 
 ```twig {"preview":true}
+{# templates/project/show.html.twig #}
 <twig:Tabler:Datagrid>
     <twig:Tabler:Datagrid:Item title="Repository">
         <twig:block name="body">
@@ -67,6 +70,7 @@ The grid fits as many columns as the width allows. `horizontal` puts each title 
 (`datagrid-horizontal`), for a narrow detail panel. Requires Tabler 1.7+:
 
 ```twig {"preview":true}
+{# templates/server/show.html.twig #}
 <twig:Tabler:Datagrid horizontal>
     <twig:Tabler:Datagrid:Item title="Hostname" text="db-primary-01" />
     <twig:Tabler:Datagrid:Item title="Region" text="eu-west-3" />
@@ -77,6 +81,7 @@ The grid fits as many columns as the width allows. `horizontal` puts each title 
 `cols` sets a fixed number of columns, from 1 to 4 (`datagrid-cols-{n}`, Tabler 1.7+):
 
 ```twig {"preview":true}
+{# templates/server/show.html.twig #}
 <twig:Tabler:Datagrid cols="2">
     <twig:Tabler:Datagrid:Item title="Hostname" text="db-primary-01" />
     <twig:Tabler:Datagrid:Item title="Region" text="eu-west-3" />

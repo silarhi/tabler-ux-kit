@@ -4,6 +4,7 @@ A list of links between pages, sections or filters. Each item is a real link: th
 right item `active`.
 
 ```twig {"preview":true}
+{# templates/settings/profile.html.twig #}
 <twig:Tabler:Nav variant="tabs" items="{{ [
     {label: 'Profile', href: '/settings', icon: 'user', active: true},
     {label: 'Notifications', href: '/settings/notifications', icon: 'bell', badge: 4},
@@ -25,6 +26,7 @@ right item `active`.
 Pass `Nav:Item`s as children instead: they replace the `content` block.
 
 ```twig {"preview":true}
+{# templates/invoice/index.html.twig #}
 <twig:Tabler:Nav variant="pills">
     <twig:Tabler:Nav:Item href="/invoices" active>All</twig:Tabler:Nav:Item>
     <twig:Tabler:Nav:Item href="/invoices?status=unpaid">Unpaid</twig:Tabler:Nav:Item>
@@ -48,6 +50,7 @@ A Nav with `variant="tabs"` looks like Tabs, but its items are links, not pane s
 `variant` sets the look: `default` (plain links), `tabs`, `pills` or `underline`:
 
 ```twig {"preview":true}
+{# templates/settings/profile.html.twig #}
 {% for variant in ['default', 'tabs', 'pills', 'underline'] %}
     <twig:Tabler:Nav variant="{{ variant }}" class="mb-3">
         <twig:Tabler:Nav:Item href="/settings" active>Profile</twig:Tabler:Nav:Item>
@@ -62,6 +65,7 @@ A Nav with `variant="tabs"` looks like Tabs, but its items are links, not pane s
 `vertical` stacks the items in a column, for a side menu:
 
 ```twig {"preview":true}
+{# templates/settings/profile.html.twig #}
 <twig:Tabler:Nav variant="pills" vertical>
     <twig:Tabler:Nav:Item href="/settings" active>Profile</twig:Tabler:Nav:Item>
     <twig:Tabler:Nav:Item href="/settings/security">Security</twig:Tabler:Nav:Item>
@@ -74,6 +78,7 @@ A Nav with `variant="tabs"` looks like Tabs, but its items are links, not pane s
 `fill` makes the items take the full width, each in proportion to its text. `justified` gives them all the same width:
 
 ```twig {"preview":true}
+{# templates/deployment/index.html.twig #}
 <twig:Tabler:Nav variant="pills" fill class="mb-3">
     <twig:Tabler:Nav:Item href="/deployments" active>Deployments</twig:Tabler:Nav:Item>
     <twig:Tabler:Nav:Item href="/logs">Logs</twig:Tabler:Nav:Item>
@@ -94,6 +99,7 @@ marked `keep` (`nav-overflow-keep`) always stays in the bar, for the current sec
 overflows.
 
 ```twig {"preview":true}
+{# templates/project/show.html.twig #}
 <div style="max-width: 26rem">
     <twig:Tabler:Nav variant="underline" overflow items="{{ [
         {label: 'Overview', href: '/project', active: true, keep: true},

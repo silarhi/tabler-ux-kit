@@ -4,6 +4,7 @@ Shows how a value changed: the number, an arrow and a color, on one line. Use it
 cell or in a sentence.
 
 ```twig {"preview":true}
+{# templates/dashboard/index.html.twig #}
 <div class="d-flex gap-4">
     <twig:Tabler:Trending value="8" />
     <twig:Tabler:Trending value="-3.5" />
@@ -23,6 +24,7 @@ keep the sign in it: `+12`, `-4.2`. The minus sign `−` (U+2212) reads as down 
 such as `0,0`, as neutral. A value that is not a number, such as `N/A`, is neutral.
 
 ```twig {"preview":true}
+{# templates/dashboard/index.html.twig #}
 <div class="d-flex gap-4">
     <twig:Tabler:Trending value="+12" />
     <twig:Tabler:Trending value="{{ -4.2 }}" />
@@ -36,6 +38,7 @@ such as `0,0`, as neutral. A value that is not a number, such as `N/A`, is neutr
 it needs one: `unit=" ms"`.
 
 ```twig {"preview":true}
+{# templates/dashboard/index.html.twig #}
 <div class="d-flex gap-4">
     <twig:Tabler:Trending value="+1.2K" unit="" />
     <twig:Tabler:Trending value="-38" unit=" ms" />
@@ -49,6 +52,7 @@ it needs one: `unit=" ms"`.
 for a change too small to count:
 
 ```twig {"preview":true}
+{# templates/dashboard/index.html.twig #}
 <div class="d-flex gap-4">
     <twig:Tabler:Trending value="14" direction="down" />
     <twig:Tabler:Trending value="+0.1" direction="neutral" />
@@ -62,6 +66,7 @@ direction instead: "Increased by", "Decreased by" or "No change,". Screen reader
 `label` to replace the prefix, for example with more context or a translation:
 
 ```twig {"preview":true}
+{# templates/report/weekly.html.twig #}
 <div class="d-flex gap-4">
     <twig:Tabler:Trending value="6" label="Up from last week by" />
     <twig:Tabler:Trending value="-2" label="Down from last week by" />
@@ -71,6 +76,7 @@ direction instead: "Increased by", "Decreased by" or "No change,". Screen reader
 ## In a card
 
 ```twig {"preview":true}
+{# templates/dashboard/index.html.twig #}
 <div class="row row-cards">
     <div class="col-sm-6">
         <div class="card">
@@ -105,6 +111,7 @@ Override the `icon` block to change the arrow, or the `value` block to format th
 a replacement icon. Overriding `content` replaces all three blocks, the visually-hidden prefix included.
 
 ```twig {"preview":true}
+{# templates/dashboard/index.html.twig #}
 <div class="d-flex gap-4">
     <twig:Tabler:Trending value="9">
         <twig:block name="icon"><twig:Tabler:Icon name="trending-up" class="ms-1" aria-hidden="true" /></twig:block>

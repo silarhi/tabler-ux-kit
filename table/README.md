@@ -3,6 +3,7 @@
 A styled `<table>`. Write the `<thead>` and `<tbody>` yourself; the component sets the classes and the scroll wrapper.
 
 ```twig {"preview":true}
+{# templates/user/index.html.twig #}
 <twig:Tabler:Table>
     <thead>
         <tr><th>Name</th><th>Email</th><th>Role</th></tr>
@@ -25,6 +26,7 @@ A styled `<table>`. Write the `<thead>` and `<tbody>` yourself; the component se
 Combine them freely:
 
 ```twig {"preview":true}
+{# templates/invoice/index.html.twig #}
 <twig:Tabler:Table striped hover>
     <thead>
         <tr><th>Invoice</th><th>Customer</th><th class="text-end">Amount</th></tr>
@@ -50,6 +52,7 @@ Combine them freely:
 `transparent` removes the background of the header cells, and `center` centers the cells horizontally:
 
 ```twig {"preview":true}
+{# templates/audit_log/index.html.twig #}
 <twig:Tabler:Table size="sm" borderless="{{ true }}" nowrap="{{ true }}">
     <thead>
         <tr><th>Date</th><th>Event</th><th>User</th></tr>
@@ -67,6 +70,7 @@ Combine them freely:
 `vcenter` centers the cells vertically, for rows with avatars or buttons:
 
 ```twig {"preview":true}
+{# templates/user/index.html.twig #}
 <twig:Tabler:Table vcenter>
     <thead>
         <tr><th>User</th><th>Role</th><th></th></tr>
@@ -97,10 +101,11 @@ Combine them freely:
 ## Stacked rows on phones
 
 `mobile` stacks each row into a block below a breakpoint (`table-mobile-{breakpoint}`): `sm`, `md`, `lg`, `xl` or
-`xxl`. The header row is hidden, and each cell is labelled by its `data-label` attribute: write the cells with
+`xxl`. The header row is hidden, and each cell is labeled by its `data-label` attribute: write the cells with
 `Table:Cell` and its `label` prop. Narrow the window to see it:
 
 ```twig {"preview":true}
+{# templates/invoice/index.html.twig #}
 <twig:Tabler:Table mobile="md">
     <thead>
         <tr><th>Invoice</th><th>Customer</th><th>Status</th><th class="text-end">Amount</th></tr>
@@ -129,6 +134,7 @@ remaining width (`td-truncate`) and wraps its content in a `<div class="text-tru
 other cells on one line:
 
 ```twig {"preview":true}
+{# templates/invoice/index.html.twig #}
 <twig:Tabler:Table nowrap="{{ true }}">
     <thead>
         <tr><th>Invoice</th><th>Note</th><th class="text-end">Amount</th></tr>
@@ -159,6 +165,7 @@ renders the row checkbox; give each one an `aria-label` naming its row. A "selec
 your own JavaScript:
 
 ```twig {"preview":true}
+{# templates/invoice/index.html.twig #}
 <twig:Tabler:Table selectable="{{ true }}" vcenter="{{ true }}">
     <thead>
         <tr>
@@ -193,6 +200,7 @@ your own JavaScript:
 (`card-table`). Classes and other attributes go to the `<table>`, not to the wrapper:
 
 ```twig {"preview":true}
+{# templates/deployment/index.html.twig #}
 <twig:Tabler:Card>
     <twig:Tabler:Card:Header>
         <twig:Tabler:Card:Title>Recent deployments</twig:Tabler:Card:Title>
@@ -215,6 +223,7 @@ The table is wrapped in a `<div class="table-responsive">` by default. Pass `res
 bare `<table>` (see [boolean props](https://tabler-ux-components.silarhi.dev/getting-started/composition/#boolean-props)):
 
 ```twig {"preview":true}
+{# templates/settings/show.html.twig #}
 <twig:Tabler:Table responsive="{{ false }}">
     <thead>
         <tr><th>Key</th><th>Value</th></tr>

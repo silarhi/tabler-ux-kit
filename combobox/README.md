@@ -1,10 +1,13 @@
 # Combobox
 
+*Added in 0.15*
+
 A field that looks like a select, but whose items are ordinary HTML: an icon, a description, a badge, a shortcut.
 `tabler.js` (`data-bs-toggle="combobox"`) handles the menu, the selection, the search, the keyboard, and adds a hidden
 input named `name`, so the value goes with the form. Requires Tabler 1.8+.
 
 ```twig {"preview":true}
+{# templates/user/edit.html.twig #}
 <label class="form-label" for="role">Role</label>
 <twig:Tabler:Combobox id="role" name="role" placeholder="Choose a role…" items="{{ [
     {value: 'admin', label: 'Admin'},
@@ -24,6 +27,7 @@ input named `name`, so the value goes with the form. Requires Tabler 1.8+.
 An item takes a `description`, a leading `icon`, and `disabled`. `check` shows a check mark on the selected items:
 
 ```twig {"preview":true}
+{# templates/team/invite.html.twig #}
 <twig:Tabler:Combobox name="access" label="Access" placeholder="Select a role…" check items="{{ [
     {value: 'admin', label: 'Admin', description: 'Full access to all resources', icon: 'shield-lock'},
     {value: 'editor', label: 'Editor', description: 'Can edit and publish content', icon: 'pencil'},
@@ -38,6 +42,7 @@ An item takes a `description`, a leading `icon`, and `disabled`. `check` shows a
 finds "Réunion".
 
 ```twig {"preview":true}
+{# templates/address/edit.html.twig #}
 <twig:Tabler:Combobox name="country" label="Country" placeholder="Select a country…" search searchNormalize items="{{ [
     {value: 'au', label: 'Australia'},
     {value: 'ca', label: 'Canada'},
@@ -57,6 +62,7 @@ With `multiple`, items toggle on click and the menu stays open. The toggle lists
 input holds a comma-separated list of the values.
 
 ```twig {"preview":true}
+{# templates/profile/edit.html.twig #}
 <twig:Tabler:Combobox name="skills" label="Skills" placeholder="Select skills…" multiple check items="{{ [
     {value: 'html', label: 'HTML', selected: true},
     {value: 'css', label: 'CSS', selected: true},
@@ -70,6 +76,7 @@ input holds a comma-separated list of the values.
 ## Sizes and disabled
 
 ```twig {"preview":true}
+{# templates/settings/preferences.html.twig #}
 <div class="d-flex flex-column gap-3">
     <twig:Tabler:Combobox size="sm" label="Small" placeholder="Small…" items="{{ [{value: '1', label: 'Option one'}, {value: '2', label: 'Option two'}] }}" />
     <twig:Tabler:Combobox label="Default" placeholder="Default…" items="{{ [{value: '1', label: 'Option one'}, {value: '2', label: 'Option two'}] }}" />
@@ -86,6 +93,7 @@ content replaces its label: wrap the label in `.dropdown-item-label` and a marke
 `tabler.js` shows both in the toggle once the item is chosen, with a `Kbd` or a badge that is a direct child.
 
 ```twig {"preview":true}
+{# templates/profile/edit.html.twig #}
 <twig:Tabler:Combobox name="status" label="Status" placeholder="Set status…">
     <twig:Tabler:Dropdown:Header>Available</twig:Tabler:Dropdown:Header>
     {% for status in [{value: 'online', label: 'Online', color: 'green'}, {value: 'away', label: 'Away', color: 'yellow'}] %}
@@ -111,6 +119,7 @@ avatar. With Symfony Form, the [form theme](https://tabler-ux-components.silarhi
 attribute on a `ChoiceType`.
 
 ```twig {"preview":true}
+{# templates/product/new.html.twig #}
 <label class="form-label" for="fruit">Fruit</label>
 <select class="form-select" id="fruit" name="fruit" data-bs-toggle="combobox" data-placeholder="Pick a fruit">
     <optgroup label="Citrus">

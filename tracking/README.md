@@ -4,6 +4,7 @@ A row of status blocks, one per period: the history of an uptime monitor, a job 
 see its tooltip.
 
 ```twig {"preview":true}
+{# templates/status/index.html.twig #}
 <twig:Tabler:Tracking>
     {% for day in 1..30 %}
         {% if day == 9 %}
@@ -30,6 +31,7 @@ tooltip, which `tabler.js` initializes on page load: see [Tooltip](https://table
 later.
 
 ```twig {"preview":true}
+{# templates/status/index.html.twig #}
 <twig:Tabler:Tracking>
     {% for variant in ['primary', 'secondary', 'success', 'danger', 'warning', 'info', 'dark', 'light'] %}
         <twig:Tabler:Tracking:Block variant="{{ variant }}" tooltip="{{ variant }}" />
@@ -43,6 +45,7 @@ later.
 `squares` draws square blocks instead of thin bars: each block is as tall as it is wide.
 
 ```twig {"preview":true}
+{# templates/backup/index.html.twig #}
 <twig:Tabler:Tracking squares>
     {% for day in 1..30 %}
         {% if day == 12 %}
@@ -59,6 +62,7 @@ later.
 ## In a card
 
 ```twig {"preview":true}
+{# templates/status/index.html.twig #}
 <div class="card">
     <div class="card-body">
         <div class="d-flex align-items-center mb-2">

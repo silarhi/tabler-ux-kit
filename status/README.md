@@ -3,6 +3,7 @@
 The state of something at a glance: a server, a deployment, a user.
 
 ```twig {"preview":true}
+{# templates/user/index.html.twig #}
 <twig:Tabler:Status variant="success" label="Online" />
 <twig:Tabler:Status variant="secondary" label="Offline" />
 ```
@@ -16,6 +17,7 @@ The state of something at a glance: a server, a deployment, a user.
 `variant` takes a theme color, or `muted`:
 
 ```twig {"preview":true}
+{# templates/dashboard/index.html.twig #}
 {% for variant in ['primary', 'secondary', 'success', 'danger', 'warning', 'info', 'dark', 'light', 'muted'] %}
     <twig:Tabler:Status variant="{{ variant }}" label="{{ variant|capitalize }}" />
 {% endfor %}
@@ -24,6 +26,7 @@ The state of something at a glance: a server, a deployment, a user.
 It also takes a palette color:
 
 ```twig {"preview":true}
+{# templates/dashboard/index.html.twig #}
 {% for color in ['blue', 'azure', 'indigo', 'purple', 'pink', 'red', 'orange', 'yellow', 'lime', 'green', 'teal', 'cyan'] %}
     <twig:Tabler:Status variant="{{ color }}" label="{{ color|capitalize }}" />
 {% endfor %}
@@ -34,6 +37,7 @@ It also takes a palette color:
 `dot` adds a leading dot; `animated` makes it pulse, for something live or in progress:
 
 ```twig {"preview":true}
+{# templates/deployment/index.html.twig #}
 <twig:Tabler:Status variant="success" dot="{{ true }}" label="Deployed" />
 <twig:Tabler:Status variant="danger" dot="{{ true }}" animated="{{ true }}" label="Live" />
 ```
@@ -44,6 +48,7 @@ It also takes a palette color:
 variant color (`status-lite`):
 
 ```twig {"preview":true}
+{# templates/invoice/index.html.twig #}
 <twig:Tabler:Status variant="success" lite="{{ true }}" dot="{{ true }}" label="Paid" />
 <twig:Tabler:Status variant="warning" lite="{{ true }}" dot="{{ true }}" label="Pending" />
 <twig:Tabler:Status variant="danger" lite="{{ true }}" dot="{{ true }}" label="Overdue" />
@@ -56,6 +61,7 @@ accessible text, so keep the state in it and the details in the tooltip. Attribu
 `data-bs-toggle`) win:
 
 ```twig {"preview":true}
+{# templates/status/index.html.twig #}
 <twig:Tabler:Status variant="success" dot="{{ true }}" label="Operational" tooltip="No incident in 30 days" />
 <twig:Tabler:Status variant="warning" dot="{{ true }}" animated="{{ true }}" label="Degraded" tooltip="Since 14:02, 3 incidents" />
 ```
@@ -67,6 +73,7 @@ accessible text, so keep the state in it and the details in the tooltip. Attribu
 put the state in the text next to it. With an `aria-label`, it gets `role="img"`:
 
 ```twig {"preview":true}
+{# templates/status/index.html.twig #}
 <div class="d-flex align-items-center gap-2 mb-2">
     <twig:Tabler:Status:Indicator variant="green" animated="{{ true }}" />
     API: operational
@@ -87,6 +94,7 @@ Pass children for rich content, and add the dot with `Status:Dot`. Children repl
 and `label` props are ignored:
 
 ```twig {"preview":true}
+{# templates/deployment/index.html.twig #}
 <twig:Tabler:Status variant="warning">
     <twig:Tabler:Status:Dot animated="{{ true }}" />
     Deploying <strong>v2.4.0</strong>
@@ -98,6 +106,7 @@ and `label` props are ignored:
 To keep the dot and change only the text, override the `label` block:
 
 ```twig {"preview":true}
+{# templates/job/index.html.twig #}
 <twig:Tabler:Status variant="info" dot="{{ true }}" label="Queued">
     <twig:block name="label">Queued, position <strong>3</strong></twig:block>
 </twig:Tabler:Status>

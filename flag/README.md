@@ -5,6 +5,7 @@ Tabler 1.7+ and its flags plugin: load `tabler-flags.css` (or `tabler-flags.min.
 `@tabler/core/dist/css/` or the CDN.
 
 ```twig {"preview":true}
+{# templates/settings/regions.html.twig #}
 <div class="d-flex gap-2">
     <twig:Tabler:Flag code="fr" label="France" />
     <twig:Tabler:Flag code="de" label="Germany" />
@@ -28,6 +29,7 @@ one (`european-union`, `nato`, `african-union`). It is lowercased, so `BR` works
 up. Without it, the flag is the size of an avatar:
 
 ```twig {"preview":true}
+{# templates/settings/regions.html.twig #}
 <div class="d-flex align-items-end gap-2">
     {% for size in ['2xl', 'xl', 'lg', 'md', 'sm', 'xs', 'xxs'] %}
         <twig:Tabler:Flag code="us" size="{{ size }}" label="United States" />
@@ -41,6 +43,7 @@ A flag is a picture: `label` names it (`role="img"` and an `aria-label`), for a 
 decoration, hidden with `aria-hidden="true"`: put the country name in text next to it, as here.
 
 ```twig {"preview":true}
+{# templates/office/index.html.twig #}
 <twig:Tabler:ListGroup>
     {% for office in [
         {code: 'fr', city: 'Toulouse', country: 'France'},

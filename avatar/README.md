@@ -3,6 +3,7 @@
 Shows who a user is: their photo, their initials on a tinted background, or an icon.
 
 ```twig {"preview":true}
+{# templates/team/index.html.twig #}
 <twig:Tabler:Avatar:List>
     <twig:Tabler:Avatar image="/examples/avatar-1.jpg" />
     <twig:Tabler:Avatar variant="primary">JD</twig:Tabler:Avatar>
@@ -25,6 +26,7 @@ image and initials are not a name: `role="img"`, and the name as `title` (a tool
 Pass `title` or `aria-label` yourself to replace them.
 
 ```twig {"preview":true}
+{# templates/team/index.html.twig #}
 <twig:Tabler:Avatar:List>
     <twig:Tabler:Avatar name="Jane Doe" />
     <twig:Tabler:Avatar name="élodie" variant="primary" />
@@ -40,6 +42,7 @@ Pass `title` or `aria-label` yourself to replace them.
 so a person keeps the same color on every page:
 
 ```twig {"preview":true}
+{# templates/team/index.html.twig #}
 <twig:Tabler:Avatar:List>
     <twig:Tabler:Avatar name="Jane Doe" color="auto" />
     <twig:Tabler:Avatar name="Paweł Kuna" color="auto" />
@@ -58,6 +61,7 @@ a `name`, `auto` sets no color.
 `size` goes from `xxs` to `2xl`; `md` is the default.
 
 ```twig {"preview":true}
+{# templates/styleguide/index.html.twig #}
 {% for size in ['xxs', 'xs', 'sm', 'md', 'lg', 'xl', '2xl'] %}
     <twig:Tabler:Avatar size="{{ size }}" image="/examples/avatar-2.jpg" />
 {% endfor %}
@@ -66,9 +70,10 @@ a `name`, `auto` sets no color.
 ## Variants
 
 `variant` gives initials or icons a tinted background (`bg-{variant}-lt`), from a theme color or one of Tabler's
-colors (`blue` … `cyan`, as for `color`):
+colors (`blue` … `cyan`, as for `color`) *Added in 0.13*:
 
 ```twig {"preview":true}
+{# templates/styleguide/index.html.twig #}
 {% for variant, initials in {primary: 'JD', secondary: 'AL', success: 'MK', danger: 'RB', warning: 'SC', info: 'TW', dark: 'EV', light: 'NP'} %}
     <twig:Tabler:Avatar variant="{{ variant }}">{{ initials }}</twig:Tabler:Avatar>
 {% endfor %}
@@ -83,6 +88,7 @@ Avatars are round in Tabler 1.6. `square` switches to rounded corners (`avatar-s
 `rounded-circle`, which forces a circle when your CSS gives avatars another shape.
 
 ```twig {"preview":true}
+{# templates/styleguide/index.html.twig #}
 <twig:Tabler:Avatar image="/examples/avatar-3.jpg" />
 <twig:Tabler:Avatar image="/examples/avatar-3.jpg" square="{{ true }}" />
 <twig:Tabler:Avatar variant="info" square="{{ true }}">TW</twig:Tabler:Avatar>
@@ -94,6 +100,7 @@ Avatars are round in Tabler 1.6. `square` switches to rounded corners (`avatar-s
 [`Card:Cover`](https://tabler-ux-components.silarhi.dev/components/content/card/#cover), and draws a ring in the card background around it (`avatar-cover`):
 
 ```twig {"preview":true}
+{# templates/user/show.html.twig #}
 <div class="row row-cards">
     <div class="col-sm-6">
         <twig:Tabler:Card>
@@ -114,6 +121,7 @@ Avatars are round in Tabler 1.6. `square` switches to rounded corners (`avatar-s
 `size` sizes every avatar in the list (`avatar-list-{size}`):
 
 ```twig {"preview":true}
+{# templates/project/show.html.twig #}
 <twig:Tabler:Avatar:List stacked="{{ true }}" class="mb-3">
     <twig:Tabler:Avatar image="/examples/avatar-1.jpg" />
     <twig:Tabler:Avatar image="/examples/avatar-2.jpg" />
@@ -132,6 +140,7 @@ Its `items` renders an avatar for each entry, an array of Avatar props: `image`,
 escaped:
 
 ```twig {"preview":true}
+{# templates/project/show.html.twig #}
 <twig:Tabler:Avatar:List stacked="{{ true }}" items="{{ [
     {name: 'Jane Doe', image: '/examples/avatar-1.jpg'},
     {name: 'Paweł Kuna', image: '/examples/avatar-2.jpg'},
@@ -148,6 +157,7 @@ Bootstrap tooltip, with no wrapper, so stacked avatars keep overlapping. With a 
 `title` and the name stays the `aria-label`. Attributes you pass yourself (`title`, `data-bs-toggle`) win:
 
 ```twig {"preview":true}
+{# templates/project/show.html.twig #}
 <twig:Tabler:Avatar:List stacked="{{ true }}" items="{{ [
     {name: 'Jane Doe', image: '/examples/avatar-1.jpg', tooltip: 'Jane Doe, project owner'},
     {name: 'Paweł Kuna', image: '/examples/avatar-2.jpg', tooltip: 'Paweł Kuna, developer'},
@@ -161,6 +171,7 @@ Bootstrap tooltip, with no wrapper, so stacked avatars keep overlapping. With a 
 from. Put it in the avatar, with an `image` or with markup such as an icon:
 
 ```twig {"preview":true}
+{# templates/integration/index.html.twig #}
 <twig:Tabler:Avatar:List>
     <twig:Tabler:Avatar size="lg" image="/examples/avatar-1.jpg">
         <twig:Tabler:Avatar:Brand class="d-flex align-items-center justify-content-center">
@@ -184,23 +195,24 @@ from. Put it in the avatar, with an `image` or with markup such as an icon:
 `<button type="button">`, or an `<a>` with `href`. `icon` and `text` fill it; children replace both:
 
 ```twig {"preview":true}
+{# templates/settings/profile.html.twig #}
 <twig:Tabler:Avatar:Upload size="xl" icon="plus" text="Add" aria-label="Add a profile picture" />
 <twig:Tabler:Avatar:Upload href="/profile/picture" size="xl" icon="camera" text="Change" />
 ```
 
 ## Props
 
-| Prop      | Type    | Default | Description                                                                                                                    |
-| --------- | ------- | ------- | ------------------------------------------------------------------------------------------------------------------------------ |
-| `size`    | string  | `'md'`  | `xxs` `xs` `sm` `md` `lg` `xl` `2xl`                                                                                           |
-| `variant` | string? | `null`  | Tinted background: `primary` `secondary` `success` `danger` `warning` `info` `dark` `light`, or a Tabler color `blue` … `cyan` |
-| `rounded` | bool    | `false` | Circle (`rounded-circle`)                                                                                                      |
-| `square`  | bool    | `false` | Rounded corners instead of a circle (`avatar-square`)                                                                          |
-| `cover`   | bool    | `false` | Pulled over the element above, with a ring (`avatar-cover`)                                                                    |
-| `image`   | string? | `null`  | Image URL, set as an inline `background-image` style                                                                           |
-| `name`    | string? | `null`  | Name of the person: initials without `image`, `role="img"`, `title` and `aria-label`                                           |
-| `color`   | string? | `null`  | Tabler color of the background (`bg-{color}-lt`), or `auto` to pick it from the `name`                                         |
-| `tooltip` | string? | `null`  | Tooltip text (`title`, `data-bs-toggle="tooltip"`), replacing the `title` of `name`                                            |
+| Prop      | Type    | Default | Description                                                                                                                                             |
+| --------- | ------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `size`    | string  | `'md'`  | `xxs` `xs` `sm` `md` `lg` `xl` `2xl`                                                                                                                    |
+| `variant` | string? | `null`  | Tinted background: `primary` `secondary` `success` `danger` `warning` `info` `dark` `light`, or a Tabler color `blue` … `cyan` *Added in 0.13* |
+| `rounded` | bool    | `false` | Circle (`rounded-circle`)                                                                                                                               |
+| `square`  | bool    | `false` | Rounded corners instead of a circle (`avatar-square`)                                                                                                   |
+| `cover`   | bool    | `false` | Pulled over the element above, with a ring (`avatar-cover`)                                                                                             |
+| `image`   | string? | `null`  | Image URL, set as an inline `background-image` style                                                                                                    |
+| `name`    | string? | `null`  | Name of the person: initials without `image`, `role="img"`, `title` and `aria-label`                                                                    |
+| `color`   | string? | `null`  | Tabler color of the background (`bg-{color}-lt`), or `auto` to pick it from the `name`                                                                  |
+| `tooltip` | string? | `null`  | Tooltip text (`title`, `data-bs-toggle="tooltip"`), replacing the `title` of `name`                                                                     |
 
 Other attributes go to the root `<span class="avatar">`. A `style` attribute is merged after the `background-image`,
 so it can still override it.

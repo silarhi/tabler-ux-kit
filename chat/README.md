@@ -3,6 +3,7 @@
 A conversation: a support ticket thread, comments on an order, messages between team members.
 
 ```twig {"preview":true}
+{# templates/support_ticket/show.html.twig #}
 {% set messages = [
     {author: 'Jane Cooper', date: '10:24', text: 'Hi, invoice INV-0142 was charged twice this month.', avatar: '/examples/avatar-1.jpg'},
     {author: 'Wade Warren', date: '10:26', text: 'Sorry about that. I can see both payments, let me check.', avatar: '/examples/avatar-2.jpg', me: true},
@@ -27,6 +28,7 @@ with a gap. `Chat:Message` takes the same props as a message of the array. Witho
 no title line; without `avatar`, the row has no avatar column:
 
 ```twig {"preview":true}
+{# templates/message/index.html.twig #}
 <twig:Tabler:Chat>
     <twig:Tabler:Chat:Bubbles>
         <twig:Tabler:Chat:Message author="Esther Howard" date="09:12" text="Can you add me to the billing team?" avatar="/examples/avatar-3.jpg" />
@@ -45,6 +47,7 @@ The `avatar` prop renders a plain `<span class="avatar">` with the picture. Over
 `Chat:Message` to show something else, such as initials with `Avatar`:
 
 ```twig {"preview":true}
+{# templates/message/index.html.twig #}
 <twig:Tabler:Chat>
     <twig:Tabler:Chat:Bubbles>
         <twig:Tabler:Chat:Message author="Jane Cooper" date="14:02" text="Is the export ready?">
@@ -64,6 +67,7 @@ with `Chat:Bubble` and its sub-components. A `me` row does not tint the bubble y
 `Chat:Bubble` too.
 
 ```twig {"preview":true}
+{# templates/message/index.html.twig #}
 <twig:Tabler:Chat>
     <twig:Tabler:Chat:Bubbles>
         <twig:Tabler:Chat:Message avatar="/examples/avatar-1.jpg">
@@ -101,6 +105,7 @@ with `Chat:Bubble` and its sub-components. A `me` row does not tint the bubble y
 rendering from the props. Here the body holds a link and bold text:
 
 ```twig {"preview":true}
+{# templates/message/index.html.twig #}
 <twig:Tabler:Chat>
     <twig:Tabler:Chat:Bubbles>
         <twig:Tabler:Chat:Message avatar="/examples/avatar-3.jpg">
@@ -125,6 +130,7 @@ See [Composition](https://tabler-ux-components.silarhi.dev/getting-started/compo
 with an avatar. Placed directly in `Chat:Bubbles`, it sits at the start, as wide as its text.
 
 ```twig {"preview":true}
+{# templates/message/index.html.twig #}
 <twig:Tabler:Chat>
     <twig:Tabler:Chat:Bubbles>
         <twig:Tabler:Chat:Message author="Wade Warren" date="10:24" text="The Q3 report is ready, do you want the PDF?" avatar="/examples/avatar-2.jpg" me />

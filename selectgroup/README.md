@@ -5,6 +5,7 @@ Symfony form. The real inputs stay in the markup, hidden with CSS: the arrow key
 work as usual.
 
 ```twig {"preview":true}
+{# templates/user/edit.html.twig #}
 <twig:Tabler:Selectgroup name="language" items="{{ [
     {value: 'html', label: 'HTML', checked: true},
     {value: 'css', label: 'CSS'},
@@ -26,6 +27,7 @@ around it.
 `type="checkbox"` lets the user pick several options; end the `name` with `[]` so the server gets them all:
 
 ```twig {"preview":true}
+{# templates/issue/index.html.twig #}
 <twig:Tabler:Selectgroup name="status[]" type="checkbox" items="{{ [
     {value: 'open', label: 'Open', checked: true},
     {value: 'review', label: 'In review', checked: true},
@@ -40,6 +42,7 @@ around it.
 the input:
 
 ```twig {"preview":true}
+{# templates/weather/index.html.twig #}
 <div class="d-flex flex-column gap-3">
     <twig:Tabler:Selectgroup name="weather[]" type="checkbox" items="{{ [
         {value: 'sun', label: 'Sunny', icon: 'sun', iconOnly: true, checked: true},
@@ -58,6 +61,7 @@ the input:
 ## Pills
 
 ```twig {"preview":true}
+{# templates/issue/new.html.twig #}
 <twig:Tabler:Selectgroup name="tags[]" type="checkbox" variant="pills" items="{{ [
     {value: 'bug', label: 'Bug', checked: true},
     {value: 'feature', label: 'Feature'},
@@ -72,6 +76,7 @@ the input:
 `vertical` stacks the items in a column:
 
 ```twig {"preview":true}
+{# templates/subscription/new.html.twig #}
 <twig:Tabler:Selectgroup name="plan" variant="boxes" vertical="{{ true }}" items="{{ [
     {value: 'free', label: 'Free'},
     {value: 'pro', label: 'Pro', checked: true},
@@ -85,6 +90,7 @@ The tag content replaces the items: place `Selectgroup:Item` yourself, each with
 replaces its icon and label; `check` adds the check mark of a box:
 
 ```twig {"preview":true}
+{# templates/subscription/new.html.twig #}
 <twig:Tabler:Selectgroup variant="boxes" vertical="{{ true }}" role="group" aria-label="Billing">
     <twig:Tabler:Selectgroup:Item name="billing" value="monthly" check="{{ true }}" class="flex-fill">
         <strong>Monthly</strong> — $29 per month

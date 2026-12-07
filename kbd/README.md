@@ -4,6 +4,7 @@ A keyboard key rendered as a `<kbd>`, or a shortcut rendered as a `<kbd class="k
 1.7+.
 
 ```twig {"preview":true}
+{# templates/base.html.twig #}
 <p>
     Press <twig:Tabler:Kbd>Esc</twig:Tabler:Kbd> to close, or <twig:Tabler:Kbd keys="ctrl+k" /> to search.
 </p>
@@ -21,6 +22,7 @@ The content is a single key. `keys` renders a shortcut instead: one `Kbd:Key` pe
 want to keep as they are:
 
 ```twig {"preview":true}
+{# templates/help/shortcuts.html.twig #}
 <div class="d-flex flex-wrap gap-3">
     <twig:Tabler:Kbd keys="⌘+K" />
     <twig:Tabler:Kbd keys="ctrl+shift+P" />
@@ -34,6 +36,7 @@ want to keep as they are:
 Tabler spaces a key placed directly in a button or a badge, and gives it the color of its text:
 
 ```twig {"preview":true}
+{# templates/base.html.twig #}
 <div class="d-flex flex-wrap gap-2">
     <button type="button" class="btn">Search <twig:Tabler:Kbd keys="⌘+K" /></button>
     <button type="button" class="btn btn-primary">Save <twig:Tabler:Kbd keys="⌘+S" /></button>
@@ -46,6 +49,7 @@ Tabler spaces a key placed directly in a button or a badge, and gives it the col
 sizes to the key:
 
 ```twig {"preview":true}
+{# templates/help/shortcuts.html.twig #}
 <twig:Tabler:Kbd:Group>
     <twig:Tabler:Kbd:Key>Shift</twig:Tabler:Kbd:Key>
     <twig:Tabler:Kbd:Key><twig:Tabler:Icon name="arrow-up" /></twig:Tabler:Kbd:Key>
@@ -57,6 +61,7 @@ sizes to the key:
 Override the `keys` block to render the keys yourself, for example with a `title` on each:
 
 ```twig {"preview":true}
+{# templates/help/shortcuts.html.twig #}
 <twig:Tabler:Kbd keys="ctrl+c">
     <twig:block name="keys">
         <twig:Tabler:Kbd:Key title="Control">⌃</twig:Tabler:Kbd:Key>

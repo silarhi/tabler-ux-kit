@@ -3,6 +3,7 @@
 Shows the progress through a multi-step flow: onboarding, checkout, a setup wizard. Mark the current step `active`.
 
 ```twig {"preview":true}
+{# templates/onboarding/index.html.twig #}
 <twig:Tabler:Step>
     <twig:Tabler:Step:Item href="#">Account</twig:Tabler:Step:Item>
     <twig:Tabler:Step:Item href="#">Billing</twig:Tabler:Step:Item>
@@ -22,6 +23,7 @@ An item with an `href` renders a link, for the steps the user can go back to; wi
 `counter` numbers the steps:
 
 ```twig {"preview":true}
+{# templates/onboarding/index.html.twig #}
 <twig:Tabler:Step counter>
     <twig:Tabler:Step:Item href="#">Account</twig:Tabler:Step:Item>
     <twig:Tabler:Step:Item active>Billing</twig:Tabler:Step:Item>
@@ -35,6 +37,7 @@ An item with an `href` renders a link, for the steps the user can go back to; wi
 `vertical` stacks the steps, with room for a description under each one:
 
 ```twig {"preview":true}
+{# templates/order/show.html.twig #}
 <twig:Tabler:Step vertical>
     <twig:Tabler:Step:Item>
         <span class="d-block h4 m-0">Order placed</span>

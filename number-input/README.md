@@ -30,6 +30,7 @@ is a `type="text"` by default: `tabler.js` gives it `role="spinbutton"` and a nu
 buttons appear. `type="number"` keeps the browser's own validation:
 
 ```twig {"preview":true}
+{# templates/subscription/edit.html.twig #}
 <label class="form-label" for="seats">Seats</label>
 <twig:Tabler:NumberInput id="seats" name="seats" type="number" value="5" min="0" max="10" />
 ```
@@ -37,6 +38,7 @@ buttons appear. `type="number"` keeps the browser's own validation:
 ## Sizes
 
 ```twig {"preview":true}
+{# templates/cart/index.html.twig #}
 <div class="d-flex flex-column align-items-start gap-2">
     {% for size in ['sm', 'md', 'lg'] %}
         <twig:Tabler:NumberInput size="{{ size }}" value="1" min="0" label="Quantity" />
@@ -50,6 +52,7 @@ buttons appear. `type="number"` keeps the browser's own validation:
 while held:
 
 ```twig {"preview":true}
+{# templates/cart/index.html.twig #}
 <div class="d-flex flex-column align-items-start gap-2">
     <twig:Tabler:NumberInput value="3" disabled="{{ true }}" label="Quantity" />
     <twig:Tabler:NumberInput value="3" readonly="{{ true }}" repeat="{{ false }}" label="Quantity" />
@@ -63,6 +66,7 @@ other icons or labels, a validation class, `required`, or a wider input (`--tblr
 button shows Tabler's minus or plus; any content replaces it:
 
 ```twig {"preview":true}
+{# templates/invoice/edit.html.twig #}
 <twig:Tabler:NumberInput>
     <twig:Tabler:NumberInput:Button action="decrement" label="Fewer">
         <twig:Tabler:Icon name="chevron-down" />

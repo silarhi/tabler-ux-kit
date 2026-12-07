@@ -3,6 +3,7 @@
 A Bootstrap dropdown: a toggle and a menu of items. It needs `tabler.js`.
 
 ```twig {"preview":true}
+{# templates/invoice/show.html.twig #}
 <twig:Tabler:Dropdown label="Actions" icon="settings" variant="primary" items="{{ [
     {header: 'Invoice #1042'},
     {label: 'Edit', href: '/invoices/1042/edit', icon: 'pencil'},
@@ -28,6 +29,7 @@ Each part has a block: `toggle` renders the `Dropdown:Toggle`, `menu` the `Dropd
 other, for example to align the menu to the end of the toggle, with the same `items` set on `Dropdown:Menu`:
 
 ```twig {"preview":true}
+{# templates/report/index.html.twig #}
 <div class="d-flex justify-content-end">
     <twig:Tabler:Dropdown label="Export">
         <twig:block name="menu">
@@ -46,6 +48,7 @@ To build the dropdown from its parts, pass `Dropdown:Toggle` and `Dropdown:Menu`
 `content` block.
 
 ```twig {"preview":true}
+{# templates/invoice/show.html.twig #}
 <twig:Tabler:Dropdown>
     <twig:Tabler:Dropdown:Toggle variant="primary">Actions</twig:Tabler:Dropdown:Toggle>
     <twig:Tabler:Dropdown:Menu>
@@ -64,6 +67,7 @@ The toggle is a `<button type="button">`, so it never submits an enclosing form.
 `.btn`. `noCaret` hides the caret, for an icon-only toggle:
 
 ```twig {"preview":true}
+{# templates/dashboard/index.html.twig #}
 <div class="btn-list">
     <twig:Tabler:Dropdown>
         <twig:Tabler:Dropdown:Toggle>Plain</twig:Tabler:Dropdown:Toggle>
@@ -97,6 +101,7 @@ The toggle is a `<button type="button">`, so it never submits an enclosing form.
 in a [ButtonGroup](https://tabler-ux-components.silarhi.dev/components/actions/button-group/), followed by the menu. Give it an `aria-label`:
 
 ```twig {"preview":true}
+{# templates/article/edit.html.twig #}
 <twig:Tabler:ButtonGroup aria-label="Save options">
     <twig:Tabler:Button variant="primary">Save</twig:Tabler:Button>
     <twig:Tabler:Dropdown:Toggle variant="primary" split="{{ true }}" aria-label="More save options" />
@@ -112,6 +117,7 @@ in a [ButtonGroup](https://tabler-ux-components.silarhi.dev/components/actions/b
 `end` aligns the menu with the end of the toggle, for a toggle on the right of the page:
 
 ```twig {"preview":true}
+{# templates/base.html.twig #}
 <div class="d-flex justify-content-end">
     <twig:Tabler:Dropdown>
         <twig:Tabler:Dropdown:Toggle>Jane Doe</twig:Tabler:Dropdown:Toggle>
@@ -131,6 +137,7 @@ in a [ButtonGroup](https://tabler-ux-components.silarhi.dev/components/actions/b
 the other side when there is no room:
 
 ```twig {"preview":true}
+{# templates/dashboard/index.html.twig #}
 <div class="d-flex flex-column align-items-center gap-5">
     <div class="btn-list">
         <twig:Tabler:Dropdown direction="start">
@@ -167,6 +174,7 @@ trigger needs.
 height and scrolls the rest:
 
 ```twig {"preview":true}
+{# templates/dashboard/index.html.twig #}
 <div class="btn-list">
     <twig:Tabler:Dropdown>
         <twig:Tabler:Dropdown:Toggle>Arrow</twig:Tabler:Dropdown:Toggle>
@@ -196,6 +204,7 @@ height and scrolls the rest:
 `card` turns the menu into a panel for rich content: put a [Card](https://tabler-ux-components.silarhi.dev/components/content/card/) in it.
 
 ```twig {"preview":true}
+{# templates/base.html.twig #}
 <twig:Tabler:Dropdown>
     <twig:Tabler:Dropdown:Toggle noCaret="{{ true }}" class="btn-icon" aria-label="Notifications">
         <twig:Tabler:Icon name="bell" class="icon" />
@@ -219,6 +228,7 @@ height and scrolls the rest:
 `Dropdown:Columns` splits a long menu into `Dropdown:Column`s. `Dropdown:Text` is plain text that is not an action:
 
 ```twig {"preview":true}
+{# templates/report/index.html.twig #}
 <twig:Tabler:Dropdown>
     <twig:Tabler:Dropdown:Toggle variant="primary">Reports</twig:Tabler:Dropdown:Toggle>
     <twig:Tabler:Dropdown:Menu>
@@ -248,6 +258,7 @@ height and scrolls the rest:
 `dropdown-item-icon` class:
 
 ```twig {"preview":true}
+{# templates/invoice/index.html.twig #}
 <twig:Tabler:Dropdown>
     <twig:Tabler:Dropdown:Toggle>Sort by</twig:Tabler:Dropdown:Toggle>
     <twig:Tabler:Dropdown:Menu>
@@ -262,6 +273,7 @@ height and scrolls the rest:
 (`dropdown-item-indicator`):
 
 ```twig {"preview":true}
+{# templates/ticket/show.html.twig #}
 <twig:Tabler:Dropdown>
     <twig:Tabler:Dropdown:Toggle>Assign to</twig:Tabler:Dropdown:Toggle>
     <twig:Tabler:Dropdown:Menu>
@@ -284,6 +296,7 @@ the input. `tag` also takes `button`, for an action that is not a navigation. Ad
 toggle to keep the menu open while the user ticks several options:
 
 ```twig {"preview":true}
+{# templates/invoice/index.html.twig #}
 <twig:Tabler:Dropdown>
     <twig:Tabler:Dropdown:Toggle data-bs-auto-close="outside">Columns</twig:Tabler:Dropdown:Toggle>
     <twig:Tabler:Dropdown:Menu>

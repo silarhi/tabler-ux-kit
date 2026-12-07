@@ -5,6 +5,7 @@ invisible column, and the one under the pointer covers the gallery. No JavaScrip
 turns into a strip to swipe. Requires Tabler 1.7+.
 
 ```twig {"preview":true}
+{# templates/office/show.html.twig #}
 <twig:Tabler:HoverGallery indicators class="rounded w-50" images="{{ [
     {src: '/examples/photo-1.jpg', alt: 'Open-plan office with desks'},
     {src: '/examples/photo-2.jpg', alt: 'Meeting room with a long table'},
@@ -25,6 +26,7 @@ The gallery is a square and the images are cropped to fill it. Set `--tblr-hover
 attribute for another shape:
 
 ```twig {"preview":true}
+{# templates/office/show.html.twig #}
 <twig:Tabler:HoverGallery class="rounded w-50" style="--tblr-hover-gallery-aspect-ratio: 16 / 9" images="{{ [
     {src: '/examples/photo-1.jpg', alt: 'Open-plan office with desks'},
     {src: '/examples/photo-2.jpg', alt: 'Meeting room with a long table'},
@@ -38,6 +40,7 @@ Children replace the generated items: place one `HoverGallery:Item` per image, w
 `<img>` (a `srcset`, a `loading` attribute…) as its content. `card-img-top` puts the gallery in place of a card image:
 
 ```twig {"preview":true}
+{# templates/office/index.html.twig #}
 <twig:Tabler:Card class="w-50">
     <twig:Tabler:HoverGallery indicators class="card-img-top">
         <twig:Tabler:HoverGallery:Item src="/examples/photo-1.jpg" alt="Open-plan office with desks" />

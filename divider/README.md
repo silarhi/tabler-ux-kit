@@ -4,6 +4,7 @@ Separates two sections. Without children it renders a plain `<hr class="hr">`; w
 (`hr-text`).
 
 ```twig {"preview":true}
+{# templates/checkout/address.html.twig #}
 <p>Billing address</p>
 <twig:Tabler:Divider />
 <p>Shipping address</p>
@@ -20,6 +21,7 @@ Separates two sections. Without children it renders a plain `<hr class="hr">`; w
 `position` aligns the label: `start`, `center` (the default) or `end`.
 
 ```twig {"preview":true}
+{# templates/checkout/address.html.twig #}
 <twig:Tabler:Divider position="start">Start</twig:Tabler:Divider>
 <twig:Tabler:Divider>Center</twig:Tabler:Divider>
 <twig:Tabler:Divider position="end">End</twig:Tabler:Divider>
@@ -30,6 +32,7 @@ Separates two sections. Without children it renders a plain `<hr class="hr">`; w
 `variant` colors the label (`text-{variant}`):
 
 ```twig {"preview":true}
+{# templates/dashboard/index.html.twig #}
 {% for variant in ['primary', 'success', 'danger', 'warning'] %}
     <twig:Tabler:Divider variant="{{ variant }}">{{ variant|capitalize }}</twig:Tabler:Divider>
 {% endfor %}
@@ -41,6 +44,7 @@ Separates two sections. Without children it renders a plain `<hr class="hr">`; w
 label between rows that already have padding, such as list items:
 
 ```twig {"preview":true}
+{# templates/activity/index.html.twig #}
 <div class="list-group list-group-flush">
     <div class="list-group-item">Invoice INV-0144 sent to Initech</div>
     <div class="list-group-item">Payment of €480.00 received</div>

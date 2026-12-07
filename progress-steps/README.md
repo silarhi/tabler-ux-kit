@@ -27,6 +27,7 @@ Steps up to `active` are filled with the `variant` color, and the `active` one i
 `variant` takes the theme colors and the palette colors:
 
 ```twig {"preview":true}
+{# templates/onboarding/index.html.twig #}
 {% for variant in ['primary', 'success', 'warning', 'danger', 'purple', 'orange', 'teal'] %}
     <twig:Tabler:ProgressSteps count="5" active="3" variant="{{ variant }}" class="mb-3" aria-label="Setup progress" />
 {% endfor %}
@@ -37,6 +38,7 @@ Steps up to `active` are filled with the `variant` color, and the `active` one i
 One `ProgressSteps:Item` per step gives each step its own color, for instance to keep completed steps green:
 
 ```twig {"preview":true}
+{# templates/onboarding/index.html.twig #}
 <twig:Tabler:ProgressSteps aria-label="Onboarding progress">
     <twig:Tabler:ProgressSteps:Item variant="success" label="Account" />
     <twig:Tabler:ProgressSteps:Item variant="success" label="Team" />

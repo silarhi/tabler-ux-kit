@@ -18,6 +18,7 @@ and the subtitle keep coming from the props. See [blocks](https://tabler-ux-comp
 `Empty:Icon` is a 3rem box sized for an SVG: give a webfont icon a matching `font-size`.
 
 ```twig {"preview":true}
+{# templates/invoice/index.html.twig #}
 <twig:Tabler:Empty title="No invoices yet" subtitle="Invoices you create show up here.">
     <twig:block name="icon">
         <twig:Tabler:Empty:Icon><twig:Tabler:Icon name="file-invoice" style="font-size: 3rem" /></twig:Tabler:Empty:Icon>
@@ -35,6 +36,7 @@ and the subtitle keep coming from the props. See [blocks](https://tabler-ux-comp
 Instead of an icon, lead with a large text in `Empty:Header`, such as an error code:
 
 ```twig {"preview":true}
+{# templates/bundles/TwigBundle/Exception/error404.html.twig #}
 <twig:Tabler:Empty title="Page not found" subtitle="The page you are looking for was moved or deleted.">
     <twig:block name="icon">
         <twig:Tabler:Empty:Header>404</twig:Tabler:Empty:Header>
@@ -50,6 +52,7 @@ Instead of an icon, lead with a large text in `Empty:Header`, such as an error c
 Or with an illustration in `Empty:Img`. `bordered` draws a border around the empty state:
 
 ```twig {"preview":true}
+{# templates/project/index.html.twig #}
 <twig:Tabler:Empty bordered="{{ true }}" title="No projects yet" subtitle="Create a project to start tracking time and expenses.">
     <twig:block name="icon">
         <twig:Tabler:Empty:Img><img src="/examples/photo-1.jpg" height="128" alt=""></twig:Tabler:Empty:Img>
@@ -67,6 +70,7 @@ Or with an illustration in `Empty:Img`. `bordered` draws a border around the emp
 Children replace the whole content, for rich text in the subtitle:
 
 ```twig {"preview":true}
+{# templates/team/index.html.twig #}
 <twig:Tabler:Empty>
     <twig:Tabler:Empty:Icon><twig:Tabler:Icon name="users" style="font-size: 3rem" /></twig:Tabler:Empty:Icon>
     <twig:Tabler:Empty:Title>No team members</twig:Tabler:Empty:Title>

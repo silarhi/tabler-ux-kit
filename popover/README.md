@@ -6,6 +6,7 @@ a Live Component render), create the popover yourself with `Popover.getOrCreateI
 (`import { Popover } from '@tabler/core'`).
 
 ```twig {"preview":true}
+{# templates/deployment/index.html.twig #}
 <twig:Tabler:Popover title="Deployment #318" content="Deployed to production by Jane Doe, 12 minutes ago.">
     <twig:Tabler:Button variant="default">Details</twig:Tabler:Button>
 </twig:Tabler:Popover>
@@ -20,6 +21,7 @@ a Live Component render), create the popover yourself with `Popover.getOrCreateI
 `title` is optional:
 
 ```twig {"preview":true}
+{# templates/dashboard/index.html.twig #}
 <div class="btn-list justify-content-center py-5">
     {% for placement in ['top', 'bottom', 'left', 'right'] %}
         <twig:Tabler:Popover content="Popover on {{ placement }}." placement="{{ placement }}">
@@ -38,6 +40,7 @@ The focus must land on the wrapper itself, so make it focusable with `tabindex="
 as a button:
 
 ```twig {"preview":true}
+{# templates/job/index.html.twig #}
 <twig:Tabler:Popover title="Retry policy" content="Failed jobs are retried 3 times, 5 minutes apart." placement="bottom" data-bs-trigger="focus" tabindex="0" role="button" class="btn">
     What happens on failure?
 </twig:Tabler:Popover>

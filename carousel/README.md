@@ -4,6 +4,7 @@ A slideshow driven by the Bootstrap JavaScript bundled in `tabler.js`, with no o
 controls and the indicators target it.
 
 ```twig {"preview":true}
+{# templates/office/show.html.twig #}
 <twig:Tabler:Carousel id="carousel-default" controls indicators="3">
     <twig:Tabler:Carousel:Item active><img class="d-block w-100" src="/examples/photo-1.jpg" alt="Office"></twig:Tabler:Carousel:Item>
     <twig:Tabler:Carousel:Item><img class="d-block w-100" src="/examples/photo-2.jpg" alt="Workspace"></twig:Tabler:Carousel:Item>
@@ -24,6 +25,7 @@ Put a `Carousel:Caption` in a slide. `background` adds a dark overlay behind the
 photos:
 
 ```twig {"preview":true}
+{# templates/office/show.html.twig #}
 <twig:Tabler:Carousel id="carousel-captions" controls>
     <twig:Tabler:Carousel:Item active>
         <img class="d-block w-100" src="/examples/photo-1.jpg" alt="">
@@ -48,6 +50,7 @@ photos:
 right:
 
 ```twig {"preview":true}
+{# templates/office/show.html.twig #}
 <twig:Tabler:Carousel id="carousel-dots" indicators="3" indicatorStyle="dots" class="mb-4">
     <twig:Tabler:Carousel:Item active><img class="d-block w-100" src="/examples/photo-1.jpg" alt=""></twig:Tabler:Carousel:Item>
     <twig:Tabler:Carousel:Item><img class="d-block w-100" src="/examples/photo-2.jpg" alt=""></twig:Tabler:Carousel:Item>
@@ -66,6 +69,7 @@ Thumbnails need an image per indicator, so compose them: override the `indicator
 and one `Carousel:Indicator` per slide, each with its `image`:
 
 ```twig {"preview":true}
+{# templates/office/show.html.twig #}
 <twig:Tabler:Carousel id="carousel-thumbs">
     <twig:block name="indicators">
         <twig:Tabler:Carousel:Indicators target="carousel-thumbs" appearance="thumb">
@@ -85,6 +89,7 @@ and one `Carousel:Indicator` per slide, each with its `image`:
 Override the `controls` block with `Carousel:Control` to change the labels read by screen readers, or the markup:
 
 ```twig {"preview":true}
+{# templates/office/show.html.twig #}
 <twig:Tabler:Carousel id="carousel-controls">
     <twig:Tabler:Carousel:Item active><img class="d-block w-100" src="/examples/photo-1.jpg" alt=""></twig:Tabler:Carousel:Item>
     <twig:Tabler:Carousel:Item><img class="d-block w-100" src="/examples/photo-2.jpg" alt=""></twig:Tabler:Carousel:Item>
@@ -101,6 +106,7 @@ Override the `controls` block with `Carousel:Control` to change the labels read 
 `ride="{{ false }}"` to wait for the user (see [boolean props](https://tabler-ux-components.silarhi.dev/getting-started/composition/#boolean-props)):
 
 ```twig {"preview":true}
+{# templates/office/show.html.twig #}
 <twig:Tabler:Carousel id="carousel-fade" fade ride="{{ false }}" controls>
     <twig:Tabler:Carousel:Item active><img class="d-block w-100" src="/examples/photo-1.jpg" alt=""></twig:Tabler:Carousel:Item>
     <twig:Tabler:Carousel:Item><img class="d-block w-100" src="/examples/photo-2.jpg" alt=""></twig:Tabler:Carousel:Item>

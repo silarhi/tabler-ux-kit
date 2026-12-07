@@ -5,6 +5,7 @@ Joins its children into one bar with shared borders, Bootstrap's `btn-group`. Th
 since `Button` defaults to `primary`.
 
 ```twig {"preview":true}
+{# templates/document/show.html.twig #}
 <twig:Tabler:ButtonGroup aria-label="Invoice actions">
     <twig:Tabler:Button variant="default">Edit</twig:Tabler:Button>
     <twig:Tabler:Button variant="default">Duplicate</twig:Tabler:Button>
@@ -22,6 +23,7 @@ since `Button` defaults to `primary`.
 by default: give the toggles of one group the same `name`. `checked` selects one, `disabled` grays it out:
 
 ```twig {"preview":true}
+{# templates/report/index.html.twig #}
 <twig:Tabler:ButtonGroup aria-label="Report period">
     <twig:Tabler:ButtonGroup:Toggle id="period-day" name="period" value="day">Day</twig:Tabler:ButtonGroup:Toggle>
     <twig:Tabler:ButtonGroup:Toggle id="period-week" name="period" value="week" checked="{{ true }}">Week</twig:Tabler:ButtonGroup:Toggle>
@@ -38,6 +40,7 @@ JavaScript is needed, and the value is submitted with the enclosing form.
 `type="checkbox"` lets several toggles be on at once. The label comes from the children or from the `label` prop:
 
 ```twig {"preview":true}
+{# templates/settings/notifications.html.twig #}
 <twig:Tabler:ButtonGroup aria-label="Notification channels">
     <twig:Tabler:ButtonGroup:Toggle id="channel-email" type="checkbox" name="channels[]" value="email" variant="primary" appearance="outline" checked="{{ true }}" label="Email" />
     <twig:Tabler:ButtonGroup:Toggle id="channel-sms" type="checkbox" name="channels[]" value="sms" variant="primary" appearance="outline" label="SMS" />
@@ -51,6 +54,7 @@ A toggle takes the same `variant` and `appearance` values as `Button`, but defau
 neutral button. The checked toggle shows the active state of its color:
 
 ```twig {"preview":true}
+{# templates/invoice/index.html.twig #}
 <div class="btn-list">
     <twig:Tabler:ButtonGroup aria-label="Status filter">
         <twig:Tabler:ButtonGroup:Toggle id="status-all" name="status" value="all" variant="primary" checked="{{ true }}">All</twig:Tabler:ButtonGroup:Toggle>
@@ -74,6 +78,7 @@ neutral button. The checked toggle shows the active state of its color:
 `size` sizes every button of the group (`btn-group-sm`, `btn-group-lg`). Toggles have no size of their own:
 
 ```twig {"preview":true}
+{# templates/styleguide/index.html.twig #}
 <div class="btn-list align-items-center">
     <twig:Tabler:ButtonGroup size="sm" aria-label="Small">
         <twig:Tabler:Button variant="default">Previous</twig:Tabler:Button>
@@ -95,6 +100,7 @@ neutral button. The checked toggle shows the active state of its color:
 `vertical` stacks the buttons (`btn-group-vertical`, instead of `btn-group`):
 
 ```twig {"preview":true}
+{# templates/settings/index.html.twig #}
 <twig:Tabler:ButtonGroup vertical="{{ true }}" aria-label="Account sections">
     <twig:Tabler:ButtonGroup:Toggle id="section-profile" name="section" value="profile" checked="{{ true }}">Profile</twig:Tabler:ButtonGroup:Toggle>
     <twig:Tabler:ButtonGroup:Toggle id="section-security" name="section" value="security">Security</twig:Tabler:ButtonGroup:Toggle>
@@ -108,6 +114,7 @@ Put an icon in the toggle and add the `btn-icon` class. The `class` attribute go
 button; every other attribute goes to the `<input>`, so `aria-label` names the input that receives focus:
 
 ```twig {"preview":true}
+{# templates/document/edit.html.twig #}
 <twig:Tabler:ButtonGroup aria-label="Text alignment">
     <twig:Tabler:ButtonGroup:Toggle id="align-left" name="align" value="left" class="btn-icon" aria-label="Align left" checked="{{ true }}">
         <twig:Tabler:Icon name="align-left" class="icon" />
@@ -128,6 +135,7 @@ To put a dropdown in a group, give the `Dropdown` the `btn-group` class and `rol
 dropdown, so no `Dropdown` is needed.
 
 ```twig {"preview":true}
+{# templates/order/show.html.twig #}
 <div class="btn-list">
     <twig:Tabler:ButtonGroup aria-label="Order actions">
         <twig:Tabler:Button variant="default">Edit</twig:Tabler:Button>

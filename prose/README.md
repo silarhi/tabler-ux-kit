@@ -3,6 +3,7 @@
 Styles freeform HTML you do not control the markup of: rendered Markdown, CMS content, release notes.
 
 ```twig {"preview":true}
+{# templates/release/show.html.twig #}
 <twig:Tabler:Prose>
     <h2>Release notes</h2>
     <p>Version <strong>2.4.0</strong> adds invoice exports and fixes a few bugs.</p>

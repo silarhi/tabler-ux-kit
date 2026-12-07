@@ -1,5 +1,7 @@
 # Dropzone
 
+*Added in 0.15*
+
 A file field with a large area to drop files on (`.dropzone`). `tabler.js` (`data-bs-toggle="dropzone"`) lists the
 chosen files below, each with its name, its size and a remove button, and checks their type, size and count. No
 extra library is needed: this is Tabler's own plugin, which replaces Dropzone.js. Requires Tabler 1.8+.
@@ -49,6 +51,7 @@ red, but it is not part of the value. Check the files on the server too.
 `meta` in red on an `error`. `tabler.js` does not track these rows: they are not part of the value.
 
 ```twig {"preview":true}
+{# templates/document/index.html.twig #}
 <twig:Tabler:Dropzone name="files[]" multiple files="{{ [
     {name: 'annual-report-2025.pdf', meta: '3.4 MB', state: 'uploading', progress: 62},
     {name: 'team-photo.jpg', meta: '1.2 MB', state: 'success'},
@@ -61,11 +64,14 @@ red, but it is not part of the value. Check the files on the server too.
 `url` sends each file to that address as soon as it is added, in its own request (`multipart/form-data`, field
 `paramName`, else the input `name`, else `file`), with a progress bar; the input is then kept empty, so the form does not
 send the files a second time. `autoUpload="{{ false }}"` waits for a call to `upload()`. Add a CSRF token or headers in
-the `upload.bs.dropzone` event:
+the `upload.bs.dropzone` event, here a token given to the component as
+`data-csrf-token="{{ csrf_token('attachment_upload') }}"`:
 
 ```js
-document.querySelector('.dropzone').addEventListener('upload.bs.dropzone', (event) => {
-    event.formData.append('_token', token)
+// assets/app.js
+const dropzone = document.querySelector('.dropzone')
+dropzone.addEventListener('upload.bs.dropzone', (event) => {
+    event.formData.append('_token', dropzone.dataset.csrfToken)
 })
 ```
 
@@ -75,6 +81,7 @@ The tag content replaces the area and the list. `Dropzone:Item` rows rendered by
 `removable`; wire it yourself, `tabler.js` does not act on these rows:
 
 ```twig {"preview":true}
+{# templates/expense/new.html.twig #}
 <twig:Tabler:Dropzone url="/api/upload" paramName="attachment">
     <twig:Tabler:Dropzone:Area>
         <twig:Tabler:Dropzone:Input multiple accept=".pdf" />

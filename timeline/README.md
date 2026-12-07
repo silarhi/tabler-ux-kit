@@ -3,6 +3,7 @@
 A vertical feed of events: an activity log, a deployment history, an audit trail.
 
 ```twig {"preview":true}
+{# templates/dashboard/index.html.twig #}
 <twig:Tabler:Timeline>
     <twig:Tabler:Timeline:Event title="Deployed to production" time="2 hrs ago" text="Release v2.4.0 is live." />
     <twig:Tabler:Timeline:Event title="Backup completed" time="10 hrs ago" text="Nightly backup of db-primary-01." />
@@ -20,6 +21,7 @@ Every event has an icon marker, empty by default. Fill it with the `icon` block 
 `bg-*-lt` class colors it:
 
 ```twig {"preview":true}
+{# templates/dashboard/index.html.twig #}
 <twig:Tabler:Timeline>
     <twig:Tabler:Timeline:Event title="Deployed to production" time="2 hrs ago" text="Release v2.4.0 is live.">
         <twig:block name="icon">
@@ -44,6 +46,7 @@ Every event has an icon marker, empty by default. Fill it with the `icon` block 
 Each prop of `Timeline:Event` has a matching block. Override one, and the others keep rendering from their props:
 
 ```twig {"preview":true}
+{# templates/release/index.html.twig #}
 <twig:Tabler:Timeline>
     <twig:Tabler:Timeline:Event title="Release v2.4.0" time="2 hrs ago">
         <twig:block name="icon">
@@ -64,6 +67,7 @@ Replace the `content` block to build the whole event yourself. It holds the icon
 `<div class="card timeline-event-card">`, so keep that markup:
 
 ```twig {"preview":true}
+{# templates/customer/show.html.twig #}
 <twig:Tabler:Timeline>
     <twig:Tabler:Timeline:Event>
         <twig:block name="content">
@@ -87,6 +91,7 @@ Replace the `content` block to build the whole event yourself. It holds the icon
 `simple` gives a compact timeline without icons:
 
 ```twig {"preview":true}
+{# templates/security/activity.html.twig #}
 <twig:Tabler:Timeline simple>
     <twig:Tabler:Timeline:Event title="Password changed" time="2 hrs ago" text="From 192.0.2.14, Paris." />
     <twig:Tabler:Timeline:Event title="Signed in" time="3 hrs ago" text="From 192.0.2.14, Paris." />

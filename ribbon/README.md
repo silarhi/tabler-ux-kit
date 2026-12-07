@@ -4,6 +4,7 @@ Flags a card. The ribbon is absolutely positioned, so place it inside a position
 [Card](https://tabler-ux-components.silarhi.dev/components/content/card/).
 
 ```twig {"preview":true}
+{# templates/pricing/index.html.twig #}
 <twig:Tabler:Card>
     <twig:Tabler:Ribbon variant="success">New</twig:Tabler:Ribbon>
     <twig:Tabler:Card:Body>
@@ -22,6 +23,7 @@ Flags a card. The ribbon is absolutely positioned, so place it inside a position
 `position` is `end` (the default, the top-right corner), `start`, `top`, `top-start`, `bottom` or `bottom-start`:
 
 ```twig {"preview":true}
+{# templates/product/index.html.twig #}
 <div class="row row-cards">
     {% for position in ['end', 'start', 'top', 'top-start', 'bottom', 'bottom-start'] %}
         <div class="col-sm-4">
@@ -39,6 +41,7 @@ Flags a card. The ribbon is absolutely positioned, so place it inside a position
 `bookmark` turns the ribbon into a bookmark with a notched end:
 
 ```twig {"preview":true}
+{# templates/product/index.html.twig #}
 <div class="row row-cards">
     <div class="col-sm-6">
         <twig:Tabler:Card>
@@ -60,6 +63,7 @@ Flags a card. The ribbon is absolutely positioned, so place it inside a position
 Without `variant`, the ribbon uses Tabler's default color, the primary one.
 
 ```twig {"preview":true}
+{# templates/pricing/index.html.twig #}
 <div class="row row-cards">
     {% for variant in ['primary', 'success', 'danger', 'dark'] %}
         <div class="col-6 col-sm-3">

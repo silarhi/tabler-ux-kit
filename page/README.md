@@ -2,10 +2,11 @@
 
 The layout of an app page: a `.page` holding the navigation, then a `.page-wrapper` with the page header, the body
 and the footer. Direct children go into the body container; the `title` and `pretitle` props render a
-[`PageHeader`](../page-header/) above it, and the `navbar` and `footer` blocks take a [`Navbar`](../navbar/) and a
-[`Footer`](../footer/).
+[`PageHeader`](https://tabler-ux-components.silarhi.dev/components/layout/page-header/) above it, and the `navbar` and `footer` blocks take a [`Navbar`](https://tabler-ux-components.silarhi.dev/components/layout/navbar/) and a
+[`Footer`](https://tabler-ux-components.silarhi.dev/components/layout/footer/).
 
 ```twig {"preview":true}
+{# templates/base.html.twig #}
 <twig:Tabler:Page pretitle="Overview" title="Dashboard">
     <twig:block name="navbar">
         <twig:Tabler:Navbar expand="sm">
@@ -37,6 +38,7 @@ Put a `vertical` navbar in the `navbar` block: Tabler fixes it to the start edge
 offsets the page wrapper by its width.
 
 ```twig {"preview":true}
+{# templates/base.html.twig #}
 <twig:Tabler:Page pretitle="Overview" title="Dashboard">
     <twig:block name="navbar">
         <twig:Tabler:Navbar vertical expand="sm">
@@ -69,6 +71,7 @@ The `actions` block is forwarded to the `actions` block of the `PageHeader`: put
 header is rendered when `title`, `pretitle` or `actions` is set.
 
 ```twig {"preview":true}
+{# templates/invoice/index.html.twig #}
 <twig:Tabler:Page pretitle="Billing" title="Invoices">
     <twig:block name="actions">
         <twig:Tabler:PageHeader:Actions>
@@ -86,7 +89,7 @@ Tabler's narrower `narrow`, `tight` and `slim`. `fluid` adds `layout-fluid` to t
 the page full-width, those of the navbar and the footer included.
 
 ```twig
-<twig:Tabler:Page title="Reports" fluid>…</twig:Tabler:Page>
+<twig:Tabler:Page title="Reports" fluid>{# ... #}</twig:Tabler:Page>
 ```
 
 ## Composed
@@ -95,6 +98,7 @@ Direct children fill the `content` block, inside the body: to build the wrapper 
 with a `Page:Wrapper`. There is no `Page:Header`: wrap a `PageHeader` in a container. Here the whole page is fluid.
 
 ```twig {"preview":true}
+{# templates/report/sales.html.twig #}
 <twig:Tabler:Page>
     <twig:block name="wrapper">
         <twig:Tabler:Page:Wrapper>
@@ -119,6 +123,7 @@ The `header`, `body` and `footer` blocks can also be replaced one by one, for in
 The wrapper fills the page, so replace the `wrapper` block with the centered content.
 
 ```twig {"preview":true}
+{# templates/security/login.html.twig #}
 <twig:Tabler:Page center style="min-height: 20rem">
     <twig:block name="wrapper">
         <div class="container container-tight py-4">
@@ -150,12 +155,13 @@ the `id` it points at, replace the `body` block with a `Page:Body`, and render t
 `outerBlocks`:
 
 ```twig
+{# templates/dashboard/index.html.twig #}
 {# in <body>: <a href="#content" class="visually-hidden-focusable skip-link">Skip to main content</a> #}
 <twig:Tabler:Page title="Dashboard">
     <twig:block name="body">
         <twig:Tabler:Page:Body id="content">{{ block(outerBlocks.content) }}</twig:Tabler:Page:Body>
     </twig:block>
-    …
+    {# ... #}
 </twig:Tabler:Page>
 ```
 
@@ -166,13 +172,14 @@ A page can render both navbars, the vertical one first. Since Tabler 1.5, the ve
 both on screen:
 
 ```twig
-{# <html data-bs-navbar-position="combined"> #}
+{# templates/dashboard/index.html.twig #}
+{# with <html data-bs-navbar-position="combined"> #}
 <twig:Tabler:Page title="Dashboard">
     <twig:block name="navbar">
-        <twig:Tabler:Navbar vertical expand="lg">…</twig:Tabler:Navbar>
-        <twig:Tabler:Navbar>…</twig:Tabler:Navbar>
+        <twig:Tabler:Navbar vertical expand="lg">{# ... #}</twig:Tabler:Navbar>
+        <twig:Tabler:Navbar>{# ... #}</twig:Tabler:Navbar>
     </twig:block>
-    …
+    {# ... #}
 </twig:Tabler:Page>
 ```
 

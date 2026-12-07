@@ -3,6 +3,7 @@
 Names the series of a chart or a progress bar: a colored dot, a label and an optional value. Requires Tabler 1.6+.
 
 ```twig {"preview":true}
+{# templates/dashboard/index.html.twig #}
 <twig:Tabler:Legend:List>
     <twig:Tabler:Legend variant="blue" label="Allowed" value="339.0k" />
     <twig:Tabler:Legend variant="red" label="Denied" value="1.2k" />
@@ -22,6 +23,7 @@ block, and the tag content replaces it (see [Composed](#composed)).
 `size="lg"` puts the label on top and a big value below. `unit` adds a small unit after the value:
 
 ```twig {"preview":true}
+{# templates/server/show.html.twig #}
 <twig:Tabler:Legend:List divided="{{ true }}">
     <twig:Tabler:Legend variant="primary" size="lg" label="P99" value="124" unit="ms" />
     <twig:Tabler:Legend variant="azure" size="lg" label="P95" value="76" unit="ms" />
@@ -40,6 +42,7 @@ block, and the tag content replaces it (see [Composed](#composed)).
 | Palette | `blue` `azure` `indigo` `purple` `pink` `red` `orange` `yellow` `lime` `green` `teal` `cyan` |
 
 ```twig {"preview":true}
+{# templates/dashboard/index.html.twig #}
 <twig:Tabler:Legend:List>
     {% for color in ['primary', 'secondary', 'success', 'danger', 'warning', 'info', 'dark', 'light', 'muted'] %}
         <twig:Tabler:Legend variant="{{ color }}" label="{{ color }}" />
@@ -58,6 +61,7 @@ With `href`, the legend renders an `<a>`, with `button` a `<button type="button"
 series. `active` keeps the hover background, `off` dims a hidden series:
 
 ```twig {"preview":true}
+{# templates/build/show.html.twig #}
 <twig:Tabler:Legend:List>
     <twig:Tabler:Legend variant="green" label="Passed" value="128" href="?status=passed" active="{{ true }}" />
     <twig:Tabler:Legend variant="red" label="Failed" value="4" href="?status=failed" />
@@ -70,6 +74,7 @@ series. `active` keeps the hover background, `off` dims a hidden series:
 `Legend:List` lays the items out in a row. `vertical` stacks them in a column, `divided` draws a line between them:
 
 ```twig {"preview":true}
+{# templates/dashboard/index.html.twig #}
 <twig:Tabler:Legend:List vertical="{{ true }}">
     <twig:Tabler:Legend variant="primary" label="This week" value="2.4M" />
     <twig:Tabler:Legend variant="secondary" label="Last week" value="2.1M" />
@@ -87,6 +92,7 @@ The tag content replaces the `content` block: place `Legend:Dot`, the label and 
 `Legend:Unit` inside the value, or pass `unit` to `Legend:Value`:
 
 ```twig {"preview":true}
+{# templates/server/show.html.twig #}
 <twig:Tabler:Legend variant="indigo" button="{{ true }}">
     <twig:Tabler:Legend:Dot />
     Memory
@@ -102,6 +108,7 @@ The tag content replaces the `content` block: place `Legend:Dot`, the label and 
 sentence or a table cell:
 
 ```twig {"preview":true}
+{# templates/server/show.html.twig #}
 <p class="mb-0">
     <twig:Tabler:Legend:Dot variant="azure" class="me-1" /> api-eu-1 is the reference region.
 </p>
@@ -112,6 +119,7 @@ sentence or a table cell:
 Override the `dot`, `label` or `value` block and keep the others:
 
 ```twig {"preview":true}
+{# templates/server/show.html.twig #}
 <twig:Tabler:Legend variant="danger" label="Errors" value="0.3" unit="%">
     <twig:block name="label"><strong>Errors</strong></twig:block>
 </twig:Tabler:Legend>

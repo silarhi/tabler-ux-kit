@@ -4,6 +4,7 @@ Bootstrap 5 modal markup, opened by a trigger with `data-bs-toggle="modal"` and 
 `tabler.js`.
 
 ```twig {"preview":true}
+{# templates/user/show.html.twig #}
 <twig:Tabler:Button variant="danger" data-bs-toggle="modal" data-bs-target="#delete-user">Delete user</twig:Tabler:Button>
 
 <twig:Tabler:Modal id="delete-user" title="Delete Jane Doe?" text="She loses access to the workspace immediately." />
@@ -20,6 +21,7 @@ unless `dismissible` is `false`, like the modal itself. `blur` blurs the page be
 Attributes go to the root `<div class="modal">`: add `fade` for the open animation.
 
 ```twig {"preview":true}
+{# templates/user/index.html.twig #}
 <twig:Tabler:Button variant="primary" data-bs-toggle="modal" data-bs-target="#invite-user">Invite user</twig:Tabler:Button>
 
 <twig:Tabler:Modal id="invite-user" blur="{{ true }}" class="fade">
@@ -41,6 +43,7 @@ Attributes go to the root `<div class="modal">`: add `fade` for the open animati
 `status` adds a colored bar at its top:
 
 ```twig {"preview":true}
+{# templates/subscription/show.html.twig #}
 <twig:Tabler:Button variant="danger" data-bs-toggle="modal" data-bs-target="#cancel-subscription">Cancel subscription</twig:Tabler:Button>
 
 <twig:Tabler:Modal id="cancel-subscription" size="sm" centered="{{ true }}" status="danger" title="Cancel subscription?" text="The workspace moves to the free plan at the end of the billing period." footer="You can subscribe again at any time." />
@@ -50,6 +53,7 @@ The status bar is rendered outside the `content` block, so a composed modal keep
 sub-components as children:
 
 ```twig {"preview":true}
+{# templates/invoice/show.html.twig #}
 <twig:Tabler:Button variant="success" data-bs-toggle="modal" data-bs-target="#payment-received">Show receipt</twig:Tabler:Button>
 
 <twig:Tabler:Modal id="payment-received" size="sm" centered="{{ true }}" status="success">
@@ -73,6 +77,7 @@ matching block: `header`, `body` or `footer`. The other blocks keep rendering fr
 [Composition](https://tabler-ux-components.silarhi.dev/getting-started/composition/) for how blocks work.
 
 ```twig {"preview":true}
+{# templates/deployment/index.html.twig #}
 <twig:Tabler:Button variant="primary" data-bs-toggle="modal" data-bs-target="#deploy">Deploy</twig:Tabler:Button>
 
 <twig:Tabler:Modal id="deploy" title="Deploy to production?" text="Release v2.4.0 goes live for every customer.">
@@ -92,6 +97,7 @@ removes the close button of the header (see [boolean props](https://tabler-ux-co
 footer button is the only way out:
 
 ```twig {"preview":true}
+{# templates/terms/accept.html.twig #}
 <twig:Tabler:Button variant="primary" data-bs-toggle="modal" data-bs-target="#accept-terms">Continue</twig:Tabler:Button>
 
 <twig:Tabler:Modal id="accept-terms" staticBackdrop="{{ true }}" dismissible="{{ false }}" title="Updated terms of service" text="Accept the new terms to keep using the workspace.">

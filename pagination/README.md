@@ -3,6 +3,7 @@
 Links to the pages of a long list. Mark the current page `active`, and `disabled` the links that lead nowhere.
 
 ```twig {"preview":true}
+{# templates/invoice/index.html.twig #}
 <twig:Tabler:Pagination>
     <twig:Tabler:Pagination:Item disabled>«</twig:Tabler:Pagination:Item>
     <twig:Tabler:Pagination:Item href="?page=1" active>1</twig:Tabler:Pagination:Item>
@@ -24,6 +25,7 @@ item without `href` links to `#`.
 `outline` adds a border to every link, `circle` makes them round. Combine them:
 
 ```twig {"preview":true}
+{# templates/invoice/index.html.twig #}
 <twig:Tabler:Pagination outline>
     <twig:Tabler:Pagination:Item href="?page=1">1</twig:Tabler:Pagination:Item>
     <twig:Tabler:Pagination:Item href="?page=2" active>2</twig:Tabler:Pagination:Item>
@@ -46,6 +48,7 @@ item without `href` links to `#`.
 `size` sets the size of the links: `sm`, `md` (the default) or `lg`:
 
 ```twig {"preview":true}
+{# templates/invoice/index.html.twig #}
 {% for size in ['sm', 'md', 'lg'] %}
     <twig:Tabler:Pagination size="{{ size }}">
         <twig:Tabler:Pagination:Item href="?page=1">1</twig:Tabler:Pagination:Item>
@@ -60,6 +63,7 @@ item without `href` links to `#`.
 The content of an item is free: text, icons, an ellipsis. Compute `active` and `disabled` from the current page:
 
 ```twig {"preview":true}
+{# templates/invoice/index.html.twig #}
 {% set page = 4 %}
 {% set pages = 12 %}
 <twig:Tabler:Pagination>
@@ -84,6 +88,7 @@ the side (`page-prev` or `page-next`) and adds `rel="prev"` or `rel="next"` to t
 `subtitle` adds a small uppercase label above it:
 
 ```twig {"preview":true}
+{# templates/help/invoices.html.twig #}
 <twig:Tabler:Pagination>
     <twig:Tabler:Pagination:Item href="/help/invoices" direction="prev" subtitle="previous" title="Invoices" />
     <twig:Tabler:Pagination:Item href="/help/payments" direction="next" subtitle="next" title="Payments" />

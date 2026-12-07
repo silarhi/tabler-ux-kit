@@ -21,6 +21,7 @@ color of the text and dims with it. The tag content replaces only the label, so 
 `role="status"` and `aria-live="polite"`, so screen readers announce the label and its changes:
 
 ```twig {"preview":true}
+{# templates/assistant/index.html.twig #}
 <div class="d-flex flex-column gap-2">
     <twig:Tabler:TextShimmer label="Thinking…" loader="{{ true }}" live="{{ true }}" />
     <twig:Tabler:TextShimmer loader="{{ true }}" live="{{ true }}" class="text-primary">Reading <strong>report.pdf</strong>…</twig:Tabler:TextShimmer>
@@ -32,6 +33,7 @@ color of the text and dims with it. The tag content replaces only the label, so 
 The shimmer is a mask, so the text keeps its own color: combine it with any text color class.
 
 ```twig {"preview":true}
+{# templates/assistant/index.html.twig #}
 <div class="d-flex flex-column gap-2">
     <twig:Tabler:TextShimmer label="Thinking…" />
     <twig:Tabler:TextShimmer label="Thinking…" class="text-secondary" />
@@ -46,6 +48,7 @@ The shimmer is a mask, so the text keeps its own color: combine it with any text
 dimmed between sweeps:
 
 ```twig {"preview":true}
+{# templates/assistant/index.html.twig #}
 <div class="d-flex flex-column gap-2">
     <twig:Tabler:TextShimmer label="Fast sweep" style="--tblr-text-shimmer-duration: 1s" />
     <twig:Tabler:TextShimmer label="Slow sweep" style="--tblr-text-shimmer-duration: 4s" />
@@ -58,6 +61,7 @@ dimmed between sweeps:
 Place `TextShimmer:Loader` yourself, without the `loader` prop. `tag="div"` renders a block:
 
 ```twig {"preview":true}
+{# templates/document/upload.html.twig #}
 <twig:Tabler:TextShimmer tag="div" live="{{ true }}" class="text-secondary">
     <twig:Tabler:TextShimmer:Loader />
     Uploading 3 files…

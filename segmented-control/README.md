@@ -5,6 +5,7 @@ A row of segments where one is selected, rendered as Tabler's `nav-segmented`. E
 never submit an enclosing form.
 
 ```twig {"preview":true}
+{# templates/report/index.html.twig #}
 <twig:Tabler:SegmentedControl aria-label="Period">
     <twig:Tabler:SegmentedControl:Item active="{{ true }}">Day</twig:Tabler:SegmentedControl:Item>
     <twig:Tabler:SegmentedControl:Item>Week</twig:Tabler:SegmentedControl:Item>
@@ -25,6 +26,7 @@ event to react to it.
 Put an icon before the label with the `nav-link-icon` class:
 
 ```twig {"preview":true}
+{# templates/project/index.html.twig #}
 <twig:Tabler:SegmentedControl aria-label="Layout">
     <twig:Tabler:SegmentedControl:Item active="{{ true }}">
         <twig:Tabler:Icon name="layout-grid" class="nav-link-icon" /> Grid
@@ -41,6 +43,7 @@ Put an icon before the label with the `nav-link-icon` class:
 `disabled` attribute:
 
 ```twig {"preview":true}
+{# templates/invoice/index.html.twig #}
 <twig:Tabler:SegmentedControl fullWidth="{{ true }}" aria-label="Invoice status">
     <twig:Tabler:SegmentedControl:Item active="{{ true }}">All</twig:Tabler:SegmentedControl:Item>
     <twig:Tabler:SegmentedControl:Item>Paid</twig:Tabler:SegmentedControl:Item>
@@ -52,6 +55,7 @@ Put an icon before the label with the `nav-link-icon` class:
 ## Sizes
 
 ```twig {"preview":true}
+{# templates/report/index.html.twig #}
 {% for size in ['sm', 'md', 'lg'] %}
     <div class="mb-3">
         <twig:Tabler:SegmentedControl size="{{ size }}" aria-label="Period">
@@ -68,6 +72,7 @@ Put an icon before the label with the `nav-link-icon` class:
 `vertical` stacks the segments in a column:
 
 ```twig {"preview":true}
+{# templates/settings/profile.html.twig #}
 <twig:Tabler:SegmentedControl vertical="{{ true }}" aria-label="Settings section">
     <twig:Tabler:SegmentedControl:Item active="{{ true }}">
         <twig:Tabler:Icon name="user" class="nav-link-icon" /> Profile
@@ -90,6 +95,7 @@ submitted with the form. Give the control `role="radiogroup"` and an `aria-label
 `choice_style: 'segmented'`.
 
 ```twig {"preview":true}
+{# templates/subscription/new.html.twig #}
 <form>
     <twig:Tabler:SegmentedControl role="radiogroup" aria-label="Billing period">
         <twig:Tabler:SegmentedControl:Option id="billing-monthly" name="billing" value="monthly" label="Monthly" checked />
@@ -131,16 +137,16 @@ Its `type` is `button` unless you pass another one, such as `type="submit"`.
 
 `SegmentedControl:Option` takes these props:
 
-| Prop       | Type   | Default   | Description                                        |
-| ---------- | ------ | --------- | -------------------------------------------------- |
-| `id`       | string | required  | The input id, referenced by the label's `for`      |
-| `name`     | string | `null`    | The input name, shared by the options of a control |
-| `value`    | string | `null`    | The input value                                    |
-| `type`     | string | `'radio'` | `radio` or `checkbox`                              |
-| `checked`  | bool   | `false`   | The selected segment                               |
-| `disabled` | bool   | `false`   | An inactive segment                                |
-| `label`    | string | `null`    | The label text; children replace it                |
-| `icon`     | string | `null`    | An icon before the label (`nav-link-icon`)         |
+| Prop       | Type    | Default   | Description                                        |
+| ---------- | ------- | --------- | -------------------------------------------------- |
+| `id`       | string  | required  | The input id, referenced by the label's `for`      |
+| `name`     | string? | `null`    | The input name, shared by the options of a control |
+| `value`    | string? | `null`    | The input value                                    |
+| `type`     | string  | `'radio'` | `radio` or `checkbox`                              |
+| `checked`  | bool    | `false`   | The selected segment                               |
+| `disabled` | bool    | `false`   | An inactive segment                                |
+| `label`    | string? | `null`    | The label text; children replace it                |
+| `icon`     | string? | `null`    | An icon before the label (`nav-link-icon`)         |
 
 `class` and the attributes prefixed with `label:` go on the `<label>`; every other attribute (`required`,
 `aria-describedby`, `data-*`…) goes on the `<input>`. The `icon` and `content` blocks hold the icon and the label.

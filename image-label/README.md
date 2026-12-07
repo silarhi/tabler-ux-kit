@@ -3,6 +3,7 @@
 A short text or an icon pinned to a corner of an image: "New", "AI", a discount, a video length. Requires Tabler 1.7+.
 
 ```twig {"preview":true}
+{# templates/office/index.html.twig #}
 <div class="d-flex flex-wrap gap-3">
     <twig:Tabler:ImageLabel src="/examples/photo-1.jpg" alt="Open-plan office with desks" width="200" label="New" variant="primary" />
     <twig:Tabler:ImageLabel src="/examples/photo-2.jpg" alt="Meeting room with a long table" icon="player-play" label="1:24" width="200" />
@@ -15,6 +16,7 @@ readable on any photo. `variant` colors it: `primary` `secondary` `success` `dan
 (`bg-{variant}` with its matching `text-{variant}-fg`):
 
 ```twig {"preview":true}
+{# templates/office/index.html.twig #}
 <div class="d-flex flex-wrap gap-3">
     {% for variant in ['primary', 'success', 'warning', 'danger'] %}
         <twig:Tabler:ImageLabel src="/examples/photo-3.jpg" alt="Lounge with sofas by the windows" label="{{ variant }}" variant="{{ variant }}" width="200" />
@@ -32,6 +34,7 @@ The label sits in the bottom end corner. `position` moves it to `top-start`, `to
 follow the text direction, so start and end swap in right-to-left layouts:
 
 ```twig {"preview":true}
+{# templates/office/index.html.twig #}
 <div class="d-flex flex-wrap gap-3">
     {% for position in ['top-start', 'top-end', 'bottom-start', 'bottom-end'] %}
         <twig:Tabler:ImageLabel src="/examples/photo-1.jpg" alt="Open-plan office with desks" width="200" label="{{ position }}" position="{{ position }}" />
@@ -46,6 +49,7 @@ Children replace the image and the label: an `ImageLabel:Image`, which takes any
 `label` kept for assistive technology:
 
 ```twig {"preview":true}
+{# templates/office/index.html.twig #}
 <twig:Tabler:ImageLabel>
     <twig:Tabler:ImageLabel:Image src="/examples/photo-2.jpg" alt="Meeting room with a long table" class="rounded" width="320" />
     <twig:Tabler:ImageLabel:Label position="top-start" variant="danger">Live</twig:Tabler:ImageLabel:Label>

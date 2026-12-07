@@ -3,6 +3,7 @@
 A heading inside the page body, with an optional description, to split a long page into sections.
 
 ```twig {"preview":true}
+{# templates/deployment/index.html.twig #}
 <div class="row row-cards">
     <twig:Tabler:PageSection title="Deployments" description="The last 30 days, all environments." class="col-12" />
     <div class="col-sm-6">
@@ -23,6 +24,7 @@ The root `<div>` has no class of its own: give it the column class it needs in t
 ## Composed
 
 ```twig {"preview":true}
+{# templates/invoice/index.html.twig #}
 <twig:Tabler:PageSection class="col-12">
     <twig:Tabler:PageSection:Title>
         Invoices <twig:Tabler:Badge variant="warning" light="{{ true }}">4 overdue</twig:Tabler:Badge>

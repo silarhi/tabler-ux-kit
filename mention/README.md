@@ -3,6 +3,7 @@
 A rounded chip inside a sentence: a user in a comment, a tag in a post, an app or a color in release notes.
 
 ```twig {"preview":true}
+{# templates/ticket/show.html.twig #}
 <p>
     <twig:Tabler:Mention label="JaneCooper" prefix="@" prefixHidden avatar="/examples/avatar-1.jpg" href="#" />
     assigned ticket #1042 to
@@ -24,6 +25,7 @@ keyboard.
 the sign is kept for assistive technology only (`visually-hidden`), when the design drops it:
 
 ```twig {"preview":true}
+{# templates/ticket/show.html.twig #}
 <p>
     <twig:Tabler:Mention label="EstherHoward" prefix="@" avatar="/examples/avatar-3.jpg" href="#" />
     issued the refund.
@@ -39,6 +41,7 @@ the sign is kept for assistive technology only (`visually-hidden`), when the des
 `count` appends a muted number, for example how many posts carry the tag:
 
 ```twig {"preview":true}
+{# templates/ticket/index.html.twig #}
 <p>
     Filed under <twig:Tabler:Mention label="billing" prefix="#" count="16" href="#" /> and
     <twig:Tabler:Mention label="refunds" prefix="#" count="4" href="#" /> by the support team.
@@ -53,6 +56,7 @@ the sign is kept for assistive technology only (`visually-hidden`), when the des
 alone says nothing to a screen reader or to a color-blind user.
 
 ```twig {"preview":true}
+{# templates/settings/appearance.html.twig #}
 <p>
     Links use <twig:Tabler:Mention label="#066fd1" swatch="blue" /> and overdue invoices use
     <twig:Tabler:Mention label="red" swatch="red" /> in every report.
@@ -64,6 +68,7 @@ alone says nothing to a screen reader or to a color-blind user.
 `logo` adds the square logo of an app or a brand (`Mention:App`), scaled to fit the chip (`bg-cover`):
 
 ```twig {"preview":true}
+{# templates/release/show.html.twig #}
 <p>
     The release notes are on
     <twig:Tabler:Mention label="GitHub" href="#" logo="https://cdn.jsdelivr.net/npm/@tabler/core@1.6.1/dist/img/social/github.svg" />
@@ -79,6 +84,7 @@ Pass children to build the mention yourself. Children replace the whole content,
 `href`:
 
 ```twig {"preview":true}
+{# templates/ticket/show.html.twig #}
 <p>
     Ask
     <twig:Tabler:Mention href="#" data-user-id="42">
@@ -95,6 +101,7 @@ Pass children to build the mention yourself. Children replace the whole content,
 Override a block to change one part and keep the others:
 
 ```twig {"preview":true}
+{# templates/ticket/index.html.twig #}
 <p>
     The
     <twig:Tabler:Mention label="refunds" prefix="#" href="#">

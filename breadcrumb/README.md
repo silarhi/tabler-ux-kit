@@ -3,6 +3,7 @@
 A trail of links from the home page to the current page.
 
 ```twig {"preview":true}
+{# templates/user/show.html.twig #}
 <twig:Tabler:Breadcrumb items="{{ [
     {label: 'Home', href: '/', icon: 'home'},
     {label: 'Users', href: '/users'},
@@ -25,6 +26,7 @@ Pass `Breadcrumb:Item`s as children instead: they replace the `content` block. A
 Mark the current page `active`: it renders as plain text with `aria-current="page"`, even with an `href`.
 
 ```twig {"preview":true}
+{# templates/user/show.html.twig #}
 <twig:Tabler:Breadcrumb>
     <twig:Tabler:Breadcrumb:Item href="/">Home</twig:Tabler:Breadcrumb:Item>
     <twig:Tabler:Breadcrumb:Item href="/users">Users</twig:Tabler:Breadcrumb:Item>
@@ -37,6 +39,7 @@ Mark the current page `active`: it renders as plain text with `aria-current="pag
 `separator` sets the character between items: `default` (a slash), `dots`, `arrows` or `bullets`:
 
 ```twig {"preview":true}
+{# templates/invoice/show.html.twig #}
 {% for separator in ['default', 'dots', 'arrows', 'bullets'] %}
     <twig:Tabler:Breadcrumb separator="{{ separator }}">
         <twig:Tabler:Breadcrumb:Item href="/">Home</twig:Tabler:Breadcrumb:Item>
@@ -51,6 +54,7 @@ Mark the current page `active`: it renders as plain text with `aria-current="pag
 `muted` gives the links the color of the text around them:
 
 ```twig {"preview":true}
+{# templates/deployment/show.html.twig #}
 <twig:Tabler:Breadcrumb muted>
     <twig:Tabler:Breadcrumb:Item href="/">Home</twig:Tabler:Breadcrumb:Item>
     <twig:Tabler:Breadcrumb:Item href="/deployments">Deployments</twig:Tabler:Breadcrumb:Item>

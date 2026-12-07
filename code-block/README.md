@@ -1,5 +1,7 @@
 # CodeBlock
 
+*Added in 0.15*
+
 A snippet of code on a tinted surface (`.code-block`), with a copy button: the `tabler.js` clipboard
 (`data-bs-toggle="clipboard"`) copies the text of the `<pre>`. Without a header, the button floats in the top right
 corner. Requires Tabler 1.8+.
@@ -19,6 +21,7 @@ The copy button targets the `<pre>` by its `id`: pass `id`, or one is generated.
 `title` and `language` add a header; the copy button moves into it:
 
 ```twig {"preview":true}
+{# templates/docs/configuration.html.twig #}
 {% set config = "export default {\n    theme: 'dark',\n    radius: 'lg',\n}" %}
 <twig:Tabler:CodeBlock id="config-code" code="{{ config }}" title="tabler.config.js" language="JavaScript" />
 ```
@@ -29,6 +32,7 @@ The copy button targets the `<pre>` by its `id`: pass `id`, or one is generated.
 `code` prop is split into lines; its indentation is kept, and trailing line breaks are dropped:
 
 ```twig {"preview":true}
+{# templates/docs/clipboard.html.twig #}
 {% set share = "const button = document.querySelector('#share')\n\nClipboard.getOrCreateInstance(button, {\n    text: window.location.href,\n}).copy()" %}
 <twig:Tabler:CodeBlock id="share-code" code="{{ share }}" title="share.js" numbered highlight="{{ [3, 4, 5] }}" />
 ```
@@ -39,6 +43,7 @@ The copy button targets the `<pre>` by its `id`: pass `id`, or one is generated.
 Long lines always scroll horizontally.
 
 ```twig {"preview":true}
+{# templates/docs/clipboard.html.twig #}
 {% set source = "import { Clipboard } from '@tabler/core'\n\nconst button = document.querySelector('#share')\nconst clipboard = Clipboard.getOrCreateInstance(button, {\n    text: window.location.href,\n})\n\nclipboard.copy()" %}
 <twig:Tabler:CodeBlock id="scroll-code" code="{{ source }}" numbered scroll style="--tblr-code-block-max-height: 7rem" />
 ```
@@ -58,6 +63,7 @@ template, and ux-twig-component trims the spaces at the start of a tag's content
 `{{ '    ' }}`. The `code` prop has neither constraint.
 
 ```twig {"preview":true}
+{# templates/docs/setup.html.twig #}
 <twig:Tabler:CodeBlock numbered>
     <twig:Tabler:CodeBlock:Header>
         <twig:Tabler:CodeBlock:Title>src/<strong>Kernel.php</strong></twig:Tabler:CodeBlock:Title>

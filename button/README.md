@@ -4,6 +4,7 @@ Renders a `<button type="button">`, an `<a role="button">` when `href` is set, o
 [`tag`](#other-elements).
 
 ```twig {"preview":true}
+{# templates/settings/profile.html.twig #}
 <div class="btn-list">
     <twig:Tabler:Button variant="default">Cancel</twig:Tabler:Button>
     <twig:Tabler:Button variant="primary">Save changes</twig:Tabler:Button>
@@ -19,6 +20,7 @@ Renders a `<button type="button">`, an `<a role="button">` when `href` is set, o
 `variant` sets the color. `default` is Tabler's neutral button, a plain `.btn`:
 
 ```twig {"preview":true}
+{# templates/styleguide/index.html.twig #}
 <div class="btn-list">
     {% for variant in ['default', 'primary', 'secondary', 'success', 'danger', 'warning', 'info', 'dark', 'light'] %}
         <twig:Tabler:Button variant="{{ variant }}">{{ variant|capitalize }}</twig:Tabler:Button>
@@ -32,6 +34,7 @@ Renders a `<button type="button">`, an `<a role="button">` when `href` is set, o
 background on hover. `link` looks like a link (`btn-link`) and ignores `variant`:
 
 ```twig {"preview":true}
+{# templates/styleguide/index.html.twig #}
 {% for appearance in ['filled', 'outline', 'ghost'] %}
     <div class="btn-list mb-2">
         {% for variant in ['default', 'primary', 'success', 'danger'] %}
@@ -49,6 +52,7 @@ shows a background on hover. Give it an `aria-label`, and group several in
 [ButtonActions](https://tabler-ux-components.silarhi.dev/components/actions/button-actions/):
 
 ```twig {"preview":true}
+{# templates/invoice/index.html.twig #}
 <twig:Tabler:ButtonActions>
     <twig:Tabler:Button appearance="action" aria-label="Edit"><twig:Tabler:Icon name="edit" /></twig:Tabler:Button>
     <twig:Tabler:Button appearance="action" aria-label="Share"><twig:Tabler:Icon name="share" /></twig:Tabler:Button>
@@ -59,6 +63,7 @@ shows a background on hover. Give it an `aria-label`, and group several in
 ## Sizes
 
 ```twig {"preview":true}
+{# templates/styleguide/index.html.twig #}
 <div class="btn-list">
     <twig:Tabler:Button size="sm">Small</twig:Tabler:Button>
     <twig:Tabler:Button size="md">Medium</twig:Tabler:Button>
@@ -76,6 +81,7 @@ Both are hidden from assistive technology. `iconOnly` removes the label padding 
 needs no children, but give it an `aria-label` (or a [`tooltip`](#tooltip), which becomes its label):
 
 ```twig {"preview":true}
+{# templates/user/index.html.twig #}
 <div class="btn-list">
     <twig:Tabler:Button icon="plus">New user</twig:Tabler:Button>
     <twig:Tabler:Button variant="default" iconEnd="arrow-right">Next step</twig:Tabler:Button>
@@ -89,6 +95,7 @@ The `icon` and `iconEnd` blocks replace the generated icons. You can also put th
 the `icon` class:
 
 ```twig {"preview":true}
+{# templates/styleguide/index.html.twig #}
 <div class="btn-list">
     <twig:Tabler:Button variant="primary">
         <twig:Tabler:Icon name="plus" class="icon" /> New user
@@ -108,6 +115,7 @@ the `icon` class:
 `animateIcon` animates the icon when the button is hovered:
 
 ```twig {"preview":true}
+{# templates/styleguide/index.html.twig #}
 <div class="btn-list">
     <twig:Tabler:Button variant="default" animateIcon="pulse"><twig:Tabler:Icon name="heart" class="icon" /> Pulse</twig:Tabler:Button>
     <twig:Tabler:Button variant="default" animateIcon="rotate"><twig:Tabler:Icon name="refresh" class="icon" /> Rotate</twig:Tabler:Button>
@@ -125,6 +133,7 @@ updates it on toggle). They work on a link too: Bootstrap reads `data-bs-target`
 navigation; set its `href` to `#<id>` so the link still points to the target without JavaScript.
 
 ```twig {"preview":true}
+{# templates/user/index.html.twig #}
 <div class="btn-list mb-3">
     <twig:Tabler:Button variant="danger" icon="trash" modal="button-delete-user">Delete user</twig:Tabler:Button>
     <twig:Tabler:Button variant="default" icon="menu-2" offcanvas="button-menu">Menu</twig:Tabler:Button>
@@ -148,6 +157,7 @@ Bootstrap reads a single `data-bs-toggle`, so set only one of them: when several
 `iconOnly` button, it is also the `aria-label`, unless you pass one:
 
 ```twig {"preview":true}
+{# templates/post/edit.html.twig #}
 <div class="btn-list">
     <twig:Tabler:Button variant="default" tooltip="Saves a draft, visible only to you">Save draft</twig:Tabler:Button>
     <twig:Tabler:Button variant="default" appearance="ghost" icon="settings" iconOnly="{{ true }}" tooltip="Settings" />
@@ -164,6 +174,7 @@ a [Tooltip](https://tabler-ux-components.silarhi.dev/components/overlays/tooltip
 `pill` rounds the corners fully, `square` removes the radius:
 
 ```twig {"preview":true}
+{# templates/styleguide/index.html.twig #}
 <div class="btn-list">
     <twig:Tabler:Button variant="primary" pill="{{ true }}">Pill</twig:Tabler:Button>
     <twig:Tabler:Button variant="primary" square="{{ true }}">Square</twig:Tabler:Button>
@@ -179,6 +190,7 @@ a [Tooltip](https://tabler-ux-components.silarhi.dev/components/overlays/tooltip
 adds the `disabled` class, `aria-disabled="true"` and `tabindex="-1"`.
 
 ```twig {"preview":true}
+{# templates/deployment/show.html.twig #}
 <div class="btn-list">
     <twig:Tabler:Button variant="primary" loading="{{ true }}">Deploying</twig:Tabler:Button>
     <twig:Tabler:Button variant="primary" disabled="{{ true }}">Disabled button</twig:Tabler:Button>
@@ -192,6 +204,7 @@ With `href`, the button renders an `<a>` and `type` is ignored. Without it, `typ
 default:
 
 ```twig {"preview":true}
+{# templates/user/index.html.twig #}
 <div class="btn-list">
     <twig:Tabler:Button href="/users/42" variant="secondary" appearance="ghost">View profile</twig:Tabler:Button>
     <twig:Tabler:Button type="submit" variant="primary">Create invoice</twig:Tabler:Button>
@@ -199,6 +212,8 @@ default:
 ```
 
 ## Other elements
+
+*Added in 0.14*
 
 `tag` picks the element: `button`, `a`, `label` or `span`. Left `null` (the default), it is an `<a>` with `href` and a
 `<button>` without; an explicit `tag` wins over `href`. A `label` or a `span` gets no `type`, `href` nor `role`, and
@@ -209,6 +224,7 @@ the input inside, hidden with `visually-hidden` so it stays focusable. The `disa
 disable the input too.
 
 ```twig {"preview":true}
+{# templates/import/index.html.twig #}
 <div class="btn-list">
     <twig:Tabler:Button tag="label" icon="upload">
         <input type="file" name="import" accept=".csv" class="visually-hidden">
@@ -232,6 +248,7 @@ disable the input too.
 `floating` pins the button to the bottom corner of the viewport (`btn-floating`), for the main action of a page:
 
 ```twig {"preview":true}
+{# templates/ticket/index.html.twig #}
 <twig:Tabler:Button variant="primary" floating="{{ true }}" iconOnly="{{ true }}" aria-label="New ticket">
     <twig:Tabler:Icon name="plus" class="icon" />
 </twig:Tabler:Button>
@@ -254,7 +271,7 @@ forwarded to the button:
 | `appearance`  | string  | `'filled'`  | `filled` `outline` `ghost` `link` (`btn-link`) `action` (`btn-action`); `link` and `action` ignore `variant`  |
 | `size`        | string  | `'md'`      | `sm` `md` `lg` `xl`                                                                                           |
 | `href`        | string? | `null`      | Renders `<a href role="button">` instead of `<button>`, unless `tag` names another element                    |
-| `tag`         | string? | `null`      | `button` `a` `label` `span`; `null` for `<a>` with `href`, else `<button>`                                    |
+| `tag`         | string? | `null`      | *Added in 0.14* `button` `a` `label` `span`; `null` for `<a>` with `href`, else `<button>`           |
 | `type`        | string  | `'button'`  | `button` `submit` `reset`, only on a `<button>`                                                               |
 | `pill`        | bool    | `false`     | Fully rounded corners (`btn-pill`)                                                                            |
 | `square`      | bool    | `false`     | No border radius (`btn-square`)                                                                               |

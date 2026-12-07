@@ -5,6 +5,7 @@ interactive star rating, which lets the user pick a score, relies on a third-par
 covered.
 
 ```twig {"preview":true}
+{# templates/product/show.html.twig #}
 <div class="d-flex align-items-center gap-2">
     <twig:Tabler:StarRating value="4" />
     <span class="text-secondary">4.0 (128 reviews)</span>
@@ -21,6 +22,7 @@ covered.
 `value="3.5"` colors 3 stars. Round the score yourself and pass the exact one in `aria-label`:
 
 ```twig {"preview":true}
+{# templates/product/show.html.twig #}
 <div class="d-flex flex-column gap-2">
     <twig:Tabler:StarRating value="5" />
     <twig:Tabler:StarRating value="3" />
@@ -37,6 +39,7 @@ covered.
 [Icon](https://tabler-ux-components.silarhi.dev/components/content/icon/#filled).
 
 ```twig {"preview":true}
+{# templates/product/show.html.twig #}
 <div class="d-flex flex-column gap-2">
     <twig:Tabler:StarRating value="4" variant="orange" />
     <twig:Tabler:StarRating value="4" filled />
@@ -52,6 +55,7 @@ The stars follow the font size of the row, `0.75rem` by default. Pass a font siz
 `--tblr-stars-gap` CSS variable sets the space between the stars.
 
 ```twig {"preview":true}
+{# templates/product/show.html.twig #}
 <div class="d-flex flex-column gap-2">
     <twig:Tabler:StarRating value="4" />
     <twig:Tabler:StarRating value="4" class="fs-3" />
@@ -66,6 +70,7 @@ star icons are hidden from assistive technology (`aria-hidden="true"`). Also sho
 so it does not rely on color alone:
 
 ```twig {"preview":true}
+{# templates/product/reviews.html.twig #}
 <div class="card">
     <div class="list-group list-group-flush">
         {% for review in [
@@ -95,6 +100,7 @@ composed rating gets no default label, since it cannot count the stars: pass an 
 `role="img"`.
 
 ```twig {"preview":true}
+{# templates/order/show.html.twig #}
 <twig:Tabler:StarRating aria-label="Delivery: 3 out of 4">
     <twig:Tabler:StarRating:Star active variant="azure" icon="truck" />
     <twig:Tabler:StarRating:Star active variant="azure" icon="truck" />

@@ -3,6 +3,7 @@
 A bordered block of rows: a settings menu, a list of records, an activity feed, the steps of an onboarding.
 
 ```twig {"preview":true}
+{# templates/settings/_menu.html.twig #}
 <twig:Tabler:ListGroup tag="nav" items="{{ [
     {label: 'Profile', href: '/settings/profile', active: true},
     {label: 'Notifications', href: '/settings/notifications'},
@@ -28,6 +29,7 @@ the hover and focus style of an actionable item (`list-group-item-action`). Othe
 forces that style on or off, here off for the last link:
 
 ```twig {"preview":true}
+{# templates/invoice/index.html.twig #}
 <twig:Tabler:ListGroup>
     <twig:Tabler:ListGroup:Item href="/invoices/1042">Invoice #1042: a link</twig:Tabler:ListGroup:Item>
     <twig:Tabler:ListGroup:Item button data-invoice="1043">Invoice #1043: a button</twig:Tabler:ListGroup:Item>
@@ -39,6 +41,7 @@ forces that style on or off, here off for the last link:
 In a `ul` or `ol` list group, set `tag="li"` on each item that is not a link nor a button:
 
 ```twig {"preview":true}
+{# templates/docs/installation.html.twig #}
 <twig:Tabler:ListGroup tag="ul">
     <twig:Tabler:ListGroup:Item tag="li" label="PHP 8.4 or later" />
     <twig:Tabler:ListGroup:Item tag="li" label="Symfony 7.4 or later" />
@@ -55,6 +58,7 @@ presence turns the item into a row. The title and the description are cut with a
 `ListGroup:Description` for a longer text.
 
 ```twig {"preview":true}
+{# templates/team/index.html.twig #}
 <twig:Tabler:ListGroup>
     {% for user in [
         {name: 'Jane Cooper', role: 'UI designer', avatar: '/examples/avatar-1.jpg', seen: '2 h'},
@@ -77,6 +81,7 @@ items. The slots are `<span>`s, valid in a link, a button or a label item too (`
 Each one is a block of the item (`media`, `body`, `meta`, then an empty `actions`), to replace a single slot:
 
 ```twig {"preview":true}
+{# templates/mail/index.html.twig #}
 <twig:Tabler:ListGroup tag="nav" items="{{ [
     {href: '/inbox', icon: 'inbox', title: 'Inbox', description: '3 unread messages', meta: '9:41'},
     {href: '/drafts', icon: 'file-text', title: 'Drafts', description: 'Last edited yesterday'},
@@ -91,6 +96,7 @@ JavaScript (`list-group-selectable`, Tabler 1.7+). Use `tag="label"` items, so a
 input:
 
 ```twig {"preview":true}
+{# templates/team/members.html.twig #}
 <twig:Tabler:ListGroup selectable>
     {% for user in [
         {id: 12, name: 'Jane Cooper', role: 'UI designer', checked: true},
@@ -114,6 +120,7 @@ makes it a Bootstrap collapse, open with `show`, and the parent its toggle; `lis
 turns it over while the group is open:
 
 ```twig {"preview":true}
+{# templates/base.html.twig #}
 <twig:Tabler:ListGroup>
     <twig:Tabler:ListGroup:Item button icon="folder" title="Projects" data-bs-toggle="collapse" data-bs-target="#list-group-projects" aria-expanded="true" aria-controls="list-group-projects">
         <twig:block name="meta">
@@ -134,6 +141,7 @@ turns it over while the group is open:
 (`list-group-sm`, `list-group-lg`, Tabler 1.7+).
 
 ```twig {"preview":true}
+{# templates/dashboard/index.html.twig #}
 {% for size in ['sm', null, 'lg'] %}
     <twig:Tabler:ListGroup size="{{ size }}" class="mb-3" items="{{ [
         {label: (size ?? 'Default') ~ ' item'},
@@ -144,11 +152,12 @@ turns it over while the group is open:
 
 ## Active and disabled
 
-`active` marks the current item, with `aria-current="true"`. `disabled` greys out an item the user cannot pick. A
+`active` marks the current item, with `aria-current="true"`. `disabled` grays out an item the user cannot pick. A
 disabled link loses its `href` and gets `aria-disabled="true"` and `tabindex="-1"`, so it cannot be followed nor
 focused. A disabled button gets the `disabled` attribute.
 
 ```twig {"preview":true}
+{# templates/project/index.html.twig #}
 <twig:Tabler:ListGroup>
     <twig:Tabler:ListGroup:Item href="/projects/website" active>Website redesign</twig:Tabler:ListGroup:Item>
     <twig:Tabler:ListGroup:Item href="/projects/mobile-app">Mobile app</twig:Tabler:ListGroup:Item>
@@ -162,6 +171,7 @@ focused. A disabled button gets the `disabled` attribute.
 `variant` tints an item: `primary` `secondary` `success` `danger` `warning` `info` `dark` `light`.
 
 ```twig {"preview":true}
+{# templates/activity/index.html.twig #}
 <twig:Tabler:ListGroup>
     <twig:Tabler:ListGroup:Item variant="success">Deployment #318 succeeded</twig:Tabler:ListGroup:Item>
     <twig:Tabler:ListGroup:Item variant="warning">Disk usage on db-01 is at 85%</twig:Tabler:ListGroup:Item>
@@ -175,6 +185,7 @@ focused. A disabled button gets the `disabled` attribute.
 `numbered` numbers the items with a CSS counter. Use it on an `<ol>`, so the order is in the markup too:
 
 ```twig {"preview":true}
+{# templates/onboarding/index.html.twig #}
 <twig:Tabler:ListGroup tag="ol" numbered items="{{ [
     {label: 'Create your organization'},
     {label: 'Invite your team'},
@@ -188,6 +199,7 @@ focused. A disabled button gets the `disabled` attribute.
 (`sm` `md` `lg` `xl` `xxl`), the items stack below it and line up from it:
 
 ```twig {"preview":true}
+{# templates/invoice/index.html.twig #}
 <twig:Tabler:ListGroup horizontal="md" class="mb-3">
     <twig:Tabler:ListGroup:Item>Draft: 4</twig:Tabler:ListGroup:Item>
     <twig:Tabler:ListGroup:Item>Sent: 12</twig:Tabler:ListGroup:Item>
@@ -207,6 +219,7 @@ the items the horizontal padding of the card (`card-list-group`). `ListGroup:Hea
 with a small uppercase label:
 
 ```twig {"preview":true}
+{# templates/dashboard/index.html.twig #}
 <div class="card">
     <div class="card-header">
         <h3 class="card-title">Recent activity</h3>
@@ -228,6 +241,7 @@ the trailing edge of the item. `show` keeps the action visible, here for a user 
 item out with a grid to put the action at the end:
 
 ```twig {"preview":true}
+{# templates/user/index.html.twig #}
 <div class="card">
     <twig:Tabler:ListGroup flush hoverable>
         {% for user in [
@@ -267,6 +281,7 @@ margin of 1.25rem, the padding of a card body: in one, the labels line up with t
 highlight spans the full width of the card.
 
 ```twig {"preview":true}
+{# templates/mail/index.html.twig #}
 <div class="card">
     <div class="card-body">
         <twig:Tabler:ListGroup tag="nav" transparent>

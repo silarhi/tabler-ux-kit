@@ -4,6 +4,7 @@ Renders one of the [Tabler Icons](https://tabler.io/icons) as `<i class="ti ti-{
 `@tabler/icons-webfont` stylesheet, see [Installation](https://tabler-ux-components.silarhi.dev/getting-started/installation/).
 
 ```twig {"preview":true}
+{# templates/dashboard/index.html.twig #}
 <twig:Tabler:Icon name="server" />
 <twig:Tabler:Icon name="users" />
 <twig:Tabler:Icon name="file-invoice" />
@@ -22,6 +23,7 @@ Without `size`, the icon follows the font size of its parent. `size` gives it a 
 `sm` (1rem), `md` (2.5rem) or `lg` (3.5rem). `inline` is 1rem and aligned with the text around it:
 
 ```twig {"preview":true}
+{# templates/dashboard/index.html.twig #}
 <twig:Tabler:Icon name="server" size="sm" />
 <twig:Tabler:Icon name="server" />
 <twig:Tabler:Icon name="server" size="md" />
@@ -36,6 +38,7 @@ Without `size`, the icon follows the font size of its parent. `size` gives it a 
 `filled` renders the filled variant of the icon (`ti-filled ti-filled-{name}`):
 
 ```twig {"preview":true}
+{# templates/dashboard/index.html.twig #}
 <div class="d-flex align-items-center gap-3 fs-1">
     <twig:Tabler:Icon name="star" variant="warning" />
     <twig:Tabler:Icon name="star" variant="warning" filled />
@@ -77,6 +80,7 @@ The `<svg>` gets Tabler's `icon` class, which sizes SVG icons, and the same `var
 `icon` prop takes these names too, since the components render it with `Icon`:
 
 ```twig {"preview":true}
+{# templates/dashboard/index.html.twig #}
 <div class="d-flex align-items-center gap-3">
     <twig:Tabler:Icon name="tabler:check" variant="success" />
     <twig:Tabler:Icon name="tabler:star" variant="warning" />
@@ -95,6 +99,7 @@ see the [UX Icons documentation](https://symfony.com/bundles/ux-icons/current/in
 `variant` sets the color (`text-{variant}`):
 
 ```twig {"preview":true}
+{# templates/dashboard/index.html.twig #}
 {% for variant in ['primary', 'secondary', 'success', 'danger', 'warning', 'info', 'dark', 'light'] %}
     <twig:Tabler:Icon name="circle-check" variant="{{ variant }}" class="fs-1" />
 {% endfor %}
@@ -105,6 +110,7 @@ see the [UX Icons documentation](https://symfony.com/bundles/ux-icons/current/in
 `animation` is `pulse`, `tada` or `rotate`:
 
 ```twig {"preview":true}
+{# templates/dashboard/index.html.twig #}
 <twig:Tabler:Icon name="heart" variant="danger" animation="pulse" />
 <twig:Tabler:Icon name="bell" variant="warning" animation="tada" />
 <twig:Tabler:Icon name="refresh" variant="primary" animation="rotate" />
@@ -117,6 +123,7 @@ Without `size` and `variant`, the icon inherits the font size and color of its p
 meaning on its own:
 
 ```twig {"preview":true}
+{# templates/invoice/index.html.twig #}
 <div class="d-flex align-items-center gap-3">
     <twig:Tabler:Button variant="primary">
         <twig:Tabler:Icon name="plus" class="me-1" /> New invoice
@@ -134,6 +141,7 @@ an `aria-label` with more context, or `aria-hidden="true"` when the text next to
 keeps the icon decorative (no `role` nor `aria-label`):
 
 ```twig {"preview":true}
+{# templates/import/show.html.twig #}
 <div class="d-flex align-items-center gap-3">
     <span>Last sync 14:00 <twig:Tabler:Icon name="info-circle" class="text-secondary" tooltip="Synced every hour" /></span>
     <twig:Tabler:Icon name="alert-triangle" variant="warning" tooltip="2 rows were skipped" />

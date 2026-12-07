@@ -16,6 +16,7 @@ Use the sub-components for anything richer than a string. `Card:Header` takes a 
 `<div>`, and an `actions` block for a `Card:Actions` at the end of the header:
 
 ```twig {"preview":true}
+{# templates/invoice/show.html.twig #}
 <twig:Tabler:Card>
     <twig:Tabler:Card:Header title="Invoice #2026-0142" subtitle="Acme Corp, due October 31">
         <twig:block name="actions">
@@ -37,6 +38,7 @@ Use the sub-components for anything richer than a string. `Card:Header` takes a 
 `start`:
 
 ```twig {"preview":true}
+{# templates/server/index.html.twig #}
 <div class="row row-cards">
     <div class="col-sm-4">
         <twig:Tabler:Card status="success" title="api-1" text="Healthy, 99.98% uptime." />
@@ -53,6 +55,7 @@ Use the sub-components for anything richer than a string. `Card:Header` takes a 
 The border is rendered outside the `content` block, so a composed card keeps it:
 
 ```twig {"preview":true}
+{# templates/project/settings.html.twig #}
 <twig:Tabler:Card status="danger" statusPosition="start">
     <twig:Tabler:Card:Header>
         <twig:Tabler:Card:Title>Danger zone</twig:Tabler:Card:Title>
@@ -72,6 +75,7 @@ The border is rendered outside the `content` block, so a composed card keeps it:
 `love` `mellow` `ocean` `psychedelic` `rainbow` `snow` `sun`.
 
 ```twig {"preview":true}
+{# templates/styleguide/index.html.twig #}
 <div class="row row-cards">
     {% for preset in ['disco', 'gold', 'love', 'mellow', 'ocean', 'psychedelic', 'rainbow', 'snow', 'sun'] %}
         <div class="col-sm-4">
@@ -86,6 +90,7 @@ It also takes a color (`primary` `secondary` `success` `danger` `warning` `info`
 `end` or `bottom`), and `gradientAnimated` slowly shifts it:
 
 ```twig {"preview":true}
+{# templates/styleguide/index.html.twig #}
 <div class="row row-cards">
     <div class="col-sm-6">
         <twig:Tabler:Card gradient="{{ true }}" title="Default" text="A bare gradient uses the primary color." />
@@ -107,6 +112,7 @@ It also takes a color (`primary` `secondary` `success` `danger` `warning` `info`
 `dashed` draws a dashed border, for an empty slot or an "add" placeholder:
 
 ```twig {"preview":true}
+{# templates/server/index.html.twig #}
 <twig:Tabler:Card dashed="{{ true }}">
     <twig:Tabler:Card:Body class="text-center text-secondary">
         <twig:Tabler:Icon name="plus" /> Add a server
@@ -123,6 +129,7 @@ body and disables pointer events (`card-inactive`). `rotate` tilts the card: `st
 `right` to the other (`card-rotate-*`).
 
 ```twig {"preview":true}
+{# templates/styleguide/index.html.twig #}
 <div class="row row-cards">
     <div class="col-sm-4">
         <twig:Tabler:Card borderless="{{ true }}" title="Borderless" text="No border around the card." />
@@ -150,6 +157,7 @@ body and disables pointer events (`card-inactive`). `rotate` tilts the card: `st
 `size` sets the padding: `sm`, `md` (the default) or `lg`.
 
 ```twig {"preview":true}
+{# templates/styleguide/index.html.twig #}
 <div class="row row-cards">
     {% for size in ['sm', 'md', 'lg'] %}
         <div class="col-sm-4">
@@ -166,6 +174,7 @@ With `href`, the card renders as an `<a>`, so the whole card is clickable. `link
 (`card-link-rotate`):
 
 ```twig {"preview":true}
+{# templates/deployment/index.html.twig #}
 <div class="row row-cards">
     <div class="col-sm-4">
         <twig:Tabler:Card href="/deployments/1842" link="{{ true }}" title="Deployment #1842" text="main, deployed 2 hours ago." />
@@ -181,11 +190,14 @@ With `href`, the card renders as an `<a>`, so the whole card is clickable. `link
 
 ## Tooltip
 
+*Added in 0.14*
+
 `tooltip` sets the `title` and `data-bs-toggle="tooltip"` on the card itself, which `tabler.js` turns into a Bootstrap
 tooltip: the hover hint of a link card. It is the only way to give the card an HTML `title`, since the `title` prop is
 the header. An explicit `data-bs-toggle` wins over the generated one:
 
 ```twig {"preview":true}
+{# templates/deployment/index.html.twig #}
 <div class="row row-cards">
     <div class="col-sm-6">
         <twig:Tabler:Card href="/deployments/1842" link="{{ true }}" title="Deployment #1842" text="main, deployed 2 hours ago." tooltip="Open the deployment logs" />
@@ -195,12 +207,15 @@ the header. An explicit `data-bs-toggle` wins over the generated one:
 
 ## Element
 
+*Added in 0.13*
+
 `tag` picks the root element: `div` (the default), or a sectioning element when the card is a unit of the page,
 `article`, `section`, `aside` or `nav`. `href` takes precedence over it. `tag="details"` makes a collapsible card
 without JavaScript: give its `Card:Header` `tag="summary"`, the toggle, and the `open` attribute to show it expanded.
 `Card:Header` also takes `tag="header"`:
 
 ```twig {"preview":true}
+{# templates/blog/show.html.twig #}
 <div class="row row-cards">
     <div class="col-sm-6">
         <twig:Tabler:Card tag="article" title="Release notes" subtitle="Version 2.0" text="Dark mode, faster search and a new export." />
@@ -221,6 +236,7 @@ default), `bottom`, `start` or `end`, or `full` for every corner (`card-img`). P
 for `bottom`. `alt` defaults to an empty string, for a decorative image.
 
 ```twig {"preview":true}
+{# templates/office/index.html.twig #}
 <div class="row row-cards">
     <div class="col-sm-6">
         <twig:Tabler:Card>
@@ -249,6 +265,7 @@ for `bottom`. `alt` defaults to an empty string, for a decorative image.
 that darkens the bottom of the image, so white text stays readable (`card-img-overlay-dark`):
 
 ```twig {"preview":true}
+{# templates/blog/index.html.twig #}
 <div class="row row-cards">
     <div class="col-sm-6">
         <twig:Tabler:Card>
@@ -269,6 +286,7 @@ that darkens the bottom of the image, so white text stays readable (`card-img-ov
 above the overlay. Put `text-white` on the text itself, since headings set their own color:
 
 ```twig {"preview":true}
+{# templates/office/index.html.twig #}
 <div class="row row-cards">
     <div class="col-sm-6">
         <twig:Tabler:Card>
@@ -297,6 +315,7 @@ An [Avatar](https://tabler-ux-components.silarhi.dev/components/content/avatar/#
 [Table](https://tabler-ux-components.silarhi.dev/components/content/table/#in-a-card) edge to edge in a card, set its `card` prop.
 
 ```twig {"preview":true}
+{# templates/project/show.html.twig #}
 <twig:Tabler:Card>
     <twig:Tabler:Card:Header>
         <twig:Tabler:Card:Title>Installation</twig:Tabler:Card:Title>
@@ -313,6 +332,7 @@ An [Avatar](https://tabler-ux-components.silarhi.dev/components/content/avatar/#
 [Tabs](https://tabler-ux-components.silarhi.dev/components/navigation/tabs/) bar and a `Tabs:Content` in it, and give each `Tabs:Pane` the `card` class:
 
 ```twig {"preview":true}
+{# templates/invoice/show.html.twig #}
 <twig:Tabler:Card:Tabs>
     <twig:Tabler:Tabs>
         <twig:Tabler:Tabs:Item target="card-tabs-overview" active="{{ true }}">Overview</twig:Tabler:Tabs:Item>
@@ -339,6 +359,7 @@ An [Avatar](https://tabler-ux-components.silarhi.dev/components/content/avatar/#
 hidden from assistive technology:
 
 ```twig {"preview":true}
+{# templates/billing/index.html.twig #}
 <div class="row row-cards">
     <div class="col-sm-6">
         <twig:Tabler:Card>
@@ -367,6 +388,7 @@ hidden from assistive technology:
 screen readers, and defaults to the percentage. `Card:Meta` renders a muted secondary line:
 
 ```twig {"preview":true}
+{# templates/dashboard/index.html.twig #}
 <div class="row row-cards">
     <div class="col-sm-6">
         <twig:Tabler:Card>
@@ -386,6 +408,7 @@ screen readers, and defaults to the percentage. `Card:Meta` renders a muted seco
 `<button type="button">` without. Wrap several of them in a `<div class="d-flex">` to share the edge:
 
 ```twig {"preview":true}
+{# templates/team/index.html.twig #}
 <div class="row row-cards">
     <div class="col-sm-6">
         <twig:Tabler:Card>
@@ -409,6 +432,7 @@ screen readers, and defaults to the percentage. `Card:Meta` renders a muted seco
 body a height or a `max-height`:
 
 ```twig {"preview":true}
+{# templates/dashboard/index.html.twig #}
 <twig:Tabler:Card>
     <twig:Tabler:Card:Header>
         <twig:Tabler:Card:Title>Activity</twig:Tabler:Card:Title>
@@ -423,9 +447,11 @@ body a height or a `max-height`:
 
 ## Blocks
 
-`title`, `text` and `footer` each have a matching block. Override one, and the others keep rendering from their props:
+The `header` block renders the `title` and `subtitle` props, `body` the `text` prop and `footer` the `footer` prop.
+Override one, and the others keep rendering from their props:
 
 ```twig {"preview":true}
+{# templates/dashboard/index.html.twig #}
 <twig:Tabler:Card title="Revenue" text="$12,400 this month." footer="Updated today">
     <twig:block name="header">
         <twig:Tabler:Card:Header>
@@ -443,29 +469,29 @@ Passing children replaces the `content` block, and so the three blocks. The stat
 
 ## Props
 
-| Prop                | Type         | Default | Description                                                                                                                |
-| ------------------- | ------------ | ------- | -------------------------------------------------------------------------------------------------------------------------- |
-| `size`              | string       | `'md'`  | `sm` `md` `lg`: the padding                                                                                                |
-| `status`            | string?      | `null`  | Status border color, rendered with `Card:Status`: `primary` `secondary` `success` `danger` `warning` `info` `dark` `light` |
-| `statusPosition`    | string       | `'top'` | `top` `bottom` `start`                                                                                                     |
-| `gradient`          | bool\|string | `null`  | Gradient background: `true` for the default, a color as for `status`, or a preset (see above)                              |
-| `gradientDirection` | string?      | `null`  | `start` `end` `bottom`: where the gradient starts                                                                          |
-| `gradientAnimated`  | bool         | `false` | Slowly shifts the gradient (`card-gradient-animated`)                                                                      |
-| `dashed`            | bool         | `false` | Dashed border (`card-dashed`)                                                                                              |
-| `borderless`        | bool         | `false` | No border on the card, its header and its footer (`card-borderless`)                                                       |
-| `transparent`       | bool         | `false` | No background and no shadow, a dashed border (`card-transparent`)                                                          |
-| `stacked`           | bool         | `false` | Draws a second card behind this one (`card-stacked`)                                                                       |
-| `active`            | bool         | `false` | Marks the card as selected (`card-active`)                                                                                 |
-| `inactive`          | bool         | `false` | Dims the body and disables pointer events (`card-inactive`)                                                                |
-| `rotate`            | string?      | `null`  | `start` `end` `left` `right`: tilts the card (`card-rotate-*`)                                                             |
-| `link`              | bool\|string | `false` | Hover effect for a link card: `true` (`card-link`), `pop` (`card-link-pop`) or `rotate` (`card-link-rotate`)               |
-| `title`             | string?      | `null`  | Rendered with `Card:Header` and `Card:Title`                                                                               |
-| `subtitle`          | string?      | `null`  | Rendered with `Card:Header` and `Card:Subtitle`, under the title                                                           |
-| `text`              | string?      | `null`  | Rendered with `Card:Body`                                                                                                  |
-| `footer`            | string?      | `null`  | Rendered with `Card:Footer`                                                                                                |
-| `tag`               | string       | `'div'` | `div` `article` `section` `aside` `nav` `details`: the root element                                                        |
-| `href`              | string?      | `null`  | Renders an `<a href>` instead of the `tag` element                                                                         |
-| `tooltip`           | string?      | `null`  | Tooltip text (`title`, `data-bs-toggle="tooltip"`) on the card, e.g. the hover hint of a link card                         |
+| Prop                | Type          | Default | Description                                                                                                                 |
+| ------------------- | ------------- | ------- | --------------------------------------------------------------------------------------------------------------------------- |
+| `size`              | string        | `'md'`  | `sm` `md` `lg`: the padding                                                                                                 |
+| `status`            | string?       | `null`  | Status border color, rendered with `Card:Status`: `primary` `secondary` `success` `danger` `warning` `info` `dark` `light`  |
+| `statusPosition`    | string        | `'top'` | `top` `bottom` `start`                                                                                                      |
+| `gradient`          | bool\|string? | `null`  | Gradient background: `true` for the default, a color as for `status`, or a preset (see above)                               |
+| `gradientDirection` | string?       | `null`  | `start` `end` `bottom`: where the gradient starts                                                                           |
+| `gradientAnimated`  | bool          | `false` | Slowly shifts the gradient (`card-gradient-animated`)                                                                       |
+| `dashed`            | bool          | `false` | Dashed border (`card-dashed`)                                                                                               |
+| `borderless`        | bool          | `false` | No border on the card, its header and its footer (`card-borderless`)                                                        |
+| `transparent`       | bool          | `false` | No background and no shadow, a dashed border (`card-transparent`)                                                           |
+| `stacked`           | bool          | `false` | Draws a second card behind this one (`card-stacked`)                                                                        |
+| `active`            | bool          | `false` | Marks the card as selected (`card-active`)                                                                                  |
+| `inactive`          | bool          | `false` | Dims the body and disables pointer events (`card-inactive`)                                                                 |
+| `rotate`            | string?       | `null`  | `start` `end` `left` `right`: tilts the card (`card-rotate-*`)                                                              |
+| `link`              | bool\|string  | `false` | Hover effect for a link card: `true` (`card-link`), `pop` (`card-link-pop`) or `rotate` (`card-link-rotate`)                |
+| `title`             | string?       | `null`  | Rendered with `Card:Header` and `Card:Title`                                                                                |
+| `subtitle`          | string?       | `null`  | Rendered with `Card:Header` and `Card:Subtitle`, under the title                                                            |
+| `text`              | string?       | `null`  | Rendered with `Card:Body`                                                                                                   |
+| `footer`            | string?       | `null`  | Rendered with `Card:Footer`                                                                                                 |
+| `tag`               | string        | `'div'` | *Added in 0.13* `div` `article` `section` `aside` `nav` `details`: the root element                                |
+| `href`              | string?       | `null`  | Renders an `<a href>` instead of the `tag` element                                                                          |
+| `tooltip`           | string?       | `null`  | *Added in 0.14* Tooltip text (`title`, `data-bs-toggle="tooltip"`) on the card, e.g. the hover hint of a link card |
 
 Other attributes go to the root `<div class="card">` (or the `tag` element, or `<a>`).
 
@@ -492,11 +518,11 @@ Other attributes go to the root `<div class="card">` (or the `tag` element, or `
 
 `Card:Header`:
 
-| Prop       | Type    | Default | Description                                                                               |
-| ---------- | ------- | ------- | ----------------------------------------------------------------------------------------- |
-| `title`    | string? | `null`  | Rendered with `Card:Title`                                                                |
-| `subtitle` | string? | `null`  | Rendered with `Card:Subtitle`; the title and the subtitle are then wrapped in a `<div>`   |
-| `tag`      | string  | `'div'` | `div` `header` `summary`: the element, `summary` for the toggle of a `tag="details"` card |
+| Prop       | Type    | Default | Description                                                                                                        |
+| ---------- | ------- | ------- | ------------------------------------------------------------------------------------------------------------------ |
+| `title`    | string? | `null`  | Rendered with `Card:Title`                                                                                         |
+| `subtitle` | string? | `null`  | Rendered with `Card:Subtitle`; the title and the subtitle are then wrapped in a `<div>`                            |
+| `tag`      | string  | `'div'` | *Added in 0.13* `div` `header` `summary`: the element, `summary` for the toggle of a `tag="details"` card |
 
 Its children replace its `content` block, as before: `<twig:Tabler:Card:Header><twig:Tabler:Card:Title>…` still works.
 

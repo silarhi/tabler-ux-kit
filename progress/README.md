@@ -3,6 +3,7 @@
 A progress bar: a storage quota, an upload, a task completion rate.
 
 ```twig {"preview":true}
+{# templates/account/storage.html.twig #}
 <div class="d-flex mb-2">
     <div>Storage</div>
     <div class="ms-auto">57%</div>
@@ -19,6 +20,7 @@ The `label` is visually hidden: show the value next to the bar yourself, as abov
 ## Variants
 
 ```twig {"preview":true}
+{# templates/dashboard/index.html.twig #}
 {% for variant in ['primary', 'secondary', 'success', 'danger', 'warning', 'info', 'dark', 'light'] %}
     <twig:Tabler:Progress value="{{ 30 + loop.index * 8 }}" variant="{{ variant }}" class="mb-2" />
 {% endfor %}
@@ -27,6 +29,7 @@ The `label` is visually hidden: show the value next to the bar yourself, as abov
 ## Sizes
 
 ```twig {"preview":true}
+{# templates/dashboard/index.html.twig #}
 {% for size in ['sm', 'md', 'lg', 'xl'] %}
     <twig:Tabler:Progress value="64" size="{{ size }}" class="mb-3" />
 {% endfor %}
@@ -45,6 +48,7 @@ For work of unknown length, `indeterminate` animates the bar and ignores `value`
 `striped` draws diagonal stripes on the bar, `animated` also moves them:
 
 ```twig {"preview":true}
+{# templates/import/show.html.twig #}
 <twig:Tabler:Progress value="45" variant="info" striped="{{ true }}" class="mb-3" />
 <twig:Tabler:Progress value="72" variant="success" animated="{{ true }}" label="Import: 72%" />
 ```
@@ -55,6 +59,7 @@ Put several `Progress:Bar` in one track to split it into segments. The children 
 render:
 
 ```twig {"preview":true}
+{# templates/server/show.html.twig #}
 <twig:Tabler:Progress size="lg">
     <twig:Tabler:Progress:Bar value="44" variant="primary" label="Databases: 44%" />
     <twig:Tabler:Progress:Bar value="19" variant="info" label="Backups: 19%" />
@@ -65,6 +70,7 @@ render:
 `separated` adds a gap between the bars:
 
 ```twig {"preview":true}
+{# templates/server/show.html.twig #}
 <twig:Tabler:Progress size="lg" separated="{{ true }}">
     <twig:Tabler:Progress:Bar value="44" variant="primary" label="Databases: 44%" />
     <twig:Tabler:Progress:Bar value="19" variant="info" label="Backups: 19%" />
@@ -72,7 +78,7 @@ render:
 </twig:Tabler:Progress>
 ```
 
-## Labelled segments
+## Labeled segments
 
 `Progress:Stacked` follows Bootstrap 5.3's stacked markup (`progress-stacked`): each `Progress:Segment` is its own
 track, sized to its share, with its own `role="progressbar"` and `aria-label`; the fill inside it has no role. Use it
@@ -81,6 +87,7 @@ such as the share of each file type in a storage quota. `separated` adds a gap b
 (`progress-separated`):
 
 ```twig {"preview":true}
+{# templates/account/storage.html.twig #}
 <div class="mb-2">Storage: 72 GB of 100 GB</div>
 <twig:Tabler:Progress:Stacked separated="{{ true }}">
     <twig:Tabler:Progress:Segment value="32" label="Photos: 32 GB" />

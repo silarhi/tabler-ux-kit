@@ -5,6 +5,7 @@ Wraps its children in a `<span>` carrying Bootstrap's tooltip data attributes. `
 create the tooltip yourself with `Tooltip.getOrCreateInstance(element)` (`import { Tooltip } from '@tabler/core'`).
 
 ```twig {"preview":true}
+{# templates/invoice/show.html.twig #}
 <twig:Tabler:Tooltip title="Send the invoice to the customer">
     <twig:Tabler:Button variant="primary">Send</twig:Tabler:Button>
 </twig:Tabler:Tooltip>
@@ -17,6 +18,7 @@ create the tooltip yourself with `Tooltip.getOrCreateInstance(element)` (`import
 ## Placements
 
 ```twig {"preview":true}
+{# templates/dashboard/index.html.twig #}
 <div class="btn-list justify-content-center py-5">
     {% for placement in ['top', 'bottom', 'left', 'right'] %}
         <twig:Tabler:Tooltip title="Tooltip on {{ placement }}" placement="{{ placement }}">
@@ -33,6 +35,7 @@ The tooltip flips to the opposite side when there is no room for the requested o
 The wrapper is an inline `<span>`, so it works on a word or a date as well as on a button:
 
 ```twig {"preview":true}
+{# templates/deployment/index.html.twig #}
 <p>
     Last deployment:
     <twig:Tabler:Tooltip title="2026-10-12 14:32 UTC" class="text-decoration-underline">2 hours ago</twig:Tabler:Tooltip>
@@ -45,6 +48,7 @@ A disabled button fires no mouse event, but its wrapper still does. Make the wra
 and `d-inline-block`, so keyboard users get the tooltip too:
 
 ```twig {"preview":true}
+{# templates/user/index.html.twig #}
 <twig:Tabler:Tooltip title="Only admins can delete users" class="d-inline-block" tabindex="0">
     <twig:Tabler:Button variant="danger" disabled="{{ true }}">Delete user</twig:Tabler:Button>
 </twig:Tabler:Tooltip>

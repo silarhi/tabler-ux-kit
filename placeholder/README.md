@@ -3,6 +3,7 @@
 Skeleton blocks that stand in for text, buttons or cards while the real content loads.
 
 ```twig {"preview":true}
+{# templates/dashboard/index.html.twig #}
 <div class="placeholder-glow">
     <twig:Tabler:Placeholder width="7" />
     <twig:Tabler:Placeholder width="4" />
@@ -25,6 +26,7 @@ paragraph before it.
 ## Sizes
 
 ```twig {"preview":true}
+{# templates/dashboard/index.html.twig #}
 <twig:Tabler:Placeholder width="12" size="lg" />
 <twig:Tabler:Placeholder width="12" />
 <twig:Tabler:Placeholder width="12" size="sm" />
@@ -36,6 +38,7 @@ paragraph before it.
 Wrap placeholders in `.placeholder-glow` to make them pulse, or in `.placeholder-wave` to sweep a shine across them:
 
 ```twig {"preview":true}
+{# templates/dashboard/index.html.twig #}
 <div class="placeholder-glow mb-3">
     <twig:Tabler:Placeholder width="12" />
 </div>
@@ -49,6 +52,7 @@ Wrap placeholders in `.placeholder-glow` to make them pulse, or in `.placeholder
 A skeleton of a card, hidden from assistive technology with `aria-hidden`:
 
 ```twig {"preview":true}
+{# templates/dashboard/index.html.twig #}
 <twig:Tabler:Card aria-hidden="true">
     <twig:Tabler:Card:Body class="placeholder-glow">
         <twig:Tabler:Placeholder width="6" size="lg" class="mb-3" />

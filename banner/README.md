@@ -1,5 +1,7 @@
 # Banner
 
+*Added in 0.15*
+
 A one-line strip for a message that concerns the whole site: an announcement, a trial that ends soon, a planned
 maintenance (`.banner`). Links inside take the banner color and an underline. Requires Tabler 1.8+.
 
@@ -20,6 +22,7 @@ Put the banner first in `.page`: it sits above the navbar, and next to the sideb
 site-wide banner a `label`: it becomes a landmark (`role="region"`) that screen reader users can find and skip.
 
 ```twig {"preview":true}
+{# templates/base.html.twig #}
 <div class="page">
     <twig:Tabler:Banner variant="primary" message="We have a new pricing page." link="Take a look" dismissible label="Announcement" />
     <header class="navbar navbar-expand-md d-print-none">
@@ -36,6 +39,7 @@ The default banner is dark. `variant` takes a theme color (`primary`, `success`,
 `teal`, `orange`…):
 
 ```twig {"preview":true}
+{# templates/base.html.twig #}
 <div class="d-flex flex-column gap-2">
     <twig:Tabler:Banner message="Scheduled maintenance on Sunday, 2:00 to 4:00 UTC." />
     <twig:Tabler:Banner variant="primary" message="We have a new pricing page." link="Take a look" />
@@ -49,6 +53,7 @@ The default banner is dark. `variant` takes a theme color (`primary`, `success`,
 `light` tints the background instead of filling it. `start` aligns the text to the start edge instead of the center:
 
 ```twig {"preview":true}
+{# templates/base.html.twig #}
 <div class="d-flex flex-column gap-2">
     <twig:Tabler:Banner variant="primary" light message="We have a new pricing page." link="Take a look" />
     <twig:Tabler:Banner variant="warning" light message="Your trial ends in 3 days." link="Upgrade now" />
@@ -73,6 +78,7 @@ The tag content replaces the message, the link and the button: write rich text, 
 `Banner:Dismiss` where you want them. An icon is any element with the `icon` class:
 
 ```twig {"preview":true}
+{# templates/base.html.twig #}
 <twig:Tabler:Banner variant="danger" label="Billing">
     <twig:Tabler:Icon name="alert-triangle" class="icon" />
     Your last payment <strong>failed</strong>. <twig:Tabler:Banner:Link href="/billing">Update the card</twig:Tabler:Banner:Link>

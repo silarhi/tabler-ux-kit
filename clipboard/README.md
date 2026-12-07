@@ -4,6 +4,7 @@ A copy button handled by `tabler.js` (`data-bs-toggle="clipboard"`, Tabler 1.6+)
 copy: a field gives its value, any other element its text.
 
 ```twig {"preview":true}
+{# templates/settings/api_keys.html.twig #}
 <div class="input-group">
     <input type="text" id="api-key" class="form-control" value="tblr_live_8f2c41d0a7" readonly>
     <twig:Tabler:Clipboard target="#api-key" />
@@ -24,6 +25,7 @@ copied state lasts in milliseconds (2000 by default, `0` keeps it). The button i
 with `class`.
 
 ```twig {"preview":true}
+{# templates/invoice/show.html.twig #}
 <div class="btn-list">
     <twig:Tabler:Clipboard text="composer require silarhi/tabler-ux-components" label="Copy command" feedback="Copied!" class="btn-primary" />
     <twig:Tabler:Clipboard text="https://example.com/invoices/1042" label="Copy link" feedback="Link copied" delay="5000" class="btn-sm" />
@@ -36,6 +38,7 @@ Use the sub-components for icon states. `tabler.js` hides the `Clipboard:Feedbac
 the `Clipboard:Label`. Give an icon-only button an `aria-label`:
 
 ```twig {"preview":true}
+{# templates/settings/webhooks.html.twig #}
 <div class="input-group">
     <input type="text" id="webhook-url" class="form-control" value="https://example.com/hooks/deploy" readonly>
     <twig:Tabler:Clipboard target="#webhook-url" class="btn-icon" aria-label="Copy the webhook URL">
@@ -53,6 +56,7 @@ placed directly in the button, and the label and feedback wrappers push it off c
 `label` and `feedback` each have a matching block. Override one, and the other keeps rendering from its prop:
 
 ```twig {"preview":true}
+{# templates/invoice/show.html.twig #}
 <twig:Tabler:Clipboard text="INV-2026-1042" label="Copy reference">
     <twig:block name="feedback">
         <twig:Tabler:Clipboard:Feedback class="text-green">

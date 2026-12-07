@@ -7,6 +7,7 @@ gap: each button is a square larger than its icon, which leaves room between the
 is printed.
 
 ```twig {"preview":true}
+{# templates/invoice/show.html.twig #}
 <twig:Tabler:Card>
     <twig:Tabler:Card:Header>
         <twig:Tabler:Card:Title>Invoice INV-0142</twig:Tabler:Card:Title>
@@ -34,6 +35,7 @@ Put the actions in the last cell of each row, and name the item in each `aria-la
 `Dropdown:Toggle` the `btn-action` class and `noCaret`:
 
 ```twig {"preview":true}
+{# templates/invoice/index.html.twig #}
 <twig:Tabler:Table vcenter="{{ true }}">
     <thead>
         <tr><th>Invoice</th><th>Customer</th><th class="w-1"><span class="visually-hidden">Actions</span></th></tr>

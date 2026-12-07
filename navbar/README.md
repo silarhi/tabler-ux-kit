@@ -3,6 +3,7 @@
 The main navigation of an app: a header across the top of the page, or a vertical sidebar.
 
 ```twig {"preview":true}
+{# templates/base.html.twig #}
 <twig:Tabler:Navbar expand="sm">
     <twig:Tabler:Navbar:Toggler target="navbar-menu" />
     <twig:Tabler:Navbar:Brand href="/">Acme Admin</twig:Tabler:Navbar:Brand>
@@ -28,6 +29,7 @@ Below the `expand` breakpoint, the nav collapses behind the toggler (it needs `t
 collapsed here: click the toggler.
 
 ```twig {"preview":true}
+{# templates/base.html.twig #}
 <twig:Tabler:Navbar expand="xl">
     <twig:Tabler:Navbar:Toggler target="navbar-collapsed-menu" />
     <twig:Tabler:Navbar:Brand href="/">Acme Admin</twig:Tabler:Navbar:Brand>
@@ -46,6 +48,7 @@ collapse panel. Tabler 1.6.1 does not align it in a horizontal navbar, where it 
 `class="ms-auto"`, as here, to push it to the end side.
 
 ```twig {"preview":true}
+{# templates/base.html.twig #}
 <twig:Tabler:Navbar expand="sm">
     <twig:Tabler:Navbar:Toggler target="navbar-side-menu" />
     <twig:Tabler:Navbar:Brand href="/">Acme Admin</twig:Tabler:Navbar:Brand>
@@ -68,6 +71,7 @@ collapse panel. Tabler 1.6.1 does not align it in a horizontal navbar, where it 
 with a `bg-*` class as here. `data-bs-theme="dark"` on the navbar switches both.
 
 ```twig {"preview":true}
+{# templates/base.html.twig #}
 <twig:Tabler:Navbar expand="sm" dark class="bg-dark">
     <twig:Tabler:Navbar:Brand href="/">Acme Admin</twig:Tabler:Navbar:Brand>
     <twig:Tabler:Navbar:Nav>
@@ -82,6 +86,7 @@ with a `bg-*` class as here. `data-bs-theme="dark"` on the navbar switches both.
 `floating` detaches the navbar from the edges around it, with a margin and rounded corners:
 
 ```twig {"preview":true}
+{# templates/base.html.twig #}
 <twig:Tabler:Navbar expand="sm" floating>
     <twig:Tabler:Navbar:Brand href="/">Acme Admin</twig:Tabler:Navbar:Brand>
     <twig:Tabler:Navbar:Nav>
@@ -98,6 +103,7 @@ container. `Navbar:SectionTitle` labels a group of items, `Navbar:Side` pins its
 nav, and `Navbar:Footer`, outside the nav, holds a zone below it, such as the user menu.
 
 ```twig {"preview":true}
+{# templates/base.html.twig #}
 <twig:Tabler:Navbar vertical expand="sm">
     <twig:Tabler:Navbar:Toggler target="sidebar-menu" />
     <twig:Tabler:Navbar:Brand href="/">Acme Admin</twig:Tabler:Navbar:Brand>
@@ -126,6 +132,7 @@ nav, and `Navbar:Footer`, outside the nav, holds a zone below it, such as the us
 separators. `folded="hover"` unfolds it on hover and keyboard focus, as here:
 
 ```twig {"preview":true}
+{# templates/base.html.twig #}
 <twig:Tabler:Navbar vertical expand="sm" folded="hover">
     <twig:Tabler:Navbar:Toggler target="folded-menu" />
     <twig:Tabler:Navbar:Brand href="/"><twig:Tabler:Icon name="bolt" /></twig:Tabler:Navbar:Brand>

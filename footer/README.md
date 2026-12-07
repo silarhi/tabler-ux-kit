@@ -1,10 +1,11 @@
 # Footer
 
 The footer at the bottom of a page: a copyright line and links on the start side, more links on the end side. Put it
-in the `footer` block of a [`Page`](../page/), or at the end of a `Page:Wrapper`: Tabler pushes it to the bottom of the
+in the `footer` block of a [`Page`](https://tabler-ux-components.silarhi.dev/components/layout/page/), or at the end of a `Page:Wrapper`: Tabler pushes it to the bottom of the
 page. It is hidden when the page is printed (`d-print-none`).
 
 ```twig {"preview":true}
+{# templates/base.html.twig #}
 <twig:Tabler:Footer
     copyright="Copyright © 2026 Acme. All rights reserved."
     links="{{ [{label: 'v1.2.0', href: '/changelog'}] }}"
@@ -35,6 +36,7 @@ of your own, built with `Footer:Links` and `Footer:Item`. Here the end side is a
 children fill the `content` block, which holds the whole row inside the container: they replace both sides.
 
 ```twig {"preview":true}
+{# templates/base.html.twig #}
 <twig:Tabler:Footer transparent>
     <twig:block name="copyright">
         <twig:Tabler:Footer:Item>Copyright © 2026 <a href="/" class="link-secondary">Acme</a>. All rights reserved.</twig:Tabler:Footer:Item>

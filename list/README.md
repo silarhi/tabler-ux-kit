@@ -4,6 +4,7 @@ A `<ul>` with Tabler's list helpers, for a list that needs no borders: people, l
 procedure. For bordered rows, use [List group](https://tabler-ux-components.silarhi.dev/components/content/list-group/).
 
 ```twig {"preview":true}
+{# templates/team/index.html.twig #}
 <twig:Tabler:List separated="{{ true }}" unstyled="{{ true }}" class="mb-0">
     {% for person in [
         {name: 'Jane Cooper', role: 'Account manager', avatar: '/examples/avatar-1.jpg'},
@@ -34,6 +35,7 @@ lines of text. `unstyled` removes the bullets and the indent (`list-unstyled`).
 dot between the items (`list-inline-dots`), and has no effect without `inline`:
 
 ```twig {"preview":true}
+{# templates/base.html.twig #}
 <twig:Tabler:List inline="{{ true }}" dots="{{ true }}" class="mb-0">
     <twig:Tabler:List:Item><a href="/docs" class="link-secondary">Documentation</a></twig:Tabler:List:Item>
     <twig:Tabler:List:Item><a href="/license" class="link-secondary">License</a></twig:Tabler:List:Item>
@@ -46,6 +48,7 @@ dot between the items (`list-inline-dots`), and has no effect without `inline`:
 `ordered` renders an `<ol>`, for items whose order matters:
 
 ```twig {"preview":true}
+{# templates/docs/installation.html.twig #}
 <twig:Tabler:List ordered="{{ true }}" class="mb-0">
     <twig:Tabler:List:Item>Install the bundle with Composer.</twig:Tabler:List:Item>
     <twig:Tabler:List:Item>Load the Tabler stylesheet and script.</twig:Tabler:List:Item>
@@ -60,6 +63,7 @@ The first icon of each item is its marker, centered on the first line: the `icon
 list colors every marker, `variant` on an item only its own:
 
 ```twig {"preview":true}
+{# templates/pricing/index.html.twig #}
 <twig:Tabler:List icon variant="success" class="mb-0">
     {% for feature in ['Unlimited projects', 'Priority support', 'Custom domains'] %}
         <twig:Tabler:List:Item icon="check">{{ feature }}</twig:Tabler:List:Item>
@@ -72,6 +76,7 @@ With `icon`, `inline` lays short entries out in a row that wraps (`list-icon-inl
 items get no `list-inline-item`:
 
 ```twig {"preview":true}
+{# templates/contact/index.html.twig #}
 <twig:Tabler:List icon inline class="mb-0">
     <twig:Tabler:List:Item icon="mail">hello@example.com</twig:Tabler:List:Item>
     <twig:Tabler:List:Item icon="phone">+33 5 61 00 00 00</twig:Tabler:List:Item>
