@@ -6,7 +6,7 @@
             <twig:Tabler:Button>Hover me</twig:Tabler:Button>
         </twig:Tabler:Tooltip>
 
-    Requires Bootstrap's tooltip JS to be initialised.
+    Requires Bootstrap's tooltip JS to be initialized.
 
     Props:
       title      — tooltip text
@@ -20,5 +20,5 @@
     placement = 'top',
 %}
 
-<span data-bs-toggle="tooltip" data-bs-placement="{{ placement }}" data-bs-title="{{ title }}" {{ attributes }}>{## The element the tooltip is attached to. #}{%- block content %}{% endblock -%}</span>
+<span data-bs-toggle="tooltip" data-bs-placement="{{ placement }}" data-bs-title="{{ title }}"{{ attributes }}>{## The element the tooltip is attached to. #}{%- block content %}{% endblock -%}</span>
 {% endapply ~%}

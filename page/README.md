@@ -82,6 +82,19 @@ header is rendered when `title`, `pretitle` or `actions` is set.
 </twig:Tabler:Page>
 ```
 
+## Heading level
+
+*Added in 0.17*
+
+The page title is an `<h2>` by default, as in `PageHeader`. Make it the single `<h1>` of the page, the heading that
+assistive technologies jump to, with `titleTag="h1"`: it is forwarded to the `PageHeader`, so a base layout sets it
+once without composing the header.
+
+```twig
+{# templates/dashboard/index.html.twig #}
+<twig:Tabler:Page title="Dashboard" titleTag="h1">{# ... #}</twig:Tabler:Page>
+```
+
 ## Container
 
 `container` sets the `container-*` of the header and the body: `xl` by default, `sm`, `md`, `lg`, `xxl`, `fluid`, or
@@ -191,13 +204,14 @@ header, through the `header` block.
 
 ## Props
 
-| Prop        | Type    | Default | Description                                                                      |
-| ----------- | ------- | ------- | -------------------------------------------------------------------------------- |
-| `title`     | string? | `null`  | Page title, rendered with `PageHeader`                                           |
-| `pretitle`  | string? | `null`  | Small overline above the title, rendered with `PageHeader`                       |
-| `container` | string  | `'xl'`  | Suffix of the `container-*` of the header and the body                           |
-| `fluid`     | bool    | `false` | Full-width containers in the whole page (`layout-fluid`)                         |
-| `center`    | bool    | `false` | Centers the children of the page vertically (`page-center`), e.g. a sign-in card |
+| Prop        | Type    | Default | Description                                                                                        |
+| ----------- | ------- | ------- | -------------------------------------------------------------------------------------------------- |
+| `title`     | string? | `null`  | Page title, rendered with `PageHeader`                                                             |
+| `pretitle`  | string? | `null`  | Small overline above the title, rendered with `PageHeader`                                         |
+| `titleTag`  | string  | `'h2'`  | *Added in 0.17* `h1` to `h6`: the heading element of the title, forwarded to `PageHeader` |
+| `container` | string  | `'xl'`  | Suffix of the `container-*` of the header and the body                                             |
+| `fluid`     | bool    | `false` | Full-width containers in the whole page (`layout-fluid`)                                           |
+| `center`    | bool    | `false` | Centers the children of the page vertically (`page-center`), e.g. a sign-in card                   |
 
 Other attributes go to the root `<div class="page">`.
 

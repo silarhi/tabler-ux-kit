@@ -1,5 +1,5 @@
 {#
-    Tabler Flag — a country, territory or organisation flag (`.flag .flag-country-{code}`),
+    Tabler Flag — a country, territory or organization flag (`.flag .flag-country-{code}`),
     drawn at a 5:4 ratio. Needs Tabler's flags plugin: load `tabler-flags.css` (or
     `tabler-flags.min.css`) next to `tabler.css`.
 
@@ -44,5 +44,5 @@
 ) %}
 
 <span class="{{ flag.apply({size: size ?? ''}, 'flag-country-' ~ code|lower, attributes.render('class')) }}"
-    {%- if label is not null %} role="img" aria-label="{{ label }}"{% else %} aria-hidden="true"{% endif %} {{ attributes.without('class') }}></span>
+    {{- attributes.without('class').defaults({role: label is not null ? 'img' : null, 'aria-label': label, 'aria-hidden': label is null ? 'true' : null}|filter(v => v is not null)) }}></span>
 {% endapply ~%}

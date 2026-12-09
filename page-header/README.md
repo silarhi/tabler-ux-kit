@@ -27,6 +27,21 @@ title keeps coming from the props.
 </twig:Tabler:PageHeader>
 ```
 
+## Heading level
+
+*Added in 0.17*
+
+The title is an `<h2>` by default. When it is the top-level heading of the page, the single `<h1>` that assistive
+technologies jump to, set `titleTag="h1"`; any level from `h1` to `h6` works, and the `page-title` class keeps the same
+look. Composed, give the level to `PageHeader:Title` with `tag`:
+
+```twig
+{# templates/invoice/index.html.twig #}
+<twig:Tabler:PageHeader pretitle="Billing" title="Invoices" titleTag="h1" />
+
+<twig:Tabler:PageHeader:Title tag="h1">Invoices</twig:Tabler:PageHeader:Title>
+```
+
 ## Composed
 
 Direct children replace the `content` block, which holds the whole grid row: the `pretitle` and `title` props are no
@@ -53,10 +68,11 @@ longer rendered. Rebuild the `.row` yourself, here to add an avatar next to the 
 
 ## Props
 
-| Prop       | Type    | Default | Description                         |
-| ---------- | ------- | ------- | ----------------------------------- |
-| `pretitle` | string? | `null`  | Rendered with `PageHeader:Pretitle` |
-| `title`    | string? | `null`  | Rendered with `PageHeader:Title`    |
+| Prop       | Type    | Default | Description                                                                                              |
+| ---------- | ------- | ------- | -------------------------------------------------------------------------------------------------------- |
+| `pretitle` | string? | `null`  | Rendered with `PageHeader:Pretitle`                                                                      |
+| `title`    | string? | `null`  | Rendered with `PageHeader:Title`                                                                         |
+| `titleTag` | string  | `'h2'`  | *Added in 0.17* `h1` to `h6`: the heading element of the title, the `tag` of `PageHeader:Title` |
 
 Other attributes go to the root `<div class="page-header d-print-none">`.
 
@@ -65,8 +81,14 @@ Other attributes go to the root `<div class="page-header d-print-none">`.
 | Component             | Renders                                                            |
 | --------------------- | ------------------------------------------------------------------ |
 | `PageHeader:Pretitle` | `<div class="page-pretitle">`                                      |
-| `PageHeader:Title`    | `<h2 class="page-title">`                                          |
+| `PageHeader:Title`    | `<h2 class="page-title">`, or the heading of its `tag`             |
 | `PageHeader:Actions`  | `<div class="col-auto ms-auto">` around a `<div class="btn-list">` |
+
+`PageHeader:Title`:
+
+| Prop  | Type   | Default | Description                                                                                                   |
+| ----- | ------ | ------- | ------------------------------------------------------------------------------------------------------------- |
+| `tag` | string | `'h2'`  | *Added in 0.17* `h1` to `h6`: the heading element, `h1` when it is the top-level heading of the page |
 
 ## Blocks
 
