@@ -64,6 +64,9 @@ around it, and the children are its content:
 
 For a `Button`, use its [`tooltip`](https://tabler-ux-components.silarhi.dev/components/actions/button/#tooltip) prop.
 
+*Added in 0.20* A void element, such as a checkbox `input`, renders without content or closing tag:
+`<twig:Tabler:Tooltip tag="input" type="checkbox" class="form-check-input" title="Select all" />`.
+
 ## On a disabled button
 
 A disabled button fires no mouse event, but its wrapper still does. Make the wrapper focusable with `tabindex="0"`
