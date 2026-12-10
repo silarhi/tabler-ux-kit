@@ -98,6 +98,13 @@ Replace the `content` block to build the whole event yourself. It holds the icon
 </twig:Tabler:Timeline>
 ```
 
+## Heading level
+
+*Added in 0.18*
+
+The title of an event is an `<h4>`. Set `titleTag` to another level, `h1` to `h6`, to fit the outline of the page, or to `div`
+when the title is not a heading. Composed, give the element to `Timeline:Event:Title` with `tag`.
+
 ## Props
 
 `Timeline`:
@@ -110,11 +117,12 @@ Other attributes go to the root `<ul class="timeline">`.
 
 `Timeline:Event`:
 
-| Prop    | Type    | Default | Description                                       |
-| ------- | ------- | ------- | ------------------------------------------------- |
-| `title` | string? | `null`  | Rendered with `Timeline:Event:Title`              |
-| `time`  | string? | `null`  | Rendered with `Timeline:Event:Time`, on the right |
-| `text`  | string? | `null`  | Rendered with `Timeline:Event:Body`               |
+| Prop       | Type    | Default | Description                                                                                                                             |
+| ---------- | ------- | ------- | --------------------------------------------------------------------------------------------------------------------------------------- |
+| `title`    | string? | `null`  | Rendered with `Timeline:Event:Title`                                                                                                    |
+| `titleTag` | string? | `null`  | *Added in 0.18* `h1` to `h6` or `div`: the element of the title, the `tag` of `Timeline:Event:Title` when set (`h4` otherwise) |
+| `time`     | string? | `null`  | Rendered with `Timeline:Event:Time`, on the right                                                                                       |
+| `text`     | string? | `null`  | Rendered with `Timeline:Event:Body`                                                                                                     |
 
 Other attributes go to the `<li class="timeline-event">`.
 
@@ -125,7 +133,7 @@ Other attributes go to the `<li class="timeline-event">`.
 | `Timeline:Event`       | `<li class="timeline-event">`: the icon and a `timeline-event-card` card |
 | `Timeline:Event:Icon`  | `<div class="timeline-event-icon">`: put any icon inside                 |
 | `Timeline:Event:Time`  | `<div class="text-secondary float-end">`                                 |
-| `Timeline:Event:Title` | `<h4>`                                                                   |
+| `Timeline:Event:Title` | `<h4>`, or the `tag` element (*Added in 0.18*)                  |
 | `Timeline:Event:Body`  | `<div class="text-secondary">`                                           |
 
 ## Blocks

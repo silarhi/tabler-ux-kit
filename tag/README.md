@@ -88,8 +88,8 @@ tag with `Tag:Check`, which takes any attribute of an `<input>`:
 </form>
 ```
 
-`Tag:Check` is always a checkbox: a `type` attribute is ignored. Give it an `aria-label`, since the tag text is not a
-`<label>` for it.
+`Tag:Check` is a checkbox (`type="radio"` makes it a radio, *Added in 0.18*). Give it an `aria-label`, since
+the tag text is not a `<label>` for it.
 
 ## Composed
 

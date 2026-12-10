@@ -51,11 +51,11 @@ inside another section, step one level down with `titleTag` (`h1` to `h6`), or w
 
 ## Props
 
-| Prop          | Type    | Default | Description                                                                                               |
-| ------------- | ------- | ------- | --------------------------------------------------------------------------------------------------------- |
-| `title`       | string? | `null`  | Rendered with `PageSection:Title`                                                                         |
-| `titleTag`    | string  | `'h2'`  | *Added in 0.17* `h1` to `h6`: the heading element of the title, the `tag` of `PageSection:Title` |
-| `description` | string? | `null`  | Rendered with `PageSection:Description`                                                                   |
+| Prop          | Type    | Default | Description                                                                                                                         |
+| ------------- | ------- | ------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| `title`       | string? | `null`  | Rendered with `PageSection:Title`                                                                                                   |
+| `titleTag`    | string? | `null`  | *Added in 0.17* `h1` to `h6`: the heading element of the title, the `tag` of `PageSection:Title` when set (`h2` otherwise) |
+| `description` | string? | `null`  | Rendered with `PageSection:Description`                                                                                             |
 
 Other attributes go to the root `<div>`.
 

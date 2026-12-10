@@ -194,6 +194,28 @@ your own JavaScript:
 </twig:Tabler:Table>
 ```
 
+*Added in 0.18*
+
+With `href`, `Table:Sort` renders a link instead of a button: the page reloads sorted, with no JavaScript. Point it at
+the URL sorting by the column in the other direction, and tell screen readers the current sort with `aria-sort` on
+the `<th>`:
+
+```twig {"preview":true}
+{# templates/invoice/index.html.twig #}
+<twig:Tabler:Table>
+    <thead>
+        <tr>
+            <th aria-sort="ascending"><twig:Tabler:Table:Sort href="/invoices?sort=number&direction=desc" direction="asc">Invoice</twig:Tabler:Table:Sort></th>
+            <th><twig:Tabler:Table:Sort href="/invoices?sort=customer&direction=asc">Customer</twig:Tabler:Table:Sort></th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr><td>INV-0142</td><td>Acme Corp</td></tr>
+        <tr><td>INV-0143</td><td>Globex</td></tr>
+    </tbody>
+</twig:Tabler:Table>
+```
+
 ## In a card
 
 `card` runs the table edge to edge in a card, aligned with the card padding and without a bottom margin
@@ -257,12 +279,13 @@ Other attributes go to the `<table>`.
 
 `Table:Sort`:
 
-| Prop        | Type    | Default | Description                                    |
-| ----------- | ------- | ------- | ---------------------------------------------- |
-| `field`     | string? | `null`  | Sort key, rendered as `data-sort`              |
-| `direction` | string? | `null`  | `asc` `desc`: marks the current sort direction |
+| Prop        | Type    | Default | Description                                                                                                        |
+| ----------- | ------- | ------- | ------------------------------------------------------------------------------------------------------------------ |
+| `field`     | string? | `null`  | Sort key, rendered as `data-sort`                                                                                  |
+| `direction` | string? | `null`  | `asc` `desc`: marks the current sort direction                                                                     |
+| `href`      | string? | `null`  | *Added in 0.18* Renders an `<a href>` instead of the `<button>`: the URL of the page sorted by the column |
 
-Other attributes go to the `<button class="table-sort">`.
+Other attributes go to the `<button class="table-sort">` (or the `<a>`).
 
 `Table:Cell`:
 
@@ -278,7 +301,7 @@ Other attributes go to the `<td>`. `Table:Check` has no props: its attributes (`
 
 | Component     | Renders                                                                                   |
 | ------------- | ----------------------------------------------------------------------------------------- |
-| `Table:Sort`  | `<button type="button" class="table-sort">`: a sortable header                            |
+| `Table:Sort`  | `<button type="button" class="table-sort">` (or `<a href>`): a sortable header            |
 | `Table:Check` | `<input type="checkbox" class="form-check-input table-selectable-check">`: a row checkbox |
 | `Table:Cell`  | `<td>`: a cell with a mobile label or a truncated content                                 |
 

@@ -83,7 +83,8 @@ The component renders a `<nav aria-label="breadcrumbs">` around the list (a [tra
 | `active` | bool    | `false` | The current page: plain text, with `aria-current="page"` |
 | `icon`   | string? | `null`  | Leading Tabler icon or UX Icons name                     |
 
-Other attributes go to the `<li class="breadcrumb-item">`.
+Other attributes go to the `<li class="breadcrumb-item">`; *Added in 0.18* those prefixed with `link:` go to
+the `<a>` of a crumb with `href` (`link:data-turbo-frame="_top"`).
 
 ## Sub-components
 

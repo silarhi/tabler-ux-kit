@@ -116,38 +116,58 @@ The wrapper takes the width of its container, so put the nav in a box that sets 
 the wrapper (`data-bs-more-text="…"` for the label of the More toggle, `data-bs-collapse-below`…): to set them, write
 the `<div class="nav-overflow" data-bs-toggle="nav-overflow">` yourself around a `Nav` without `overflow`.
 
+## Element
+
+*Added in 0.18*
+
+The nav is a `<ul>` list by default. `tag="nav"` makes it a `<nav>` landmark of plain links, as Bootstrap allows: the
+`items` render as `<a class="nav-link">` without their `<li>`. Composed, give each `Nav:Item` `listItem="{{ false }}"`.
+Name the landmark with `aria-label` when the page has another `<nav>`. `tag="ol"` keeps the list, for ordered items,
+and `tag="div"` holds plain links like `nav`. `overflow` needs the list, since `tabler.js` moves `.nav-item` elements:
+
+```twig {"preview":true}
+{# templates/settings/_nav.html.twig #}
+<twig:Tabler:Nav tag="nav" variant="pills" aria-label="Settings" items="{{ [
+    {label: 'Profile', href: '/settings', active: true},
+    {label: 'Notifications', href: '/settings/notifications'},
+    {label: 'Billing', href: '/settings/billing'},
+] }}" />
+```
+
 ## Props
 
 `Nav`:
 
-| Prop        | Type   | Default     | Description                                                                                  |
-| ----------- | ------ | ----------- | -------------------------------------------------------------------------------------------- |
-| `variant`   | string | `'default'` | `default` `tabs` (`nav-tabs`) `pills` (`nav-pills`) `underline` (`nav-underline`)            |
-| `vertical`  | bool   | `false`     | Stacks the items in a column (`flex-column`)                                                 |
-| `fill`      | bool   | `false`     | Items share the full width, in proportion to their content (`nav-fill`)                      |
-| `justified` | bool   | `false`     | Items share the full width equally (`nav-justified`)                                         |
-| `items`     | array? | `null`      | `{label, href?, icon?, active?, disabled?, badge?, keep?}` entries, rendered with `Nav:Item` |
-| `overflow`  | bool   | `false`     | Moves the items that do not fit into a More dropdown (`.nav-overflow` wrapper, Tabler 1.7+)  |
+| Prop        | Type   | Default     | Description                                                                                                           |
+| ----------- | ------ | ----------- | --------------------------------------------------------------------------------------------------------------------- |
+| `variant`   | string | `'default'` | `default` `tabs` (`nav-tabs`) `pills` (`nav-pills`) `underline` (`nav-underline`)                                     |
+| `vertical`  | bool   | `false`     | Stacks the items in a column (`flex-column`)                                                                          |
+| `fill`      | bool   | `false`     | Items share the full width, in proportion to their content (`nav-fill`)                                               |
+| `justified` | bool   | `false`     | Items share the full width equally (`nav-justified`)                                                                  |
+| `items`     | array? | `null`      | `{label, href?, icon?, active?, disabled?, badge?, keep?}` entries, rendered with `Nav:Item`                          |
+| `overflow`  | bool   | `false`     | Moves the items that do not fit into a More dropdown (`.nav-overflow` wrapper, Tabler 1.7+)                           |
+| `tag`       | string | `'ul'`      | *Added in 0.18* `ul` `ol` `nav` `div`: the root element; `nav` and `div` hold the links without their `<li>` |
 
-Other attributes go to the root `<ul class="nav">`.
+Other attributes go to the root `<ul class="nav">` (or the `tag` element).
 
 `Nav:Item`:
 
-| Prop       | Type    | Default | Description                                                                                 |
-| ---------- | ------- | ------- | ------------------------------------------------------------------------------------------- |
-| `href`     | string? | `null`  | Link target; without it, the `<a>` has no `href`                                            |
-| `active`   | bool    | `false` | The current item (`active`, with `aria-current="page"`)                                     |
-| `disabled` | bool    | `false` | Not clickable (`disabled`, with `aria-disabled="true"`)                                     |
-| `icon`     | string? | `null`  | Leading Tabler icon or UX Icons name (`nav-link-icon`)                                      |
-| `keep`     | bool    | `false` | Never moved into the More dropdown of an `overflow` nav (`nav-overflow-keep` on the `<li>`) |
+| Prop       | Type    | Default | Description                                                                                                              |
+| ---------- | ------- | ------- | ------------------------------------------------------------------------------------------------------------------------ |
+| `href`     | string? | `null`  | Link target; without it, the `<a>` has no `href`                                                                         |
+| `active`   | bool    | `false` | The current item (`active`, with `aria-current="page"`)                                                                  |
+| `disabled` | bool    | `false` | Not clickable (`disabled`, with `aria-disabled="true"`)                                                                  |
+| `icon`     | string? | `null`  | Leading Tabler icon or UX Icons name (`nav-link-icon`)                                                                   |
+| `keep`     | bool    | `false` | Never moved into the More dropdown of an `overflow` nav (`nav-overflow-keep` on the `<li>`)                              |
+| `listItem` | bool    | `true`  | *Added in 0.18* Wraps the link in its `<li class="nav-item">`; `false` in a `Nav` whose `tag` is `nav` or `div` |
 
 Other attributes go to the `<a class="nav-link">`, not to the `<li>`.
 
 ## Sub-components
 
-| Component  | Renders                                                  |
-| ---------- | -------------------------------------------------------- |
-| `Nav:Item` | `<li class="nav-item">` around an `<a class="nav-link">` |
+| Component  | Renders                                                                                                  |
+| ---------- | -------------------------------------------------------------------------------------------------------- |
+| `Nav:Item` | `<li class="nav-item">` around an `<a class="nav-link">` (the `<a>` alone with `listItem="{{ false }}"`) |
 
 ## Blocks
 

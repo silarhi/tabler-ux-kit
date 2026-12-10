@@ -118,7 +118,8 @@ Other attributes go to the root `<ul class="pagination">`.
 | `title`     | string? | `null`  | Page name, for a named pager (`page-item-title`)                                   |
 | `subtitle`  | string? | `null`  | Small uppercase label above the title (`page-item-subtitle`)                       |
 
-Other attributes go to the `<li class="page-item">`. The `subtitle` and `title` render before the content of the item.
+Other attributes go to the `<li class="page-item">`; *Added in 0.18* those prefixed with `link:` go to the
+`<a class="page-link">` (`link:data-turbo-action="replace"`). The `subtitle` and `title` render before the content of the item.
 
 ## Sub-components
 

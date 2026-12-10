@@ -33,6 +33,21 @@ a Live Component render), create the popover yourself with `Popover.getOrCreateI
 
 The popover flips to the opposite side when there is no room for the requested one.
 
+## On the target itself
+
+*Added in 0.18*
+
+`tag` names the element that carries the popover, a `<span>` wrapper by default. Name the target's own element
+instead, such as `button`, and pass its attributes: the popover element is then the target, with no wrapper around
+it, and the children are its content:
+
+```twig {"preview":true}
+{# templates/job/index.html.twig #}
+<twig:Tabler:Popover tag="button" type="button" class="btn" title="Retry policy" content="Failed jobs are retried 3 times, 5 minutes apart." placement="bottom">
+    Retry policy
+</twig:Tabler:Popover>
+```
+
 ## Dismiss on next click
 
 By default, only a click on the trigger closes the popover. With `data-bs-trigger="focus"`, any click elsewhere does.
@@ -48,11 +63,12 @@ as a button:
 
 ## Props
 
-| Prop        | Type    | Default | Description                                         |
-| ----------- | ------- | ------- | --------------------------------------------------- |
-| `content`   | string  | —       | Body text, required (`data-bs-content`)             |
-| `title`     | string? | `null`  | Heading (`data-bs-title`)                           |
-| `placement` | string  | `'top'` | `top` `bottom` `left` `right` (`data-bs-placement`) |
+| Prop        | Type    | Default  | Description                                                                                                     |
+| ----------- | ------- | -------- | --------------------------------------------------------------------------------------------------------------- |
+| `content`   | string  | —        | Body text, required (`data-bs-content`)                                                                         |
+| `title`     | string? | `null`   | Heading (`data-bs-title`)                                                                                       |
+| `placement` | string  | `'top'`  | `top` `bottom` `left` `right` (`data-bs-placement`)                                                             |
+| `tag`       | string  | `'span'` | *Added in 0.18* The element carrying the popover: `span`, or the target's own element (`button`, `a`…) |
 
-Other attributes go to the `<span>`, including Bootstrap options such as `data-bs-trigger` or
+Other attributes go to the `<span>` (or the `tag` element), including Bootstrap options such as `data-bs-trigger` or
 `data-bs-custom-class`. The title and the content are escaped: they are plain text.

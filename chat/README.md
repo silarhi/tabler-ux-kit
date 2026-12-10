@@ -41,6 +41,21 @@ no title line; without `avatar`, the row has no avatar column:
 The bubble column (`col col-lg-6`) fills the row next to the avatar, and half of the row from the `lg` breakpoint, as
 in Tabler. A long message wraps inside it.
 
+### Width
+
+*Added in 0.18*
+
+`width` replaces the classes that size the bubble column after `col`: `col-lg-8` for wider bubbles, `''` for the
+whole row. `Chat` passes its own `width` to the messages it renders:
+
+```twig {"preview":true}
+{# templates/message/index.html.twig #}
+<twig:Tabler:Chat width="col-lg-8" messages="{{ [
+    {author: 'Esther Howard', date: '09:12', text: 'The March invoices are missing from the export, and the totals of the February ones do not match the bank statement.', avatar: '/examples/avatar-3.jpg'},
+    {author: 'Wade Warren', date: '09:15', text: 'I am regenerating the export with the corrected totals, it will be in your downloads in a few minutes.', avatar: '/examples/avatar-2.jpg', me: true},
+] }}" />
+```
+
 ## Avatars
 
 The `avatar` prop renders a plain `<span class="avatar">` with the picture. Override the `avatar` block of
@@ -150,21 +165,23 @@ sent a message. The avatar is a decorative background image with no text alterna
 
 `Chat`:
 
-| Prop       | Type   | Default | Description                                                                          |
-| ---------- | ------ | ------- | ------------------------------------------------------------------------------------ |
-| `messages` | array? | `null`  | Messages (`author`, `date`, `text`, `avatar`, `me`), rendered as `Chat:Message` rows |
+| Prop       | Type    | Default | Description                                                                                                               |
+| ---------- | ------- | ------- | ------------------------------------------------------------------------------------------------------------------------- |
+| `messages` | array?  | `null`  | Messages (`author`, `date`, `text`, `avatar`, `me`), rendered as `Chat:Message` rows                                      |
+| `width`    | string? | `null`  | *Added in 0.18* Classes sizing the bubble column of each message, after `col`, passed to `Chat:Message` when set |
 
 Other attributes go to the root `<div class="chat">`.
 
 `Chat:Message`:
 
-| Prop     | Type    | Default | Description                                                     |
-| -------- | ------- | ------- | --------------------------------------------------------------- |
-| `author` | string? | `null`  | Sender name, passed to the bubble                               |
-| `date`   | string? | `null`  | Time of the message, passed to the bubble                       |
-| `text`   | string? | `null`  | Message text, passed to the bubble                              |
-| `avatar` | string? | `null`  | Sender avatar image URL                                         |
-| `me`     | bool    | `false` | Sent by the current user: tinted bubble, row aligned to the end |
+| Prop     | Type    | Default      | Description                                                                                    |
+| -------- | ------- | ------------ | ---------------------------------------------------------------------------------------------- |
+| `author` | string? | `null`       | Sender name, passed to the bubble                                                              |
+| `date`   | string? | `null`       | Time of the message, passed to the bubble                                                      |
+| `text`   | string? | `null`       | Message text, passed to the bubble                                                             |
+| `avatar` | string? | `null`       | Sender avatar image URL                                                                        |
+| `me`     | bool    | `false`      | Sent by the current user: tinted bubble, row aligned to the end                                |
+| `width`  | string  | `'col-lg-6'` | *Added in 0.18* Classes sizing the bubble column, after `col`; `''` for the whole row |
 
 Other attributes go to the root `<div>` of the row.
 

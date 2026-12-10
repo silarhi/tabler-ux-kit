@@ -203,7 +203,8 @@ Other attributes go to the `<ul>`.
 | `active` | bool    | `false` | Marks the current page (`active`, `aria-current="page"`)          |
 | `icon`   | string? | `null`  | Leading Tabler icon or UX Icons name, rendered with `Tabler:Icon` |
 
-Other attributes go to the `<li>`, not to the link.
+Other attributes go to the `<li>`, not to the link; *Added in 0.18* those prefixed with `link:` go to the
+`<a class="nav-link">` (`link:data-turbo="false"`).
 
 ## Blocks
 

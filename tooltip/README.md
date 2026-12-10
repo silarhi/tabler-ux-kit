@@ -42,6 +42,28 @@ The wrapper is an inline `<span>`, so it works on a word or a date as well as on
 </p>
 ```
 
+## On the target itself
+
+*Added in 0.18*
+
+`tag` names the element that carries the tooltip, a `<span>` wrapper by default. Name the target's own element
+instead, `a`, `button` or `abbr`, and pass its attributes: the tooltip element is then the target, with no wrapper
+around it, and the children are its content:
+
+```twig {"preview":true}
+{# templates/invoice/index.html.twig #}
+<p>
+    Last invoice:
+    <twig:Tabler:Tooltip tag="a" href="/invoices/2026-0142" title="Paid on March 3">INV-2026-0142</twig:Tabler:Tooltip>
+</p>
+<p>
+    Prices include
+    <twig:Tabler:Tooltip tag="abbr" title="Value-added tax">VAT</twig:Tabler:Tooltip>
+</p>
+```
+
+For a `Button`, use its [`tooltip`](https://tabler-ux-components.silarhi.dev/components/actions/button/#tooltip) prop.
+
 ## On a disabled button
 
 A disabled button fires no mouse event, but its wrapper still does. Make the wrapper focusable with `tabindex="0"`
@@ -56,10 +78,11 @@ and `d-inline-block`, so keyboard users get the tooltip too:
 
 ## Props
 
-| Prop        | Type   | Default | Description                                         |
-| ----------- | ------ | ------- | --------------------------------------------------- |
-| `title`     | string | —       | Tooltip text, required (`data-bs-title`)            |
-| `placement` | string | `'top'` | `top` `bottom` `left` `right` (`data-bs-placement`) |
+| Prop        | Type   | Default  | Description                                                                                                             |
+| ----------- | ------ | -------- | ----------------------------------------------------------------------------------------------------------------------- |
+| `title`     | string | —        | Tooltip text, required (`data-bs-title`)                                                                                |
+| `placement` | string | `'top'`  | `top` `bottom` `left` `right` (`data-bs-placement`)                                                                     |
+| `tag`       | string | `'span'` | *Added in 0.18* The element carrying the tooltip: `span`, or the target's own element (`a`, `button`, `abbr`…) |
 
-Other attributes go to the `<span>`, including Bootstrap options such as `data-bs-trigger`, `data-bs-delay` or
-`data-bs-custom-class`. The title is escaped: it is plain text.
+Other attributes go to the `<span>` (or the `tag` element), including Bootstrap options such as `data-bs-trigger`,
+`data-bs-delay` or `data-bs-custom-class`, and win over the generated `data-bs-*` ones. The title is escaped: it is plain text.

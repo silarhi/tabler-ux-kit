@@ -100,19 +100,27 @@ matching block: `header`, `body` or `footer`. The other blocks keep rendering fr
 </twig:Tabler:Offcanvas>
 ```
 
+## Heading level
+
+*Added in 0.18*
+
+The title is an `<h5>`, as in Bootstrap. Set `titleTag` to another level, `h1` to `h6`, to fit the outline of the page, or to `div`
+when the title is not a heading; the `offcanvas-title` class keeps the look. Composed, give the element to `Offcanvas:Title` with `tag`.
+
 ## Props
 
-| Prop          | Type    | Default   | Description                                                          |
-| ------------- | ------- | --------- | -------------------------------------------------------------------- |
-| `id`          | string? | `null`    | DOM id targeted by triggers (`data-bs-target="#id"`)                 |
-| `placement`   | string  | `'start'` | `start` `end` `top` `bottom`                                         |
-| `title`       | string? | `null`    | Rendered with `Offcanvas:Header` and `Offcanvas:Title`               |
-| `text`        | string? | `null`    | Rendered with `Offcanvas:Body`                                       |
-| `footer`      | string? | `null`    | Rendered with `Offcanvas:Footer`                                     |
-| `dismissible` | bool    | `true`    | Close button in the header rendered from `title` (`Offcanvas:Close`) |
-| `scrollable`  | bool    | `false`   | The page keeps scrolling while the panel is open (`data-bs-scroll`)  |
-| `narrow`      | bool    | `false`   | 20rem wide panel (`offcanvas-narrow`)                                |
-| `floating`    | bool    | `false`   | Gap between the panel and the viewport edges (`offcanvas-floating`)  |
+| Prop          | Type    | Default   | Description                                                                                                                        |
+| ------------- | ------- | --------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| `id`          | string? | `null`    | DOM id targeted by triggers (`data-bs-target="#id"`)                                                                               |
+| `placement`   | string  | `'start'` | `start` `end` `top` `bottom`                                                                                                       |
+| `title`       | string? | `null`    | Rendered with `Offcanvas:Header` and `Offcanvas:Title`                                                                             |
+| `titleTag`    | string? | `null`    | *Added in 0.18* `h1` to `h6` or `div`: the element of the title, the `tag` of `Offcanvas:Title` when set (`h5` otherwise) |
+| `text`        | string? | `null`    | Rendered with `Offcanvas:Body`                                                                                                     |
+| `footer`      | string? | `null`    | Rendered with `Offcanvas:Footer`                                                                                                   |
+| `dismissible` | bool    | `true`    | Close button in the header rendered from `title` (`Offcanvas:Close`)                                                               |
+| `scrollable`  | bool    | `false`   | The page keeps scrolling while the panel is open (`data-bs-scroll`)                                                                |
+| `narrow`      | bool    | `false`   | 20rem wide panel (`offcanvas-narrow`)                                                                                              |
+| `floating`    | bool    | `false`   | Gap between the panel and the viewport edges (`offcanvas-floating`)                                                                |
 
 Other attributes go to the root `<div class="offcanvas" tabindex="-1">`. To hide the close button, pass
 `dismissible="{{ false }}"` (see [boolean props](https://tabler-ux-components.silarhi.dev/getting-started/composition/#boolean-props)).
@@ -122,17 +130,18 @@ Other attributes go to the root `<div class="offcanvas" tabindex="-1">`. To hide
 | Component          | Renders                                                                                                                            |
 | ------------------ | ---------------------------------------------------------------------------------------------------------------------------------- |
 | `Offcanvas:Header` | `<div class="offcanvas-header">`: holds the title and the close button                                                             |
-| `Offcanvas:Title`  | `<h5 class="offcanvas-title">`                                                                                                     |
+| `Offcanvas:Title`  | `<h5 class="offcanvas-title">`, or the `tag` element (*Added in 0.18*)                                                    |
 | `Offcanvas:Close`  | `<button class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close">`, the label [translated](https://tabler-ux-components.silarhi.dev/getting-started/translation/) |
 | `Offcanvas:Body`   | `<div class="offcanvas-body">`                                                                                                     |
 | `Offcanvas:Footer` | `<div class="offcanvas-footer">`: usually the actions                                                                              |
 
 `Offcanvas:Header`:
 
-| Prop          | Type    | Default | Description                             |
-| ------------- | ------- | ------- | --------------------------------------- |
-| `title`       | string? | `null`  | Rendered with `Offcanvas:Title`         |
-| `dismissible` | bool    | `true`  | Adds a close button (`Offcanvas:Close`) |
+| Prop          | Type    | Default | Description                                                                                                                        |
+| ------------- | ------- | ------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| `title`       | string? | `null`  | Rendered with `Offcanvas:Title`                                                                                                    |
+| `titleTag`    | string? | `null`  | *Added in 0.18* `h1` to `h6` or `div`: the element of the title, the `tag` of `Offcanvas:Title` when set (`h5` otherwise) |
+| `dismissible` | bool    | `true`  | Adds a close button (`Offcanvas:Close`)                                                                                            |
 
 ## Blocks
 

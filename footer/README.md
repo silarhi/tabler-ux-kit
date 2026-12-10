@@ -77,7 +77,8 @@ Other attributes go to the root `<footer>`.
 | ------ | ------- | ------- | ----------------------------------------------- |
 | `href` | string? | `null`  | Link target; without it, the item is plain text |
 
-Other attributes go to the `<li>`, not to the link.
+Other attributes go to the `<li>`, not to the link; *Added in 0.18* those prefixed with `link:` go to the
+`<a class="link-secondary">` (`link:class="link-primary"` adds a class, `link:target="_blank"`).
 
 ## Blocks
 
