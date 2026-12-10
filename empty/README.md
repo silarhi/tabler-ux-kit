@@ -83,13 +83,22 @@ Children replace the whole content, for rich text in the subtitle:
 </twig:Tabler:Empty>
 ```
 
+## Heading level
+
+*Added in 0.19*
+
+The title is a `<p>`. When the empty state is the page, a 404 page say, or a section of it, set `titleTag` to a
+heading level, `h1` to `h6`; the `empty-title` class keeps the look. Composed, give the element to `Empty:Title` with
+`tag`.
+
 ## Props
 
-| Prop       | Type    | Default | Description                                      |
-| ---------- | ------- | ------- | ------------------------------------------------ |
-| `title`    | string? | `null`  | Rendered with `Empty:Title`                      |
-| `subtitle` | string? | `null`  | Rendered with `Empty:Subtitle`                   |
-| `bordered` | bool    | `false` | Border around the empty state (`empty-bordered`) |
+| Prop       | Type    | Default | Description                                                                                                 |
+| ---------- | ------- | ------- | ----------------------------------------------------------------------------------------------------------- |
+| `title`    | string? | `null`  | Rendered with `Empty:Title`                                                                                 |
+| `titleTag` | string? | `null`  | *Added in 0.19* `h1` to `h6`: the element of the title, the `tag` of `Empty:Title` (`p` otherwise) |
+| `subtitle` | string? | `null`  | Rendered with `Empty:Subtitle`                                                                              |
+| `bordered` | bool    | `false` | Border around the empty state (`empty-bordered`)                                                            |
 
 Other attributes go to the root `<div class="empty">`.
 
@@ -100,7 +109,7 @@ Other attributes go to the root `<div class="empty">`.
 | `Empty:Icon`     | `<div class="empty-icon">`: put any icon inside (Tabler Icons, SVG, ux-icons) |
 | `Empty:Header`   | `<div class="empty-header">`: a large text, such as an error code             |
 | `Empty:Img`      | `<div class="empty-img">`: put an illustration inside                         |
-| `Empty:Title`    | `<p class="empty-title">`                                                     |
+| `Empty:Title`    | `<p class="empty-title">`, or the `tag` element (*Added in 0.19*)    |
 | `Empty:Subtitle` | `<p class="empty-subtitle text-secondary">`                                   |
 | `Empty:Action`   | `<div class="empty-action">`: buttons or links                                |
 
